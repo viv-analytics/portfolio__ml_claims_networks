@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Stage 1 · Descriptive KPI Analysis – Motor Claims Partner Network</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -67,15 +73,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bcf535099bf558bd4ab882f8a59573ad.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bea1879c6f7595a43c9ca92d56422b0e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0eebdf1a80fa9091145191d5e29dec1d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e86afe08c2d7d3376ccc4f92a335040f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -105,7 +111,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <link href="../site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
 <script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-<script src="../site_libs/plotly-binding-4.12.0/plotly.js"></script>
+<script src="../site_libs/plotly-binding-4.12.1/plotly.js"></script>
 <script src="../site_libs/typedarray-0.1/typedarray.min.js"></script>
 <script src="../site_libs/jquery-3.5.1/jquery.min.js"></script>
 <link href="../site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
@@ -121,19 +127,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Motor Claims Partner Network</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -165,10 +170,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="https://shiny.posit.co"> 
-<span class="menu-text">Dashboard ↗</span></a>
-  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -180,6 +181,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -188,7 +190,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -210,7 +212,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -243,27 +245,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(type) <span class="sc">|&gt;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(type, n), <span class="at">y =</span> n, <span class="at">fill =</span> type)) <span class="sc">+</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.65</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">colour =</span> <span class="st">"#003781"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">colour =</span> <span class="st">"#27304F"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Werkstatt     =</span> <span class="st">"#003781"</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">Glaspartner   =</span> <span class="st">"#0066CC"</span>,</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Gutachter     =</span> <span class="st">"#00A9CE"</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Abschlepp     =</span> <span class="st">"#66B5E8"</span>,</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">Mietwagen     =</span> <span class="st">"#FF6600"</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Werkstatt     =</span> <span class="st">"#27304F"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">Glaspartner   =</span> <span class="st">"#4C5FD5"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Gutachter     =</span> <span class="st">"#2A9D8F"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Abschlepp     =</span> <span class="st">"#A9B4F0"</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">Mietwagen     =</span> <span class="st">"#D96C2C"</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">+</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>))) <span class="sc">+</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Partner Count by Type"</span>,</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"60 partners across 8 Swiss regions"</span>,</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Number of Partners"</span>) <span class="sc">+</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(p_type, <span class="at">tooltip =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(<span class="at">hoverlabel =</span> <span class="fu">list</span>(<span class="at">bgcolor =</span> <span class="st">"#003781"</span>, <span class="at">font =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"white"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(<span class="at">hoverlabel =</span> <span class="fu">list</span>(<span class="at">bgcolor =</span> <span class="st">"#27304F"</span>, <span class="at">font =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"white"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-6e65fa08e157896ab5f7" style="width:100%;height:288px;"></div>
-<script type="application/json" data-for="htmlwidget-6e65fa08e157896ab5f7">{"x":{"data":[{"orientation":"h","width":0.65000000000000036,"base":0,"x":[25],"y":[5],"text":"reorder(type, n): Werkstatt<br />n: 25","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(0,55,129,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Werkstatt","legendgroup":"Werkstatt","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.65000000000000036,"base":0,"x":[10],"y":[3],"text":"reorder(type, n): Glaspartner<br />n: 10","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(0,102,204,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Glaspartner","legendgroup":"Glaspartner","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.65000000000000013,"base":0,"x":[8],"y":[2],"text":"reorder(type, n): Abschlepp<br />n:  8","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(102,181,232,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Abschlepp","legendgroup":"Abschlepp","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.64999999999999991,"base":0,"x":[7],"y":[1],"text":"reorder(type, n): Mietwagen<br />n:  7","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,102,0,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Mietwagen","legendgroup":"Mietwagen","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.65000000000000036,"base":0,"x":[10],"y":[4],"text":"reorder(type, n): Gutachter<br />n: 10","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(0,169,206,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Gutachter","legendgroup":"Gutachter","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[25],"y":[5],"text":25,"hovertext":"reorder(type, n): Werkstatt<br />n: 25","textfont":{"size":13.228346456692915,"color":"rgba(0,55,129,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Werkstatt","legendgroup":"Werkstatt","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[10],"y":[3],"text":10,"hovertext":"reorder(type, n): Glaspartner<br />n: 10","textfont":{"size":13.228346456692915,"color":"rgba(0,55,129,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Glaspartner","legendgroup":"Glaspartner","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[8],"y":[2],"text":8,"hovertext":"reorder(type, n): Abschlepp<br />n:  8","textfont":{"size":13.228346456692915,"color":"rgba(0,55,129,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Abschlepp","legendgroup":"Abschlepp","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[7],"y":[1],"text":7,"hovertext":"reorder(type, n): Mietwagen<br />n:  7","textfont":{"size":13.228346456692915,"color":"rgba(0,55,129,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Mietwagen","legendgroup":"Mietwagen","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[10],"y":[4],"text":10,"hovertext":"reorder(type, n): Gutachter<br />n: 10","textfont":{"size":13.228346456692915,"color":"rgba(0,55,129,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Gutachter","legendgroup":"Gutachter","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":49.474470734744706,"r":15.940224159402241,"b":38.389373183893731,"l":83.885429638854305},"plot_bgcolor":"rgba(244,247,251,1)","paper_bgcolor":"rgba(244,247,251,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"<b> Partner Count by Type <\/b>","font":{"color":"rgba(0,55,129,1)","family":"","size":17.534246575342465},"x":0.5,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0,28.75],"tickmode":"array","ticktext":["0","10","20"],"tickvals":[0,10,20],"categoryorder":"array","categoryarray":["0","10","20"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"Number of Partners","font":{"color":"rgba(107,114,128,1)","family":"","size":12.420091324200913}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,5.5999999999999996],"tickmode":"array","ticktext":["Mietwagen","Abschlepp","Glaspartner","Gutachter","Werkstatt"],"tickvals":[1,2,3,4,5],"categoryorder":"array","categoryarray":["Mietwagen","Abschlepp","Glaspartner","Gutachter","Werkstatt"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.53134080531340799,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(107,114,128,1)","family":"","size":12.420091324200913}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":"rgba(244,247,251,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"title":{"text":"","font":{"color":"rgba(26,26,26,1)","family":"","size":12.420091324200913}}},"hovermode":"closest","barmode":"relative","hoverlabel":{"bgcolor":"#003781","font":{"color":"white"}}},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"121834e04ecf3":{"x":{},"y":{},"fill":{},"type":"bar"},"1218325606d89":{"x":{},"y":{},"fill":{},"label":{}}},"cur_data":"121834e04ecf3","visdat":{"121834e04ecf3":["function (y) ","x"],"1218325606d89":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-1e545a6369e283512f2b" style="width:100%;height:288px;"></div>
+<script type="application/json" data-for="htmlwidget-1e545a6369e283512f2b">{"x":{"data":[{"orientation":"h","width":0.65000000000000036,"base":0,"x":[25],"y":[5],"text":"reorder(type, n): Werkstatt<br />n: 25","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(39,48,79,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Werkstatt","legendgroup":"Werkstatt","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.65000000000000036,"base":0,"x":[10],"y":[3],"text":"reorder(type, n): Glaspartner<br />n: 10","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(76,95,213,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Glaspartner","legendgroup":"Glaspartner","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.65000000000000013,"base":0,"x":[8],"y":[2],"text":"reorder(type, n): Abschlepp<br />n:  8","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(169,180,240,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Abschlepp","legendgroup":"Abschlepp","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.64999999999999991,"base":0,"x":[7],"y":[1],"text":"reorder(type, n): Mietwagen<br />n:  7","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(217,108,44,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Mietwagen","legendgroup":"Mietwagen","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":0.65000000000000036,"base":0,"x":[10],"y":[4],"text":"reorder(type, n): Gutachter<br />n: 10","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(42,157,143,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Gutachter","legendgroup":"Gutachter","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[25],"y":[5],"text":25,"hovertext":"reorder(type, n): Werkstatt<br />n: 25","textfont":{"size":13.228346456692915,"color":"rgba(39,48,79,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Werkstatt","legendgroup":"Werkstatt","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[10],"y":[3],"text":10,"hovertext":"reorder(type, n): Glaspartner<br />n: 10","textfont":{"size":13.228346456692915,"color":"rgba(39,48,79,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Glaspartner","legendgroup":"Glaspartner","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[8],"y":[2],"text":8,"hovertext":"reorder(type, n): Abschlepp<br />n:  8","textfont":{"size":13.228346456692915,"color":"rgba(39,48,79,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Abschlepp","legendgroup":"Abschlepp","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[7],"y":[1],"text":7,"hovertext":"reorder(type, n): Mietwagen<br />n:  7","textfont":{"size":13.228346456692915,"color":"rgba(39,48,79,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Mietwagen","legendgroup":"Mietwagen","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[10],"y":[4],"text":10,"hovertext":"reorder(type, n): Gutachter<br />n: 10","textfont":{"size":13.228346456692915,"color":"rgba(39,48,79,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Gutachter","legendgroup":"Gutachter","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":49.474470734744706,"r":15.940224159402243,"b":38.389373183893731,"l":83.885429638854305},"plot_bgcolor":"rgba(247,247,249,1)","paper_bgcolor":"rgba(247,247,249,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"<b> Partner Count by Type <\/b>","font":{"color":"rgba(39,48,79,1)","family":"","size":17.534246575342465},"x":0.5,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0,28.75],"tickmode":"array","ticktext":["0","10","20"],"tickvals":[0,10,20],"categoryorder":"array","categoryarray":["0","10","20"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"Number of Partners","font":{"color":"rgba(107,114,128,1)","family":"","size":12.420091324200913}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,5.5999999999999996],"tickmode":"array","ticktext":["Mietwagen","Abschlepp","Glaspartner","Gutachter","Werkstatt"],"tickvals":[1,2,3,4,5],"categoryorder":"array","categoryarray":["Mietwagen","Abschlepp","Glaspartner","Gutachter","Werkstatt"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.5313408053134081,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(107,114,128,1)","family":"","size":12.420091324200913}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":"rgba(247,247,249,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"title":{"text":"","font":{"color":"rgba(26,26,26,1)","family":"","size":12.420091324200913}}},"hovermode":"closest","barmode":"relative","hoverlabel":{"bgcolor":"#27304F","font":{"color":"white"}}},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"34f619b168c5":{"x":{},"y":{},"fill":{},"type":"bar"},"34f62c7b96cb":{"x":{},"y":{},"fill":{},"label":{}}},"cur_data":"34f619b168c5","visdat":{"34f619b168c5":["function (y) ","x"],"34f62c7b96cb":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -271,23 +273,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="claims-profile-summary">Claims Profile Summary</h3>
 <div class="cell">
 <div class="cell-output-display">
-<div id="iwnndwinxv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#iwnndwinxv table {
+<div id="gclxvfnrrf" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#gclxvfnrrf table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#iwnndwinxv thead, #iwnndwinxv tbody, #iwnndwinxv tfoot, #iwnndwinxv tr, #iwnndwinxv td, #iwnndwinxv th {
+#gclxvfnrrf thead, #gclxvfnrrf tbody, #gclxvfnrrf tfoot, #gclxvfnrrf tr, #gclxvfnrrf td, #gclxvfnrrf th {
   border-style: none;
 }
 
-#iwnndwinxv p {
+#gclxvfnrrf p {
   margin: 0;
   padding: 0;
 }
 
-#iwnndwinxv .gt_table {
+#gclxvfnrrf .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -313,12 +315,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-left-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_caption {
+#gclxvfnrrf .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#iwnndwinxv .gt_title {
+#gclxvfnrrf .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -330,7 +332,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-width: 0;
 }
 
-#iwnndwinxv .gt_subtitle {
+#gclxvfnrrf .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -342,7 +344,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-width: 0;
 }
 
-#iwnndwinxv .gt_heading {
+#gclxvfnrrf .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -354,13 +356,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_bottom_border {
+#gclxvfnrrf .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_col_headings {
+#gclxvfnrrf .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -375,7 +377,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_col_heading {
+#gclxvfnrrf .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -395,7 +397,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#iwnndwinxv .gt_column_spanner_outer {
+#gclxvfnrrf .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -407,15 +409,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 4px;
 }
 
-#iwnndwinxv .gt_column_spanner_outer:first-child {
+#gclxvfnrrf .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#iwnndwinxv .gt_column_spanner_outer:last-child {
+#gclxvfnrrf .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#iwnndwinxv .gt_column_spanner {
+#gclxvfnrrf .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -427,11 +429,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   width: 100%;
 }
 
-#iwnndwinxv .gt_spanner_row {
+#gclxvfnrrf .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#iwnndwinxv .gt_group_heading {
+#gclxvfnrrf .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -457,7 +459,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   text-align: left;
 }
 
-#iwnndwinxv .gt_empty_group_heading {
+#gclxvfnrrf .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -472,15 +474,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: middle;
 }
 
-#iwnndwinxv .gt_from_md > :first-child {
+#gclxvfnrrf .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#iwnndwinxv .gt_from_md > :last-child {
+#gclxvfnrrf .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#iwnndwinxv .gt_row {
+#gclxvfnrrf .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -499,7 +501,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   overflow-x: hidden;
 }
 
-#iwnndwinxv .gt_stub {
+#gclxvfnrrf .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -512,7 +514,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iwnndwinxv .gt_stub_row_group {
+#gclxvfnrrf .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -526,15 +528,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   vertical-align: top;
 }
 
-#iwnndwinxv .gt_row_group_first td {
+#gclxvfnrrf .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#iwnndwinxv .gt_row_group_first th {
+#gclxvfnrrf .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#iwnndwinxv .gt_summary_row {
+#gclxvfnrrf .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -544,16 +546,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iwnndwinxv .gt_first_summary_row {
+#gclxvfnrrf .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_first_summary_row.thick {
+#gclxvfnrrf .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#iwnndwinxv .gt_last_summary_row {
+#gclxvfnrrf .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -563,7 +565,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_grand_summary_row {
+#gclxvfnrrf .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -573,7 +575,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iwnndwinxv .gt_first_grand_summary_row {
+#gclxvfnrrf .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -583,7 +585,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-top-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_last_grand_summary_row_top {
+#gclxvfnrrf .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -593,11 +595,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_striped {
+#gclxvfnrrf .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#iwnndwinxv .gt_table_body {
+#gclxvfnrrf .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -606,7 +608,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-bottom-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_footnotes {
+#gclxvfnrrf .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -620,7 +622,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_footnote {
+#gclxvfnrrf .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -629,7 +631,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iwnndwinxv .gt_sourcenotes {
+#gclxvfnrrf .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -643,7 +645,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   border-right-color: #D3D3D3;
 }
 
-#iwnndwinxv .gt_sourcenote {
+#gclxvfnrrf .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -651,72 +653,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   padding-right: 5px;
 }
 
-#iwnndwinxv .gt_left {
+#gclxvfnrrf .gt_left {
   text-align: left;
 }
 
-#iwnndwinxv .gt_center {
+#gclxvfnrrf .gt_center {
   text-align: center;
 }
 
-#iwnndwinxv .gt_right {
+#gclxvfnrrf .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#iwnndwinxv .gt_font_normal {
+#gclxvfnrrf .gt_font_normal {
   font-weight: normal;
 }
 
-#iwnndwinxv .gt_font_bold {
+#gclxvfnrrf .gt_font_bold {
   font-weight: bold;
 }
 
-#iwnndwinxv .gt_font_italic {
+#gclxvfnrrf .gt_font_italic {
   font-style: italic;
 }
 
-#iwnndwinxv .gt_super {
+#gclxvfnrrf .gt_super {
   font-size: 65%;
 }
 
-#iwnndwinxv .gt_footnote_marks {
+#gclxvfnrrf .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#iwnndwinxv .gt_asterisk {
+#gclxvfnrrf .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#iwnndwinxv .gt_indent_1 {
+#gclxvfnrrf .gt_indent_1 {
   text-indent: 5px;
 }
 
-#iwnndwinxv .gt_indent_2 {
+#gclxvfnrrf .gt_indent_2 {
   text-indent: 10px;
 }
 
-#iwnndwinxv .gt_indent_3 {
+#gclxvfnrrf .gt_indent_3 {
   text-indent: 15px;
 }
 
-#iwnndwinxv .gt_indent_4 {
+#gclxvfnrrf .gt_indent_4 {
   text-indent: 20px;
 }
 
-#iwnndwinxv .gt_indent_5 {
+#gclxvfnrrf .gt_indent_5 {
   text-indent: 25px;
 }
 
-#iwnndwinxv .katex-display {
+#gclxvfnrrf .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#iwnndwinxv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#gclxvfnrrf div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -733,16 +735,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </colgroup>
 <thead>
 <tr class="gt_col_headings header">
-<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col"><strong>Characteristic</strong></th>
-<th id="stat_0" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col"><strong>Overall</strong><br>
+<th id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col"><strong>Characteristic</strong></th>
+<th id="stat_0" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col"><strong>Overall</strong><br>
 N = 10,000<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
-<th id="stat_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col"><strong>glass</strong><br>
+<th id="stat_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col"><strong>glass</strong><br>
 N = 2,890<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
-<th id="stat_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col"><strong>body</strong><br>
+<th id="stat_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col"><strong>body</strong><br>
 N = 4,079<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
-<th id="stat_3" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col"><strong>engine</strong><br>
+<th id="stat_3" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col"><strong>engine</strong><br>
 N = 1,994<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
-<th id="stat_4" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col"><strong>total_loss</strong><br>
+<th id="stat_4" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col"><strong>total_loss</strong><br>
 N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:italic;font-weight:normal;line-height:0;"><sup>1</sup></span></th>
 </tr>
 </thead>
@@ -962,8 +964,8 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">title      =</span> <span class="fu">paste0</span>(<span class="st">"&lt;b&gt;"</span>, region, <span class="st">"&lt;/b&gt;"</span>)</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>type_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Werkstatt=</span><span class="st">"#0066CC"</span>, <span class="at">Glaspartner=</span><span class="st">"#00A9CE"</span>,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Gutachter=</span><span class="st">"#66B5E8"</span>, <span class="at">Abschlepp=</span><span class="st">"#6B7280"</span>, <span class="at">Mietwagen=</span><span class="st">"#FF6600"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>type_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Werkstatt=</span><span class="st">"#4C5FD5"</span>, <span class="at">Glaspartner=</span><span class="st">"#2A9D8F"</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Gutachter=</span><span class="st">"#A9B4F0"</span>, <span class="at">Abschlepp=</span><span class="st">"#6B7280"</span>, <span class="at">Mietwagen=</span><span class="st">"#D96C2C"</span>)</span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>partner_nodes <span class="ot">&lt;-</span> partners <span class="sc">|&gt;</span></span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
@@ -983,16 +985,16 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>nodes <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(region_nodes, partner_nodes)</span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>edges <span class="ot">&lt;-</span> partners <span class="sc">|&gt;</span></span>
 <span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">from =</span> region, <span class="at">to =</span> partner_id) <span class="sc">|&gt;</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="st">"#66B5E8"</span>, <span class="at">width =</span> <span class="dv">1</span>)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="st">"#A9B4F0"</span>, <span class="at">width =</span> <span class="dv">1</span>)</span>
 <span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="fu">visNetwork</span>(nodes, edges, <span class="at">width =</span> <span class="st">"100%"</span>, <span class="at">height =</span> <span class="st">"520px"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Region"</span>,      <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#003781"</span>, <span class="at">border =</span> <span class="st">"#002060"</span>),</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Region"</span>,      <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#27304F"</span>, <span class="at">border =</span> <span class="st">"#181E33"</span>),</span>
 <span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>            <span class="at">font     =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="dv">14</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Werkstatt"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#0066CC"</span>,  <span class="at">border =</span> <span class="st">"#004D99"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Glaspartner"</span>, <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#00A9CE"</span>,  <span class="at">border =</span> <span class="st">"#007A99"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Gutachter"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#66B5E8"</span>,  <span class="at">border =</span> <span class="st">"#3399CC"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Werkstatt"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#4C5FD5"</span>,  <span class="at">border =</span> <span class="st">"#3A49A8"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Glaspartner"</span>, <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#2A9D8F"</span>,  <span class="at">border =</span> <span class="st">"#1F776C"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Gutachter"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#A9B4F0"</span>,  <span class="at">border =</span> <span class="st">"#3399CC"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Abschlepp"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#6B7280"</span>,  <span class="at">border =</span> <span class="st">"#4A4F5A"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Mietwagen"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#FF6600"</span>,  <span class="at">border =</span> <span class="st">"#CC5200"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Mietwagen"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#D96C2C"</span>,  <span class="at">border =</span> <span class="st">"#AD5320"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visOptions</span>(</span>
 <span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">highlightNearest =</span> <span class="fu">list</span>(<span class="at">enabled =</span> <span class="cn">TRUE</span>, <span class="at">degree =</span> <span class="dv">1</span>, <span class="at">hover =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">nodesIdSelection =</span> <span class="fu">list</span>(<span class="at">enabled =</span> <span class="cn">TRUE</span>, <span class="at">main =</span> <span class="st">"Select a partner…"</span>,</span>
@@ -1008,8 +1010,8 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visLayout</span>(<span class="at">randomSeed =</span> <span class="dv">42</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div id="htmlwidget-8ad11e2c0d86cc67a0c0" style="width:100%;height:520px;" class="visNetwork html-widget"></div>
-<script type="application/json" data-for="htmlwidget-8ad11e2c0d86cc67a0c0">{"x":{"nodes":{"id":["Luzern","Tessin","Bern","St.Gallen","Basel","Lausanne","Zürich","Genf","P001","P002","P003","P004","P005","P006","P007","P008","P009","P010","P011","P012","P013","P014","P015","P016","P017","P018","P019","P020","P021","P022","P023","P024","P025","P026","P027","P028","P029","P030","P031","P032","P033","P034","P035","P036","P037","P038","P039","P040","P041","P042","P043","P044","P045","P046","P047","P048","P049","P050","P051","P052","P053","P054","P055","P056","P057","P058","P059","P060"],"label":["Luzern","Tessin","Bern","St.Gallen","Basel","Lausanne","Zürich","Genf","P001","P002","P003","P004","P005","P006","P007","P008","P009","P010","P011","P012","P013","P014","P015","P016","P017","P018","P019","P020","P021","P022","P023","P024","P025","P026","P027","P028","P029","P030","P031","P032","P033","P034","P035","P036","P037","P038","P039","P040","P041","P042","P043","P044","P045","P046","P047","P048","P049","P050","P051","P052","P053","P054","P055","P056","P057","P058","P059","P060"],"group":["Region","Region","Region","Region","Region","Region","Region","Region","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Mietwagen","Mietwagen","Mietwagen","Mietwagen","Mietwagen","Mietwagen","Mietwagen","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter"],"size":[28,28,28,28,28,28,28,28,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12],"font.size":[14,14,14,14,14,14,14,14,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9],"title":["<b>Luzern<\/b>","<b>Tessin<\/b>","<b>Bern<\/b>","<b>St.Gallen<\/b>","<b>Basel<\/b>","<b>Lausanne<\/b>","<b>Zürich<\/b>","<b>Genf<\/b>","<b>Carrosserie GmbH 1<\/b><br>Type: Werkstatt<br>Region: Luzern<br>Capacity: Small","<b>Zentrum AG 2<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Large","<b>Premium Pro 3<\/b><br>Type: Werkstatt<br>Region: Bern<br>Capacity: Small","<b>Expert AG 4<\/b><br>Type: Werkstatt<br>Region: Luzern<br>Capacity: Small","<b>Zentrum 24 5<\/b><br>Type: Werkstatt<br>Region: St.Gallen<br>Capacity: Large","<b>Garage Plus 6<\/b><br>Type: Werkstatt<br>Region: Basel<br>Capacity: Medium","<b>Garage 24 7<\/b><br>Type: Werkstatt<br>Region: Lausanne<br>Capacity: Medium","<b>Quick 24 8<\/b><br>Type: Werkstatt<br>Region: Zürich<br>Capacity: Large","<b>Premium Direkt 9<\/b><br>Type: Werkstatt<br>Region: St.Gallen<br>Capacity: Small","<b>Garage AG 10<\/b><br>Type: Werkstatt<br>Region: St.Gallen<br>Capacity: Medium","<b>Carrosserie 24 11<\/b><br>Type: Werkstatt<br>Region: Basel<br>Capacity: Medium","<b>Quick Swiss 12<\/b><br>Type: Werkstatt<br>Region: St.Gallen<br>Capacity: Medium","<b>Repair Direkt 13<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Medium","<b>Service 24 14<\/b><br>Type: Werkstatt<br>Region: Bern<br>Capacity: Small","<b>Premium Direkt 15<\/b><br>Type: Werkstatt<br>Region: Basel<br>Capacity: Medium","<b>Auto AG 16<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Small","<b>Premium AG 17<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Medium","<b>Repair AG 18<\/b><br>Type: Werkstatt<br>Region: Zürich<br>Capacity: Medium","<b>Quick Plus 19<\/b><br>Type: Werkstatt<br>Region: Basel<br>Capacity: Small","<b>Garage Suisse 20<\/b><br>Type: Werkstatt<br>Region: Genf<br>Capacity: Medium","<b>Service 24 21<\/b><br>Type: Werkstatt<br>Region: Luzern<br>Capacity: Small","<b>Service GmbH 22<\/b><br>Type: Werkstatt<br>Region: Zürich<br>Capacity: Medium","<b>Zentrum GmbH 23<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Medium","<b>Expert Plus 24<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Small","<b>Quick AG 25<\/b><br>Type: Werkstatt<br>Region: Zürich<br>Capacity: Small","<b>GlasXpert 26<\/b><br>Type: Glaspartner<br>Region: Basel<br>Capacity: Small","<b>GlasXpert 27<\/b><br>Type: Glaspartner<br>Region: Bern<br>Capacity: Medium","<b>GlasXpert 28<\/b><br>Type: Glaspartner<br>Region: Luzern<br>Capacity: Medium","<b>GlasXpert 29<\/b><br>Type: Glaspartner<br>Region: Basel<br>Capacity: Medium","<b>GlasXpert 30<\/b><br>Type: Glaspartner<br>Region: Luzern<br>Capacity: Medium","<b>GlasXpert 31<\/b><br>Type: Glaspartner<br>Region: Lausanne<br>Capacity: Small","<b>GlasXpert 32<\/b><br>Type: Glaspartner<br>Region: Lausanne<br>Capacity: Medium","<b>GlasXpert 33<\/b><br>Type: Glaspartner<br>Region: Bern<br>Capacity: Medium","<b>GlasXpert 34<\/b><br>Type: Glaspartner<br>Region: St.Gallen<br>Capacity: Large","<b>GlasXpert 35<\/b><br>Type: Glaspartner<br>Region: Zürich<br>Capacity: Large","<b>Pannenhilfe J<\/b><br>Type: Abschlepp<br>Region: Luzern<br>Capacity: Small","<b>Pannenhilfe K<\/b><br>Type: Abschlepp<br>Region: Zürich<br>Capacity: Medium","<b>Pannenhilfe L<\/b><br>Type: Abschlepp<br>Region: Zürich<br>Capacity: Small","<b>Pannenhilfe M<\/b><br>Type: Abschlepp<br>Region: Luzern<br>Capacity: Small","<b>Pannenhilfe N<\/b><br>Type: Abschlepp<br>Region: Genf<br>Capacity: Small","<b>Pannenhilfe O<\/b><br>Type: Abschlepp<br>Region: Bern<br>Capacity: Small","<b>Pannenhilfe P<\/b><br>Type: Abschlepp<br>Region: Basel<br>Capacity: Medium","<b>Pannenhilfe Q<\/b><br>Type: Abschlepp<br>Region: Zürich<br>Capacity: Medium","<b>MobilityFleet 44<\/b><br>Type: Mietwagen<br>Region: Tessin<br>Capacity: Medium","<b>MobilityFleet 45<\/b><br>Type: Mietwagen<br>Region: Basel<br>Capacity: Large","<b>MobilityFleet 46<\/b><br>Type: Mietwagen<br>Region: Tessin<br>Capacity: Large","<b>MobilityFleet 47<\/b><br>Type: Mietwagen<br>Region: Luzern<br>Capacity: Small","<b>MobilityFleet 48<\/b><br>Type: Mietwagen<br>Region: St.Gallen<br>Capacity: Small","<b>MobilityFleet 49<\/b><br>Type: Mietwagen<br>Region: Tessin<br>Capacity: Small","<b>MobilityFleet 50<\/b><br>Type: Mietwagen<br>Region: Genf<br>Capacity: Medium","<b>Sachverständigenbüro 51<\/b><br>Type: Gutachter<br>Region: Bern<br>Capacity: Small","<b>Sachverständigenbüro 52<\/b><br>Type: Gutachter<br>Region: Bern<br>Capacity: Large","<b>Sachverständigenbüro 53<\/b><br>Type: Gutachter<br>Region: Bern<br>Capacity: Small","<b>Sachverständigenbüro 54<\/b><br>Type: Gutachter<br>Region: Lausanne<br>Capacity: Small","<b>Sachverständigenbüro 55<\/b><br>Type: Gutachter<br>Region: Zürich<br>Capacity: Small","<b>Sachverständigenbüro 56<\/b><br>Type: Gutachter<br>Region: Lausanne<br>Capacity: Small","<b>Sachverständigenbüro 57<\/b><br>Type: Gutachter<br>Region: St.Gallen<br>Capacity: Medium","<b>Sachverständigenbüro 58<\/b><br>Type: Gutachter<br>Region: Zürich<br>Capacity: Medium","<b>Sachverständigenbüro 59<\/b><br>Type: Gutachter<br>Region: Bern<br>Capacity: Small","<b>Sachverständigenbüro 60<\/b><br>Type: Gutachter<br>Region: Basel<br>Capacity: Large"]},"edges":{"from":["Luzern","Tessin","Bern","Luzern","St.Gallen","Basel","Lausanne","Zürich","St.Gallen","St.Gallen","Basel","St.Gallen","Tessin","Bern","Basel","Tessin","Tessin","Zürich","Basel","Genf","Luzern","Zürich","Tessin","Tessin","Zürich","Basel","Bern","Luzern","Basel","Luzern","Lausanne","Lausanne","Bern","St.Gallen","Zürich","Luzern","Zürich","Zürich","Luzern","Genf","Bern","Basel","Zürich","Tessin","Basel","Tessin","Luzern","St.Gallen","Tessin","Genf","Bern","Bern","Bern","Lausanne","Zürich","Lausanne","St.Gallen","Zürich","Bern","Basel"],"to":["P001","P002","P003","P004","P005","P006","P007","P008","P009","P010","P011","P012","P013","P014","P015","P016","P017","P018","P019","P020","P021","P022","P023","P024","P025","P026","P027","P028","P029","P030","P031","P032","P033","P034","P035","P036","P037","P038","P039","P040","P041","P042","P043","P044","P045","P046","P047","P048","P049","P050","P051","P052","P053","P054","P055","P056","P057","P058","P059","P060"],"color":["#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8","#66B5E8"],"width":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot"},"manipulation":{"enabled":false},"groups":{"Region":{"color":{"background":"#003781","border":"#002060"},"font":{"color":"white","size":14,"bold":true}},"Werkstatt":{"color":{"background":"#0066CC","border":"#004D99"}},"Glaspartner":{"color":{"background":"#00A9CE","border":"#007A99"}},"Gutachter":{"color":{"background":"#66B5E8","border":"#3399CC"}},"Abschlepp":{"color":{"background":"#6B7280","border":"#4A4F5A"}},"useDefaultGroups":true,"Mietwagen":{"color":{"background":"#FF6600","border":"#CC5200"}}},"interaction":{"hover":true,"tooltipDelay":100,"zoomSpeed":1},"physics":{"solver":"forceAtlas2Based","stabilization":{"iterations":200},"forceAtlas2Based":{"gravitationalConstant":-60,"springLength":120}},"layout":{"randomSeed":42}},"groups":["Region","Werkstatt","Glaspartner","Abschlepp","Mietwagen","Gutachter"],"width":"100%","height":"520px","idselection":{"enabled":true,"style":"font-size:13px; padding:4px","useLabels":true,"main":"Select a partner…"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":null,"submain":null,"footer":null,"background":"rgba(0, 0, 0, 0)","highlight":{"enabled":true,"hoverNearest":true,"degree":1,"algorithm":"all","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":false,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"},"legend":{"width":0.15,"useGroups":true,"position":"right","ncol":1,"stepX":100,"stepY":100,"zoom":true,"main":{"text":"Node Type","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:14px;text-align:center;"}},"tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);"},"evals":[],"jsHooks":[]}</script>
+<div id="htmlwidget-ce34952094f00e723e77" style="width:100%;height:520px;" class="visNetwork html-widget"></div>
+<script type="application/json" data-for="htmlwidget-ce34952094f00e723e77">{"x":{"nodes":{"id":["Luzern","Tessin","Bern","St.Gallen","Basel","Lausanne","Zürich","Genf","P001","P002","P003","P004","P005","P006","P007","P008","P009","P010","P011","P012","P013","P014","P015","P016","P017","P018","P019","P020","P021","P022","P023","P024","P025","P026","P027","P028","P029","P030","P031","P032","P033","P034","P035","P036","P037","P038","P039","P040","P041","P042","P043","P044","P045","P046","P047","P048","P049","P050","P051","P052","P053","P054","P055","P056","P057","P058","P059","P060"],"label":["Luzern","Tessin","Bern","St.Gallen","Basel","Lausanne","Zürich","Genf","P001","P002","P003","P004","P005","P006","P007","P008","P009","P010","P011","P012","P013","P014","P015","P016","P017","P018","P019","P020","P021","P022","P023","P024","P025","P026","P027","P028","P029","P030","P031","P032","P033","P034","P035","P036","P037","P038","P039","P040","P041","P042","P043","P044","P045","P046","P047","P048","P049","P050","P051","P052","P053","P054","P055","P056","P057","P058","P059","P060"],"group":["Region","Region","Region","Region","Region","Region","Region","Region","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Werkstatt","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Glaspartner","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Abschlepp","Mietwagen","Mietwagen","Mietwagen","Mietwagen","Mietwagen","Mietwagen","Mietwagen","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter","Gutachter"],"size":[28,28,28,28,28,28,28,28,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12],"font.size":[14,14,14,14,14,14,14,14,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9],"title":["<b>Luzern<\/b>","<b>Tessin<\/b>","<b>Bern<\/b>","<b>St.Gallen<\/b>","<b>Basel<\/b>","<b>Lausanne<\/b>","<b>Zürich<\/b>","<b>Genf<\/b>","<b>Carrosserie GmbH 1<\/b><br>Type: Werkstatt<br>Region: Luzern<br>Capacity: Small","<b>Zentrum AG 2<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Large","<b>Premium Pro 3<\/b><br>Type: Werkstatt<br>Region: Bern<br>Capacity: Small","<b>Expert AG 4<\/b><br>Type: Werkstatt<br>Region: Luzern<br>Capacity: Small","<b>Zentrum 24 5<\/b><br>Type: Werkstatt<br>Region: St.Gallen<br>Capacity: Large","<b>Garage Plus 6<\/b><br>Type: Werkstatt<br>Region: Basel<br>Capacity: Medium","<b>Garage 24 7<\/b><br>Type: Werkstatt<br>Region: Lausanne<br>Capacity: Medium","<b>Quick 24 8<\/b><br>Type: Werkstatt<br>Region: Zürich<br>Capacity: Large","<b>Premium Direkt 9<\/b><br>Type: Werkstatt<br>Region: St.Gallen<br>Capacity: Small","<b>Garage AG 10<\/b><br>Type: Werkstatt<br>Region: St.Gallen<br>Capacity: Medium","<b>Carrosserie 24 11<\/b><br>Type: Werkstatt<br>Region: Basel<br>Capacity: Medium","<b>Quick Swiss 12<\/b><br>Type: Werkstatt<br>Region: St.Gallen<br>Capacity: Medium","<b>Repair Direkt 13<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Medium","<b>Service 24 14<\/b><br>Type: Werkstatt<br>Region: Bern<br>Capacity: Small","<b>Premium Direkt 15<\/b><br>Type: Werkstatt<br>Region: Basel<br>Capacity: Medium","<b>Auto AG 16<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Small","<b>Premium AG 17<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Medium","<b>Repair AG 18<\/b><br>Type: Werkstatt<br>Region: Zürich<br>Capacity: Medium","<b>Quick Plus 19<\/b><br>Type: Werkstatt<br>Region: Basel<br>Capacity: Small","<b>Garage Suisse 20<\/b><br>Type: Werkstatt<br>Region: Genf<br>Capacity: Medium","<b>Service 24 21<\/b><br>Type: Werkstatt<br>Region: Luzern<br>Capacity: Small","<b>Service GmbH 22<\/b><br>Type: Werkstatt<br>Region: Zürich<br>Capacity: Medium","<b>Zentrum GmbH 23<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Medium","<b>Expert Plus 24<\/b><br>Type: Werkstatt<br>Region: Tessin<br>Capacity: Small","<b>Quick AG 25<\/b><br>Type: Werkstatt<br>Region: Zürich<br>Capacity: Small","<b>GlasXpert 26<\/b><br>Type: Glaspartner<br>Region: Basel<br>Capacity: Small","<b>GlasXpert 27<\/b><br>Type: Glaspartner<br>Region: Bern<br>Capacity: Medium","<b>GlasXpert 28<\/b><br>Type: Glaspartner<br>Region: Luzern<br>Capacity: Medium","<b>GlasXpert 29<\/b><br>Type: Glaspartner<br>Region: Basel<br>Capacity: Medium","<b>GlasXpert 30<\/b><br>Type: Glaspartner<br>Region: Luzern<br>Capacity: Medium","<b>GlasXpert 31<\/b><br>Type: Glaspartner<br>Region: Lausanne<br>Capacity: Small","<b>GlasXpert 32<\/b><br>Type: Glaspartner<br>Region: Lausanne<br>Capacity: Medium","<b>GlasXpert 33<\/b><br>Type: Glaspartner<br>Region: Bern<br>Capacity: Medium","<b>GlasXpert 34<\/b><br>Type: Glaspartner<br>Region: St.Gallen<br>Capacity: Large","<b>GlasXpert 35<\/b><br>Type: Glaspartner<br>Region: Zürich<br>Capacity: Large","<b>Pannenhilfe J<\/b><br>Type: Abschlepp<br>Region: Luzern<br>Capacity: Small","<b>Pannenhilfe K<\/b><br>Type: Abschlepp<br>Region: Zürich<br>Capacity: Medium","<b>Pannenhilfe L<\/b><br>Type: Abschlepp<br>Region: Zürich<br>Capacity: Small","<b>Pannenhilfe M<\/b><br>Type: Abschlepp<br>Region: Luzern<br>Capacity: Small","<b>Pannenhilfe N<\/b><br>Type: Abschlepp<br>Region: Genf<br>Capacity: Small","<b>Pannenhilfe O<\/b><br>Type: Abschlepp<br>Region: Bern<br>Capacity: Small","<b>Pannenhilfe P<\/b><br>Type: Abschlepp<br>Region: Basel<br>Capacity: Medium","<b>Pannenhilfe Q<\/b><br>Type: Abschlepp<br>Region: Zürich<br>Capacity: Medium","<b>MobilityFleet 44<\/b><br>Type: Mietwagen<br>Region: Tessin<br>Capacity: Medium","<b>MobilityFleet 45<\/b><br>Type: Mietwagen<br>Region: Basel<br>Capacity: Large","<b>MobilityFleet 46<\/b><br>Type: Mietwagen<br>Region: Tessin<br>Capacity: Large","<b>MobilityFleet 47<\/b><br>Type: Mietwagen<br>Region: Luzern<br>Capacity: Small","<b>MobilityFleet 48<\/b><br>Type: Mietwagen<br>Region: St.Gallen<br>Capacity: Small","<b>MobilityFleet 49<\/b><br>Type: Mietwagen<br>Region: Tessin<br>Capacity: Small","<b>MobilityFleet 50<\/b><br>Type: Mietwagen<br>Region: Genf<br>Capacity: Medium","<b>Sachverständigenbüro 51<\/b><br>Type: Gutachter<br>Region: Bern<br>Capacity: Small","<b>Sachverständigenbüro 52<\/b><br>Type: Gutachter<br>Region: Bern<br>Capacity: Large","<b>Sachverständigenbüro 53<\/b><br>Type: Gutachter<br>Region: Bern<br>Capacity: Small","<b>Sachverständigenbüro 54<\/b><br>Type: Gutachter<br>Region: Lausanne<br>Capacity: Small","<b>Sachverständigenbüro 55<\/b><br>Type: Gutachter<br>Region: Zürich<br>Capacity: Small","<b>Sachverständigenbüro 56<\/b><br>Type: Gutachter<br>Region: Lausanne<br>Capacity: Small","<b>Sachverständigenbüro 57<\/b><br>Type: Gutachter<br>Region: St.Gallen<br>Capacity: Medium","<b>Sachverständigenbüro 58<\/b><br>Type: Gutachter<br>Region: Zürich<br>Capacity: Medium","<b>Sachverständigenbüro 59<\/b><br>Type: Gutachter<br>Region: Bern<br>Capacity: Small","<b>Sachverständigenbüro 60<\/b><br>Type: Gutachter<br>Region: Basel<br>Capacity: Large"]},"edges":{"from":["Luzern","Tessin","Bern","Luzern","St.Gallen","Basel","Lausanne","Zürich","St.Gallen","St.Gallen","Basel","St.Gallen","Tessin","Bern","Basel","Tessin","Tessin","Zürich","Basel","Genf","Luzern","Zürich","Tessin","Tessin","Zürich","Basel","Bern","Luzern","Basel","Luzern","Lausanne","Lausanne","Bern","St.Gallen","Zürich","Luzern","Zürich","Zürich","Luzern","Genf","Bern","Basel","Zürich","Tessin","Basel","Tessin","Luzern","St.Gallen","Tessin","Genf","Bern","Bern","Bern","Lausanne","Zürich","Lausanne","St.Gallen","Zürich","Bern","Basel"],"to":["P001","P002","P003","P004","P005","P006","P007","P008","P009","P010","P011","P012","P013","P014","P015","P016","P017","P018","P019","P020","P021","P022","P023","P024","P025","P026","P027","P028","P029","P030","P031","P032","P033","P034","P035","P036","P037","P038","P039","P040","P041","P042","P043","P044","P045","P046","P047","P048","P049","P050","P051","P052","P053","P054","P055","P056","P057","P058","P059","P060"],"color":["#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0","#A9B4F0"],"width":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},"nodesToDataframe":true,"edgesToDataframe":true,"options":{"width":"100%","height":"100%","nodes":{"shape":"dot"},"manipulation":{"enabled":false},"groups":{"Region":{"color":{"background":"#27304F","border":"#181E33"},"font":{"color":"white","size":14,"bold":true}},"Werkstatt":{"color":{"background":"#4C5FD5","border":"#3A49A8"}},"Glaspartner":{"color":{"background":"#2A9D8F","border":"#1F776C"}},"Gutachter":{"color":{"background":"#A9B4F0","border":"#3399CC"}},"Abschlepp":{"color":{"background":"#6B7280","border":"#4A4F5A"}},"useDefaultGroups":true,"Mietwagen":{"color":{"background":"#D96C2C","border":"#AD5320"}}},"interaction":{"hover":true,"tooltipDelay":100,"zoomSpeed":1},"physics":{"solver":"forceAtlas2Based","stabilization":{"iterations":200},"forceAtlas2Based":{"gravitationalConstant":-60,"springLength":120}},"layout":{"randomSeed":42}},"groups":["Region","Werkstatt","Glaspartner","Abschlepp","Mietwagen","Gutachter"],"width":"100%","height":"520px","idselection":{"enabled":true,"style":"font-size:13px; padding:4px","useLabels":true,"main":"Select a partner…"},"byselection":{"enabled":false,"style":"width: 150px; height: 26px","multiple":false,"hideColor":"rgba(200,200,200,0.5)","highlight":false},"main":null,"submain":null,"footer":null,"background":"rgba(0, 0, 0, 0)","highlight":{"enabled":true,"hoverNearest":true,"degree":1,"algorithm":"all","hideColor":"rgba(200,200,200,0.5)","labelOnly":true},"collapse":{"enabled":false,"fit":false,"resetHighlight":true,"clusterOptions":null,"keepCoord":true,"labelSuffix":"(cluster)"},"legend":{"width":0.15,"useGroups":true,"position":"right","ncol":1,"stepX":100,"stepY":100,"zoom":true,"main":{"text":"Node Type","style":"font-family:Georgia, Times New Roman, Times, serif;font-weight:bold;font-size:14px;text-align:center;"}},"tooltipStay":300,"tooltipStyle":"position: fixed;visibility:hidden;padding: 5px;white-space: nowrap;font-family: verdana;font-size:14px;font-color:#000000;background-color: #f5f4ed;-moz-border-radius: 3px;-webkit-border-radius: 3px;border-radius: 3px;border: 1px solid #808074;box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -1033,14 +1035,14 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> scales<span class="sc">::</span><span class="fu">comma</span>(n)), <span class="at">size =</span> <span class="fl">2.8</span>, <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">low  =</span> <span class="st">"#66B5E8"</span>,</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">high =</span> <span class="st">"#003781"</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">low  =</span> <span class="st">"#A9B4F0"</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">high =</span> <span class="st">"#27304F"</span>,</span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Claims"</span></span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Claim Volume by Region × Type"</span>,</span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"2021–2024"</span>,</span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Claim Type"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>(<span class="at">grid =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>(<span class="at">grid =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1080,17 +1082,17 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Waterfall-style funnel using lollipop</span></span>
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(event_durations, <span class="fu">aes</span>(<span class="at">x =</span> event_type, <span class="at">y =</span> median_days)) <span class="sc">+</span></span>
 <span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> event_type, <span class="at">yend =</span> <span class="dv">0</span>),</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>               <span class="at">colour =</span> <span class="st">"#66B5E8"</span>, <span class="at">linewidth =</span> <span class="fl">2.5</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#003781"</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>               <span class="at">colour =</span> <span class="st">"#A9B4F0"</span>, <span class="at">linewidth =</span> <span class="fl">2.5</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#27304F"</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
 <span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> p25, <span class="at">ymax =</span> p75),</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>                <span class="at">colour =</span> <span class="st">"#0066CC"</span>, <span class="at">width =</span> <span class="fl">0.25</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>                <span class="at">colour =</span> <span class="st">"#4C5FD5"</span>, <span class="at">width =</span> <span class="fl">0.25</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
 <span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"%.1fd"</span>, median_days)),</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">1.2</span>, <span class="at">size =</span> <span class="fl">3.2</span>, <span class="at">colour =</span> <span class="st">"#003781"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">1.2</span>, <span class="at">size =</span> <span class="fl">3.2</span>, <span class="at">colour =</span> <span class="st">"#27304F"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
 <span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.2</span>))) <span class="sc">+</span></span>
 <span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Median Duration at Each Process Step"</span>,</span>
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Error bars = IQR (25th–75th percentile) · d = days"</span>,</span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Process Step"</span>, <span class="at">y =</span> <span class="st">"Days (median)"</span>) <span class="sc">+</span></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1126,7 +1128,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> claim_type, <span class="at">y =</span> median_days, <span class="at">fill =</span> event_type)) <span class="sc">+</span></span>
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
 <span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">RepairEnd =</span> <span class="st">"#0066CC"</span>, <span class="at">Closed =</span> <span class="st">"#003781"</span>),</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">RepairEnd =</span> <span class="st">"#4C5FD5"</span>, <span class="at">Closed =</span> <span class="st">"#27304F"</span>),</span>
 <span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="at">RepairEnd =</span> <span class="st">"Repair completed"</span>, <span class="at">Closed =</span> <span class="st">"Claim closed"</span>),</span>
 <span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">name   =</span> <span class="cn">NULL</span></span>
 <span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
@@ -1134,7 +1136,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Days from FNOL to Key Milestones"</span>,</span>
 <span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"By claim type · Median across 2021–2024"</span>,</span>
 <span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Claim Type"</span>, <span class="at">y =</span> <span class="st">"Days since FNOL (median)"</span>) <span class="sc">+</span></span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1213,17 +1215,17 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>plot_ranked <span class="ot">&lt;-</span> <span class="cf">function</span>(df, title) {</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> avg_cost, <span class="at">y =</span> <span class="fu">reorder</span>(name, <span class="sc">-</span>avg_cost))) <span class="sc">+</span></span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> <span class="fu">mean</span>(kpis<span class="sc">$</span>avg_cost), <span class="at">yend =</span> <span class="fu">reorder</span>(name, <span class="sc">-</span>avg_cost)),</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>                 <span class="at">colour =</span> <span class="st">"#66B5E8"</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>                 <span class="at">colour =</span> <span class="st">"#A9B4F0"</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> highlight), <span class="at">size =</span> <span class="dv">4</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">mean</span>(kpis<span class="sc">$</span>avg_cost),</span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>               <span class="at">linetype   =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"#6B7280"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">prefix =</span> <span class="st">"CHF "</span>, <span class="at">big.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Top 10 (lowest cost)"</span>    <span class="ot">=</span> <span class="st">"#00A9CE"</span>,</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bottom 10 (highest cost)"</span> <span class="ot">=</span> <span class="st">"#FF6600"</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Top 10 (lowest cost)"</span>    <span class="ot">=</span> <span class="st">"#2A9D8F"</span>,</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bottom 10 (highest cost)"</span> <span class="ot">=</span> <span class="st">"#D96C2C"</span></span>
 <span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">+</span></span>
 <span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> title, <span class="at">x =</span> <span class="st">"Avg. Repair Cost"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_allianz</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_portfolio</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
 <span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ranked</span>(top10, <span class="st">"Top 10 — Lowest Cost Partners"</span>)</span>
@@ -1241,23 +1243,23 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div id="thyzsqdfds" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#thyzsqdfds table {
+<div id="nkhuizmbqr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nkhuizmbqr table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#thyzsqdfds thead, #thyzsqdfds tbody, #thyzsqdfds tfoot, #thyzsqdfds tr, #thyzsqdfds td, #thyzsqdfds th {
+#nkhuizmbqr thead, #nkhuizmbqr tbody, #nkhuizmbqr tfoot, #nkhuizmbqr tr, #nkhuizmbqr td, #nkhuizmbqr th {
   border-style: none;
 }
 
-#thyzsqdfds p {
+#nkhuizmbqr p {
   margin: 0;
   padding: 0;
 }
 
-#thyzsqdfds .gt_table {
+#nkhuizmbqr .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1283,12 +1285,12 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-left-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_caption {
+#nkhuizmbqr .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#thyzsqdfds .gt_title {
+#nkhuizmbqr .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1300,7 +1302,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-bottom-width: 0;
 }
 
-#thyzsqdfds .gt_subtitle {
+#nkhuizmbqr .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1312,7 +1314,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-top-width: 0;
 }
 
-#thyzsqdfds .gt_heading {
+#nkhuizmbqr .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1324,13 +1326,13 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-right-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_bottom_border {
+#nkhuizmbqr .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_col_headings {
+#nkhuizmbqr .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1345,7 +1347,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-right-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_col_heading {
+#nkhuizmbqr .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1365,7 +1367,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   overflow-x: hidden;
 }
 
-#thyzsqdfds .gt_column_spanner_outer {
+#nkhuizmbqr .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1377,15 +1379,15 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   padding-right: 4px;
 }
 
-#thyzsqdfds .gt_column_spanner_outer:first-child {
+#nkhuizmbqr .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#thyzsqdfds .gt_column_spanner_outer:last-child {
+#nkhuizmbqr .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#thyzsqdfds .gt_column_spanner {
+#nkhuizmbqr .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1397,11 +1399,11 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   width: 100%;
 }
 
-#thyzsqdfds .gt_spanner_row {
+#nkhuizmbqr .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#thyzsqdfds .gt_group_heading {
+#nkhuizmbqr .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1427,7 +1429,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   text-align: left;
 }
 
-#thyzsqdfds .gt_empty_group_heading {
+#nkhuizmbqr .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1442,15 +1444,15 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   vertical-align: middle;
 }
 
-#thyzsqdfds .gt_from_md > :first-child {
+#nkhuizmbqr .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#thyzsqdfds .gt_from_md > :last-child {
+#nkhuizmbqr .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#thyzsqdfds .gt_row {
+#nkhuizmbqr .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1469,7 +1471,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   overflow-x: hidden;
 }
 
-#thyzsqdfds .gt_stub {
+#nkhuizmbqr .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1482,7 +1484,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   padding-right: 5px;
 }
 
-#thyzsqdfds .gt_stub_row_group {
+#nkhuizmbqr .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1496,15 +1498,15 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   vertical-align: top;
 }
 
-#thyzsqdfds .gt_row_group_first td {
+#nkhuizmbqr .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#thyzsqdfds .gt_row_group_first th {
+#nkhuizmbqr .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#thyzsqdfds .gt_summary_row {
+#nkhuizmbqr .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1514,16 +1516,16 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   padding-right: 5px;
 }
 
-#thyzsqdfds .gt_first_summary_row {
+#nkhuizmbqr .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_first_summary_row.thick {
+#nkhuizmbqr .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#thyzsqdfds .gt_last_summary_row {
+#nkhuizmbqr .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1533,7 +1535,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-bottom-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_grand_summary_row {
+#nkhuizmbqr .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1543,7 +1545,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   padding-right: 5px;
 }
 
-#thyzsqdfds .gt_first_grand_summary_row {
+#nkhuizmbqr .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1553,7 +1555,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-top-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_last_grand_summary_row_top {
+#nkhuizmbqr .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1563,11 +1565,11 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-bottom-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_striped {
+#nkhuizmbqr .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#thyzsqdfds .gt_table_body {
+#nkhuizmbqr .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1576,7 +1578,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-bottom-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_footnotes {
+#nkhuizmbqr .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1590,7 +1592,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-right-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_footnote {
+#nkhuizmbqr .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1599,7 +1601,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   padding-right: 5px;
 }
 
-#thyzsqdfds .gt_sourcenotes {
+#nkhuizmbqr .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1613,7 +1615,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   border-right-color: #D3D3D3;
 }
 
-#thyzsqdfds .gt_sourcenote {
+#nkhuizmbqr .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1621,72 +1623,72 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
   padding-right: 5px;
 }
 
-#thyzsqdfds .gt_left {
+#nkhuizmbqr .gt_left {
   text-align: left;
 }
 
-#thyzsqdfds .gt_center {
+#nkhuizmbqr .gt_center {
   text-align: center;
 }
 
-#thyzsqdfds .gt_right {
+#nkhuizmbqr .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#thyzsqdfds .gt_font_normal {
+#nkhuizmbqr .gt_font_normal {
   font-weight: normal;
 }
 
-#thyzsqdfds .gt_font_bold {
+#nkhuizmbqr .gt_font_bold {
   font-weight: bold;
 }
 
-#thyzsqdfds .gt_font_italic {
+#nkhuizmbqr .gt_font_italic {
   font-style: italic;
 }
 
-#thyzsqdfds .gt_super {
+#nkhuizmbqr .gt_super {
   font-size: 65%;
 }
 
-#thyzsqdfds .gt_footnote_marks {
+#nkhuizmbqr .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#thyzsqdfds .gt_asterisk {
+#nkhuizmbqr .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#thyzsqdfds .gt_indent_1 {
+#nkhuizmbqr .gt_indent_1 {
   text-indent: 5px;
 }
 
-#thyzsqdfds .gt_indent_2 {
+#nkhuizmbqr .gt_indent_2 {
   text-indent: 10px;
 }
 
-#thyzsqdfds .gt_indent_3 {
+#nkhuizmbqr .gt_indent_3 {
   text-indent: 15px;
 }
 
-#thyzsqdfds .gt_indent_4 {
+#nkhuizmbqr .gt_indent_4 {
   text-indent: 20px;
 }
 
-#thyzsqdfds .gt_indent_5 {
+#nkhuizmbqr .gt_indent_5 {
   text-indent: 25px;
 }
 
-#thyzsqdfds .katex-display {
+#nkhuizmbqr .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#thyzsqdfds div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nkhuizmbqr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1700,14 +1702,14 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td colspan="8" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border">Inline bars show relative cost and duration</td>
 </tr>
 <tr class="gt_col_headings header">
-<th id="name" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col">name</th>
-<th id="type" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col">type</th>
-<th id="region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col">region</th>
-<th id="n_claims" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col">n_claims</th>
-<th id="avg_cost" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col">avg_cost</th>
-<th id="avg_duration" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col">avg_duration</th>
-<th id="avg_csat" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col">avg_csat</th>
-<th id="reopen_rate" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #003781; color: #FFFFFF; font-weight: bold" scope="col">reopen_rate</th>
+<th id="name" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col">name</th>
+<th id="type" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col">type</th>
+<th id="region" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col">region</th>
+<th id="n_claims" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col">n_claims</th>
+<th id="avg_cost" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col">avg_cost</th>
+<th id="avg_duration" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col">avg_duration</th>
+<th id="avg_csat" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col">avg_csat</th>
+<th id="reopen_rate" class="gt_col_heading gt_columns_bottom_border gt_right" data-quarto-table-cell-role="th" style="background-color: #27304F; color: #FFFFFF; font-weight: bold" scope="col">reopen_rate</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
@@ -1716,9 +1718,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">Zürich</td>
 <td class="gt_row gt_right" headers="n_claims">259</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #003781; color: #FFFFFF">381</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #27304F; color: #FFFFFF">381</td>
 <td class="gt_row gt_right" headers="avg_duration">1.9</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #919CA0; color: #FFFFFF">9.0</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #789476; color: #FFFFFF">9.0</td>
 <td class="gt_row gt_right" headers="reopen_rate">3.5%</td>
 </tr>
 <tr class="even">
@@ -1726,9 +1728,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">Lausanne</td>
 <td class="gt_row gt_right" headers="n_claims">219</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #003781; color: #FFFFFF">422</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #27304F; color: #FFFFFF">422</td>
 <td class="gt_row gt_right" headers="avg_duration">1.3</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #819FAA; color: #FFFFFF">9.2</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #6C967C; color: #FFFFFF">9.2</td>
 <td class="gt_row gt_right" headers="reopen_rate">4.6%</td>
 </tr>
 <tr class="odd">
@@ -1736,9 +1738,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">Bern</td>
 <td class="gt_row gt_right" headers="n_claims">247</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #003781; color: #FFFFFF">451</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #27304F; color: #FFFFFF">451</td>
 <td class="gt_row gt_right" headers="avg_duration">1.9</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #9E9995; color: #FFFFFF">8.7</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #829171; color: #FFFFFF">8.7</td>
 <td class="gt_row gt_right" headers="reopen_rate">3.2%</td>
 </tr>
 <tr class="even">
@@ -1746,9 +1748,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">Luzern</td>
 <td class="gt_row gt_right" headers="n_claims">210</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #003781; color: #FFFFFF">452</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #27304F; color: #FFFFFF">452</td>
 <td class="gt_row gt_right" headers="avg_duration">1.9</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #AB958A; color: #FFFFFF">8.5</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #8D8F6B; color: #FFFFFF">8.5</td>
 <td class="gt_row gt_right" headers="reopen_rate">4.3%</td>
 </tr>
 <tr class="odd">
@@ -1756,9 +1758,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">Basel</td>
 <td class="gt_row gt_right" headers="n_claims">216</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #013781; color: #FFFFFF">513</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #273050; color: #FFFFFF">513</td>
 <td class="gt_row gt_right" headers="avg_duration">2.4</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #AE9487; color: #FFFFFF">8.4</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #908E69; color: #FFFFFF">8.4</td>
 <td class="gt_row gt_right" headers="reopen_rate">6.0%</td>
 </tr>
 <tr class="even">
@@ -1766,9 +1768,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">Bern</td>
 <td class="gt_row gt_right" headers="n_claims">257</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #013881; color: #FFFFFF">524</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #283150; color: #FFFFFF">524</td>
 <td class="gt_row gt_right" headers="avg_duration">2.4</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #919C9F; color: #FFFFFF">9.0</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #789476; color: #FFFFFF">9.0</td>
 <td class="gt_row gt_right" headers="reopen_rate">5.1%</td>
 </tr>
 <tr class="odd">
@@ -1776,9 +1778,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">Luzern</td>
 <td class="gt_row gt_right" headers="n_claims">197</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #013882; color: #FFFFFF">548</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #283150; color: #FFFFFF">548</td>
 <td class="gt_row gt_right" headers="avg_duration">1.6</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #979A9B; color: #FFFFFF">8.9</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #7D9374; color: #FFFFFF">8.9</td>
 <td class="gt_row gt_right" headers="reopen_rate">2.5%</td>
 </tr>
 <tr class="even">
@@ -1786,9 +1788,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">Basel</td>
 <td class="gt_row gt_right" headers="n_claims">214</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #013882; color: #FFFFFF">565</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #283150; color: #FFFFFF">565</td>
 <td class="gt_row gt_right" headers="avg_duration">2.3</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #A49790; color: #FFFFFF">8.6</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #87906E; color: #FFFFFF">8.6</td>
 <td class="gt_row gt_right" headers="reopen_rate">4.7%</td>
 </tr>
 <tr class="odd">
@@ -1796,9 +1798,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">Lausanne</td>
 <td class="gt_row gt_right" headers="n_claims">204</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #013882; color: #FFFFFF">573</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #283150; color: #FFFFFF">573</td>
 <td class="gt_row gt_right" headers="avg_duration">2.0</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #AA958B; color: #FFFFFF">8.5</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #8C8F6B; color: #FFFFFF">8.5</td>
 <td class="gt_row gt_right" headers="reopen_rate">3.4%</td>
 </tr>
 <tr class="even">
@@ -1806,9 +1808,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Glaspartner</td>
 <td class="gt_row gt_left" headers="region">St.Gallen</td>
 <td class="gt_row gt_right" headers="n_claims">205</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #013882; color: #FFFFFF">578</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #283150; color: #FFFFFF">578</td>
 <td class="gt_row gt_right" headers="avg_duration">2.0</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #949B9D; color: #FFFFFF">8.9</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #7A9375; color: #FFFFFF">8.9</td>
 <td class="gt_row gt_right" headers="reopen_rate">2.0%</td>
 </tr>
 <tr class="odd">
@@ -1816,9 +1818,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Werkstatt</td>
 <td class="gt_row gt_left" headers="region">Genf</td>
 <td class="gt_row gt_right" headers="n_claims">125</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #11418A; color: #FFFFFF">3,153</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #313A5C; color: #FFFFFF">3,153</td>
 <td class="gt_row gt_right" headers="avg_duration">9.4</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #9C9997; color: #FFFFFF">8.8</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #809272; color: #FFFFFF">8.8</td>
 <td class="gt_row gt_right" headers="reopen_rate">4.8%</td>
 </tr>
 <tr class="even">
@@ -1826,9 +1828,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Werkstatt</td>
 <td class="gt_row gt_left" headers="region">Basel</td>
 <td class="gt_row gt_right" headers="n_claims">132</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #12418A; color: #FFFFFF">3,200</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #323B5C; color: #FFFFFF">3,200</td>
 <td class="gt_row gt_right" headers="avg_duration">11.0</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #939B9E; color: #FFFFFF">8.9</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #799376; color: #FFFFFF">8.9</td>
 <td class="gt_row gt_right" headers="reopen_rate">6.1%</td>
 </tr>
 <tr class="odd">
@@ -1836,9 +1838,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Werkstatt</td>
 <td class="gt_row gt_left" headers="region">Zürich</td>
 <td class="gt_row gt_right" headers="n_claims">171</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #12418A; color: #FFFFFF">3,204</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #323B5C; color: #FFFFFF">3,204</td>
 <td class="gt_row gt_right" headers="avg_duration">9.1</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #B09486; color: #FFFFFF">8.4</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #918E68; color: #FFFFFF">8.4</td>
 <td class="gt_row gt_right" headers="reopen_rate">4.7%</td>
 </tr>
 <tr class="even">
@@ -1846,9 +1848,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Werkstatt</td>
 <td class="gt_row gt_left" headers="region">St.Gallen</td>
 <td class="gt_row gt_right" headers="n_claims">133</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #13428B; color: #FFFFFF">3,387</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #323B5D; color: #FFFFFF">3,387</td>
 <td class="gt_row gt_right" headers="avg_duration">9.2</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #999A9A; color: #FFFFFF">8.8</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #7E9273; color: #FFFFFF">8.8</td>
 <td class="gt_row gt_right" headers="reopen_rate">2.3%</td>
 </tr>
 <tr class="odd">
@@ -1856,9 +1858,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <td class="gt_row gt_center" headers="type">Werkstatt</td>
 <td class="gt_row gt_left" headers="region">Bern</td>
 <td class="gt_row gt_right" headers="n_claims">152</td>
-<td class="gt_row gt_right" headers="avg_cost" style="background-color: #13428B; color: #FFFFFF">3,413</td>
+<td class="gt_row gt_right" headers="avg_cost" style="background-color: #323B5D; color: #FFFFFF">3,413</td>
 <td class="gt_row gt_right" headers="avg_duration">11.8</td>
-<td class="gt_row gt_right" headers="avg_csat" style="background-color: #B19385; color: #FFFFFF">8.4</td>
+<td class="gt_row gt_right" headers="avg_csat" style="background-color: #918D68; color: #FFFFFF">8.4</td>
 <td class="gt_row gt_right" headers="reopen_rate">7.9%</td>
 </tr>
 </tbody>
@@ -1881,22 +1883,22 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">aes</span>(<span class="at">x =</span> region, <span class="at">y =</span> pct_steered, <span class="at">fill =</span> claim_type)) <span class="sc">+</span></span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>, <span class="at">width =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">glass=</span><span class="st">"#003781"</span>, <span class="at">body=</span><span class="st">"#0066CC"</span>, <span class="at">engine=</span><span class="st">"#00A9CE"</span>, <span class="at">total_loss=</span><span class="st">"#FF6600"</span>),</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">glass=</span><span class="st">"#27304F"</span>, <span class="at">body=</span><span class="st">"#4C5FD5"</span>, <span class="at">engine=</span><span class="st">"#2A9D8F"</span>, <span class="at">total_loss=</span><span class="st">"#D96C2C"</span>),</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">name   =</span> <span class="st">"Claim Type"</span></span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Steering Rate by Claim Type × Region"</span>,</span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Proportion of claims routed to network partner"</span>,</span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Steering Rate"</span>) <span class="sc">+</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>() <span class="sc">+</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>() <span class="sc">+</span></span>
 <span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">30</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(p_steer) <span class="sc">|&gt;</span></span>
 <span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(<span class="at">legend =</span> <span class="fu">list</span>(<span class="at">orientation =</span> <span class="st">"h"</span>, <span class="at">y =</span> <span class="sc">-</span><span class="fl">0.2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-2477cab6046080196a57" style="width:100%;height:288px;"></div>
-<script type="application/json" data-for="htmlwidget-2477cab6046080196a57">{"x":{"data":[{"orientation":"v","width":[0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875],"base":[0,0,0,0,0,0,0,0],"x":[0.71875,1.71875,2.71875,3.71875,4.71875,5.71875,6.71875,7.71875],"y":[0.81470588235294117,0.77857142857142858,0.74257425742574257,0.73139158576051777,0.74570446735395191,0.75394321766561512,0.77725118483412325,0.79113018597997142],"text":["region: Basel<br />pct_steered: 0.8147059<br />claim_type: glass","region: Bern<br />pct_steered: 0.7785714<br />claim_type: glass","region: Genf<br />pct_steered: 0.7425743<br />claim_type: glass","region: Lausanne<br />pct_steered: 0.7313916<br />claim_type: glass","region: Luzern<br />pct_steered: 0.7457045<br />claim_type: glass","region: St.Gallen<br />pct_steered: 0.7539432<br />claim_type: glass","region: Tessin<br />pct_steered: 0.7772512<br />claim_type: glass","region: Zürich<br />pct_steered: 0.7911302<br />claim_type: glass"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(0,55,129,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"glass","legendgroup":"glass","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875],"base":[0,0,0,0,0,0,0,0],"x":[0.90625,1.90625,2.90625,3.90625,4.90625,5.90625,6.90625,7.90625],"y":[0.64621676891615543,0.68026101141924955,0.60847880299251866,0.55415617128463479,0.5679012345679012,0.53164556962025311,0.61022364217252401,0.68011257035647277],"text":["region: Basel<br />pct_steered: 0.6462168<br />claim_type: body","region: Bern<br />pct_steered: 0.6802610<br />claim_type: body","region: Genf<br />pct_steered: 0.6084788<br />claim_type: body","region: Lausanne<br />pct_steered: 0.5541562<br />claim_type: body","region: Luzern<br />pct_steered: 0.5679012<br />claim_type: body","region: St.Gallen<br />pct_steered: 0.5316456<br />claim_type: body","region: Tessin<br />pct_steered: 0.6102236<br />claim_type: body","region: Zürich<br />pct_steered: 0.6801126<br />claim_type: body"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(0,102,204,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"body","legendgroup":"body","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875],"base":[0,0,0,0,0,0,0,0],"x":[1.09375,2.09375,3.09375,4.09375,5.09375,6.09375,7.09375,8.09375],"y":[0.54621848739495793,0.53521126760563376,0.48837209302325579,0.52195121951219514,0.44761904761904764,0.51020408163265307,0.43930635838150289,0.58333333333333337],"text":["region: Basel<br />pct_steered: 0.5462185<br />claim_type: engine","region: Bern<br />pct_steered: 0.5352113<br />claim_type: engine","region: Genf<br />pct_steered: 0.4883721<br />claim_type: engine","region: Lausanne<br />pct_steered: 0.5219512<br />claim_type: engine","region: Luzern<br />pct_steered: 0.4476190<br />claim_type: engine","region: St.Gallen<br />pct_steered: 0.5102041<br />claim_type: engine","region: Tessin<br />pct_steered: 0.4393064<br />claim_type: engine","region: Zürich<br />pct_steered: 0.5833333<br />claim_type: engine"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(0,169,206,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"engine","legendgroup":"engine","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875],"base":[0,0,0,0,0,0,0,0],"x":[1.28125,2.28125,3.28125,4.28125,5.28125,6.28125,7.28125,8.28125],"y":[0.37984496124031009,0.38926174496644295,0.27173913043478259,0.30769230769230771,0.31932773109243695,0.26271186440677968,0.32098765432098764,0.39922480620155038],"text":["region: Basel<br />pct_steered: 0.3798450<br />claim_type: total_loss","region: Bern<br />pct_steered: 0.3892617<br />claim_type: total_loss","region: Genf<br />pct_steered: 0.2717391<br />claim_type: total_loss","region: Lausanne<br />pct_steered: 0.3076923<br />claim_type: total_loss","region: Luzern<br />pct_steered: 0.3193277<br />claim_type: total_loss","region: St.Gallen<br />pct_steered: 0.2627119<br />claim_type: total_loss","region: Tessin<br />pct_steered: 0.3209877<br />claim_type: total_loss","region: Zürich<br />pct_steered: 0.3992248<br />claim_type: total_loss"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,102,0,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"total_loss","legendgroup":"total_loss","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":49.474470734744706,"r":15.940224159402241,"b":25.969281859692821,"l":55.392278953922798},"plot_bgcolor":"rgba(244,247,251,1)","paper_bgcolor":"rgba(244,247,251,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"<b> Steering Rate by Claim Type × Region <\/b>","font":{"color":"rgba(0,55,129,1)","family":"","size":17.534246575342465},"x":0.5,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,8.5999999999999996],"tickmode":"array","ticktext":["Basel","Bern","Genf","Lausanne","Luzern","St.Gallen","Tessin","Zürich"],"tickvals":[1,2,3,4,5,6,7,8],"categoryorder":"array","categoryarray":["Basel","Bern","Genf","Lausanne","Luzern","St.Gallen","Tessin","Zürich"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"tickangle":-30,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.5313408053134081,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(107,114,128,1)","family":"","size":12.420091324200913}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-0.050000000000000003,1.05],"tickmode":"array","ticktext":["0%","25%","50%","75%","100%"],"tickvals":[0,0.25,0.5,0.75,1],"categoryorder":"array","categoryarray":["0%","25%","50%","75%","100%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.53134080531340799,"zeroline":false,"anchor":"x","title":{"text":"Steering Rate","font":{"color":"rgba(107,114,128,1)","family":"","size":12.420091324200913}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":"rgba(244,247,251,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"title":{"text":"Claim Type","font":{"color":"rgba(26,26,26,1)","family":"","size":12.420091324200913}},"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"121838ed695e":{"x":{},"y":{},"fill":{},"type":"bar"}},"cur_data":"121838ed695e","visdat":{"121838ed695e":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-050d852fbdb74e6ba27d" style="width:100%;height:288px;"></div>
+<script type="application/json" data-for="htmlwidget-050d852fbdb74e6ba27d">{"x":{"data":[{"orientation":"v","width":[0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875],"base":[0,0,0,0,0,0,0,0],"x":[0.71875,1.71875,2.71875,3.71875,4.71875,5.71875,6.71875,7.71875],"y":[0.81470588235294117,0.77857142857142858,0.74257425742574257,0.73139158576051777,0.74570446735395191,0.75394321766561512,0.77725118483412325,0.79113018597997142],"text":["region: Basel<br />pct_steered: 0.8147059<br />claim_type: glass","region: Bern<br />pct_steered: 0.7785714<br />claim_type: glass","region: Genf<br />pct_steered: 0.7425743<br />claim_type: glass","region: Lausanne<br />pct_steered: 0.7313916<br />claim_type: glass","region: Luzern<br />pct_steered: 0.7457045<br />claim_type: glass","region: St.Gallen<br />pct_steered: 0.7539432<br />claim_type: glass","region: Tessin<br />pct_steered: 0.7772512<br />claim_type: glass","region: Zürich<br />pct_steered: 0.7911302<br />claim_type: glass"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(39,48,79,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"glass","legendgroup":"glass","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875],"base":[0,0,0,0,0,0,0,0],"x":[0.90625,1.90625,2.90625,3.90625,4.90625,5.90625,6.90625,7.90625],"y":[0.64621676891615543,0.68026101141924955,0.60847880299251866,0.55415617128463479,0.5679012345679012,0.53164556962025311,0.61022364217252401,0.68011257035647277],"text":["region: Basel<br />pct_steered: 0.6462168<br />claim_type: body","region: Bern<br />pct_steered: 0.6802610<br />claim_type: body","region: Genf<br />pct_steered: 0.6084788<br />claim_type: body","region: Lausanne<br />pct_steered: 0.5541562<br />claim_type: body","region: Luzern<br />pct_steered: 0.5679012<br />claim_type: body","region: St.Gallen<br />pct_steered: 0.5316456<br />claim_type: body","region: Tessin<br />pct_steered: 0.6102236<br />claim_type: body","region: Zürich<br />pct_steered: 0.6801126<br />claim_type: body"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(76,95,213,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"body","legendgroup":"body","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875],"base":[0,0,0,0,0,0,0,0],"x":[1.09375,2.09375,3.09375,4.09375,5.09375,6.09375,7.09375,8.09375],"y":[0.54621848739495793,0.53521126760563376,0.48837209302325579,0.52195121951219514,0.44761904761904764,0.51020408163265307,0.43930635838150289,0.58333333333333337],"text":["region: Basel<br />pct_steered: 0.5462185<br />claim_type: engine","region: Bern<br />pct_steered: 0.5352113<br />claim_type: engine","region: Genf<br />pct_steered: 0.4883721<br />claim_type: engine","region: Lausanne<br />pct_steered: 0.5219512<br />claim_type: engine","region: Luzern<br />pct_steered: 0.4476190<br />claim_type: engine","region: St.Gallen<br />pct_steered: 0.5102041<br />claim_type: engine","region: Tessin<br />pct_steered: 0.4393064<br />claim_type: engine","region: Zürich<br />pct_steered: 0.5833333<br />claim_type: engine"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(42,157,143,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"engine","legendgroup":"engine","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875,0.1875],"base":[0,0,0,0,0,0,0,0],"x":[1.28125,2.28125,3.28125,4.28125,5.28125,6.28125,7.28125,8.28125],"y":[0.37984496124031009,0.38926174496644295,0.27173913043478259,0.30769230769230771,0.31932773109243695,0.26271186440677968,0.32098765432098764,0.39922480620155038],"text":["region: Basel<br />pct_steered: 0.3798450<br />claim_type: total_loss","region: Bern<br />pct_steered: 0.3892617<br />claim_type: total_loss","region: Genf<br />pct_steered: 0.2717391<br />claim_type: total_loss","region: Lausanne<br />pct_steered: 0.3076923<br />claim_type: total_loss","region: Luzern<br />pct_steered: 0.3193277<br />claim_type: total_loss","region: St.Gallen<br />pct_steered: 0.2627119<br />claim_type: total_loss","region: Tessin<br />pct_steered: 0.3209877<br />claim_type: total_loss","region: Zürich<br />pct_steered: 0.3992248<br />claim_type: total_loss"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(217,108,44,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"total_loss","legendgroup":"total_loss","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":49.474470734744706,"r":15.940224159402243,"b":25.969281859692821,"l":55.392278953922798},"plot_bgcolor":"rgba(247,247,249,1)","paper_bgcolor":"rgba(247,247,249,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"<b> Steering Rate by Claim Type × Region <\/b>","font":{"color":"rgba(39,48,79,1)","family":"","size":17.534246575342465},"x":0.5,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,8.5999999999999996],"tickmode":"array","ticktext":["Basel","Bern","Genf","Lausanne","Luzern","St.Gallen","Tessin","Zürich"],"tickvals":[1,2,3,4,5,6,7,8],"categoryorder":"array","categoryarray":["Basel","Bern","Genf","Lausanne","Luzern","St.Gallen","Tessin","Zürich"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"tickangle":-30,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.5313408053134081,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(107,114,128,1)","family":"","size":12.420091324200913}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-0.050000000000000003,1.05],"tickmode":"array","ticktext":["0%","25%","50%","75%","100%"],"tickvals":[0,0.25,0.5,0.75,1],"categoryorder":"array","categoryarray":["0%","25%","50%","75%","100%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.5313408053134081,"zeroline":false,"anchor":"x","title":{"text":"Steering Rate","font":{"color":"rgba(107,114,128,1)","family":"","size":12.420091324200913}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":"rgba(247,247,249,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(107,114,128,1)","family":"","size":11.68949771689498},"title":{"text":"Claim Type","font":{"color":"rgba(26,26,26,1)","family":"","size":12.420091324200913}},"orientation":"h","y":-0.20000000000000001},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"34f628332332":{"x":{},"y":{},"fill":{},"type":"bar"}},"cur_data":"34f628332332","visdat":{"34f628332332":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 
@@ -1998,16 +2000,16 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
     }
     function toggleCodeHandler(show) {
       return function(e) {
-        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-        for (let i=0; i<detailsSrc.length; i++) {
-          const details = detailsSrc[i].parentElement;
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
           if (show) {
             details.open = true;
           } else {
             details.removeAttribute("open");
           }
         }
-        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
         const fromCls = show ? "hidden" : "unhidden";
         const toCls = show ? "unhidden" : "hidden";
         for (let i=0; i<cellCodeDivs.length; i++) {
@@ -2035,7 +2037,8 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2044,8 +2047,69 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2059,6 +2123,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -2221,44 +2286,54 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2356,6 +2431,9 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Stage 1 · Descriptive KPI Analysis"</span></span>
@@ -2392,23 +2470,23 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(type) <span class="sc">|&gt;</span></span>
 <span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(type, n), <span class="at">y =</span> n, <span class="at">fill =</span> type)) <span class="sc">+</span></span>
 <span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.65</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">colour =</span> <span class="st">"#003781"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">colour =</span> <span class="st">"#27304F"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
 <span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">Werkstatt     =</span> <span class="st">"#003781"</span>,</span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">Glaspartner   =</span> <span class="st">"#0066CC"</span>,</span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">Gutachter     =</span> <span class="st">"#00A9CE"</span>,</span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">Abschlepp     =</span> <span class="st">"#66B5E8"</span>,</span>
-<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">Mietwagen     =</span> <span class="st">"#FF6600"</span></span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">Werkstatt     =</span> <span class="st">"#27304F"</span>,</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">Glaspartner   =</span> <span class="st">"#4C5FD5"</span>,</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">Gutachter     =</span> <span class="st">"#2A9D8F"</span>,</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">Abschlepp     =</span> <span class="st">"#A9B4F0"</span>,</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">Mietwagen     =</span> <span class="st">"#D96C2C"</span></span>
 <span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">+</span></span>
 <span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>))) <span class="sc">+</span></span>
 <span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
 <span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Partner Count by Type"</span>,</span>
 <span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"60 partners across 8 Swiss regions"</span>,</span>
 <span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Number of Partners"</span>) <span class="sc">+</span></span>
-<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
 <span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(p_type, <span class="at">tooltip =</span> <span class="fu">c</span>(<span class="st">"x"</span>, <span class="st">"y"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(<span class="at">hoverlabel =</span> <span class="fu">list</span>(<span class="at">bgcolor =</span> <span class="st">"#003781"</span>, <span class="at">font =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"white"</span>)))</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(<span class="at">hoverlabel =</span> <span class="fu">list</span>(<span class="at">bgcolor =</span> <span class="st">"#27304F"</span>, <span class="at">font =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"white"</span>)))</span>
 <span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a><span class="fu">### Claims Profile Summary</span></span>
@@ -2448,7 +2526,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">modify_caption</span>(<span class="st">"**Claims Dataset Overview** · Median (IQR) or Count (%)"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_gt</span>() <span class="sc">|&gt;</span></span>
 <span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
-<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_fill</span>(<span class="at">color =</span> <span class="st">"#003781"</span>),</span>
+<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_fill</span>(<span class="at">color =</span> <span class="st">"#27304F"</span>),</span>
 <span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_column_labels</span>()</span>
 <span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb9-95"><a href="#cb9-95" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
@@ -2475,8 +2553,8 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a>    <span class="at">title      =</span> <span class="fu">paste0</span>(<span class="st">"&lt;b&gt;"</span>, region, <span class="st">"&lt;/b&gt;"</span>)</span>
 <span id="cb9-117"><a href="#cb9-117" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a>type_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Werkstatt=</span><span class="st">"#0066CC"</span>, <span class="at">Glaspartner=</span><span class="st">"#00A9CE"</span>,</span>
-<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Gutachter=</span><span class="st">"#66B5E8"</span>, <span class="at">Abschlepp=</span><span class="st">"#6B7280"</span>, <span class="at">Mietwagen=</span><span class="st">"#FF6600"</span>)</span>
+<span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a>type_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Werkstatt=</span><span class="st">"#4C5FD5"</span>, <span class="at">Glaspartner=</span><span class="st">"#2A9D8F"</span>,</span>
+<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a>                  <span class="at">Gutachter=</span><span class="st">"#A9B4F0"</span>, <span class="at">Abschlepp=</span><span class="st">"#6B7280"</span>, <span class="at">Mietwagen=</span><span class="st">"#D96C2C"</span>)</span>
 <span id="cb9-121"><a href="#cb9-121" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a>partner_nodes <span class="ot">&lt;-</span> partners <span class="sc">|&gt;</span></span>
 <span id="cb9-123"><a href="#cb9-123" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
@@ -2496,16 +2574,16 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-137"><a href="#cb9-137" aria-hidden="true" tabindex="-1"></a>nodes <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(region_nodes, partner_nodes)</span>
 <span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a>edges <span class="ot">&lt;-</span> partners <span class="sc">|&gt;</span></span>
 <span id="cb9-139"><a href="#cb9-139" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="at">from =</span> region, <span class="at">to =</span> partner_id) <span class="sc">|&gt;</span></span>
-<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="st">"#66B5E8"</span>, <span class="at">width =</span> <span class="dv">1</span>)</span>
+<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> <span class="st">"#A9B4F0"</span>, <span class="at">width =</span> <span class="dv">1</span>)</span>
 <span id="cb9-141"><a href="#cb9-141" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a><span class="fu">visNetwork</span>(nodes, edges, <span class="at">width =</span> <span class="st">"100%"</span>, <span class="at">height =</span> <span class="st">"520px"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Region"</span>,      <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#003781"</span>, <span class="at">border =</span> <span class="st">"#002060"</span>),</span>
+<span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Region"</span>,      <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#27304F"</span>, <span class="at">border =</span> <span class="st">"#181E33"</span>),</span>
 <span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a>            <span class="at">font     =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">size =</span> <span class="dv">14</span>, <span class="at">bold =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Werkstatt"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#0066CC"</span>,  <span class="at">border =</span> <span class="st">"#004D99"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Glaspartner"</span>, <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#00A9CE"</span>,  <span class="at">border =</span> <span class="st">"#007A99"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Gutachter"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#66B5E8"</span>,  <span class="at">border =</span> <span class="st">"#3399CC"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Werkstatt"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#4C5FD5"</span>,  <span class="at">border =</span> <span class="st">"#3A49A8"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Glaspartner"</span>, <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#2A9D8F"</span>,  <span class="at">border =</span> <span class="st">"#1F776C"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Gutachter"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#A9B4F0"</span>,  <span class="at">border =</span> <span class="st">"#3399CC"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Abschlepp"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#6B7280"</span>,  <span class="at">border =</span> <span class="st">"#4A4F5A"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Mietwagen"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#FF6600"</span>,  <span class="at">border =</span> <span class="st">"#CC5200"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visGroups</span>(<span class="at">groupname =</span> <span class="st">"Mietwagen"</span>,   <span class="at">color =</span> <span class="fu">list</span>(<span class="at">background =</span> <span class="st">"#D96C2C"</span>,  <span class="at">border =</span> <span class="st">"#AD5320"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">visOptions</span>(</span>
 <span id="cb9-151"><a href="#cb9-151" aria-hidden="true" tabindex="-1"></a>    <span class="at">highlightNearest =</span> <span class="fu">list</span>(<span class="at">enabled =</span> <span class="cn">TRUE</span>, <span class="at">degree =</span> <span class="dv">1</span>, <span class="at">hover =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb9-152"><a href="#cb9-152" aria-hidden="true" tabindex="-1"></a>    <span class="at">nodesIdSelection =</span> <span class="fu">list</span>(<span class="at">enabled =</span> <span class="cn">TRUE</span>, <span class="at">main =</span> <span class="st">"Select a partner…"</span>,</span>
@@ -2540,14 +2618,14 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-181"><a href="#cb9-181" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
 <span id="cb9-182"><a href="#cb9-182" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> scales<span class="sc">::</span><span class="fu">comma</span>(n)), <span class="at">size =</span> <span class="fl">2.8</span>, <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
 <span id="cb9-183"><a href="#cb9-183" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(</span>
-<span id="cb9-184"><a href="#cb9-184" aria-hidden="true" tabindex="-1"></a>    <span class="at">low  =</span> <span class="st">"#66B5E8"</span>,</span>
-<span id="cb9-185"><a href="#cb9-185" aria-hidden="true" tabindex="-1"></a>    <span class="at">high =</span> <span class="st">"#003781"</span>,</span>
+<span id="cb9-184"><a href="#cb9-184" aria-hidden="true" tabindex="-1"></a>    <span class="at">low  =</span> <span class="st">"#A9B4F0"</span>,</span>
+<span id="cb9-185"><a href="#cb9-185" aria-hidden="true" tabindex="-1"></a>    <span class="at">high =</span> <span class="st">"#27304F"</span>,</span>
 <span id="cb9-186"><a href="#cb9-186" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Claims"</span></span>
 <span id="cb9-187"><a href="#cb9-187" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb9-188"><a href="#cb9-188" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Claim Volume by Region × Type"</span>,</span>
 <span id="cb9-189"><a href="#cb9-189" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"2021–2024"</span>,</span>
 <span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Claim Type"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>(<span class="at">grid =</span> <span class="st">"none"</span>)</span>
+<span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>(<span class="at">grid =</span> <span class="st">"none"</span>)</span>
 <span id="cb9-192"><a href="#cb9-192" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a><span class="fu">## Process Funnel Analysis</span></span>
@@ -2577,17 +2655,17 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-218"><a href="#cb9-218" aria-hidden="true" tabindex="-1"></a><span class="co"># Waterfall-style funnel using lollipop</span></span>
 <span id="cb9-219"><a href="#cb9-219" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(event_durations, <span class="fu">aes</span>(<span class="at">x =</span> event_type, <span class="at">y =</span> median_days)) <span class="sc">+</span></span>
 <span id="cb9-220"><a href="#cb9-220" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> event_type, <span class="at">yend =</span> <span class="dv">0</span>),</span>
-<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a>               <span class="at">colour =</span> <span class="st">"#66B5E8"</span>, <span class="at">linewidth =</span> <span class="fl">2.5</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
-<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#003781"</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a>               <span class="at">colour =</span> <span class="st">"#A9B4F0"</span>, <span class="at">linewidth =</span> <span class="fl">2.5</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">colour =</span> <span class="st">"#27304F"</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
 <span id="cb9-223"><a href="#cb9-223" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">ymin =</span> p25, <span class="at">ymax =</span> p75),</span>
-<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a>                <span class="at">colour =</span> <span class="st">"#0066CC"</span>, <span class="at">width =</span> <span class="fl">0.25</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a>                <span class="at">colour =</span> <span class="st">"#4C5FD5"</span>, <span class="at">width =</span> <span class="fl">0.25</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
 <span id="cb9-225"><a href="#cb9-225" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">sprintf</span>(<span class="st">"%.1fd"</span>, median_days)),</span>
-<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">1.2</span>, <span class="at">size =</span> <span class="fl">3.2</span>, <span class="at">colour =</span> <span class="st">"#003781"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a>            <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">1.2</span>, <span class="at">size =</span> <span class="fl">3.2</span>, <span class="at">colour =</span> <span class="st">"#27304F"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
 <span id="cb9-227"><a href="#cb9-227" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.2</span>))) <span class="sc">+</span></span>
 <span id="cb9-228"><a href="#cb9-228" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Median Duration at Each Process Step"</span>,</span>
 <span id="cb9-229"><a href="#cb9-229" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Error bars = IQR (25th–75th percentile) · d = days"</span>,</span>
 <span id="cb9-230"><a href="#cb9-230" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Process Step"</span>, <span class="at">y =</span> <span class="st">"Days (median)"</span>) <span class="sc">+</span></span>
-<span id="cb9-231"><a href="#cb9-231" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
+<span id="cb9-231"><a href="#cb9-231" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
 <span id="cb9-232"><a href="#cb9-232" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb9-233"><a href="#cb9-233" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-234"><a href="#cb9-234" aria-hidden="true" tabindex="-1"></a><span class="fu">### Funnel by Claim Type</span></span>
@@ -2615,7 +2693,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> claim_type, <span class="at">y =</span> median_days, <span class="at">fill =</span> event_type)) <span class="sc">+</span></span>
 <span id="cb9-257"><a href="#cb9-257" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
 <span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
-<span id="cb9-259"><a href="#cb9-259" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">RepairEnd =</span> <span class="st">"#0066CC"</span>, <span class="at">Closed =</span> <span class="st">"#003781"</span>),</span>
+<span id="cb9-259"><a href="#cb9-259" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">RepairEnd =</span> <span class="st">"#4C5FD5"</span>, <span class="at">Closed =</span> <span class="st">"#27304F"</span>),</span>
 <span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="fu">c</span>(<span class="at">RepairEnd =</span> <span class="st">"Repair completed"</span>, <span class="at">Closed =</span> <span class="st">"Claim closed"</span>),</span>
 <span id="cb9-261"><a href="#cb9-261" aria-hidden="true" tabindex="-1"></a>    <span class="at">name   =</span> <span class="cn">NULL</span></span>
 <span id="cb9-262"><a href="#cb9-262" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
@@ -2623,7 +2701,7 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-264"><a href="#cb9-264" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Days from FNOL to Key Milestones"</span>,</span>
 <span id="cb9-265"><a href="#cb9-265" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"By claim type · Median across 2021–2024"</span>,</span>
 <span id="cb9-266"><a href="#cb9-266" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Claim Type"</span>, <span class="at">y =</span> <span class="st">"Days since FNOL (median)"</span>) <span class="sc">+</span></span>
-<span id="cb9-267"><a href="#cb9-267" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>()</span>
+<span id="cb9-267"><a href="#cb9-267" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>()</span>
 <span id="cb9-268"><a href="#cb9-268" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb9-269"><a href="#cb9-269" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-270"><a href="#cb9-270" aria-hidden="true" tabindex="-1"></a><span class="fu">## KPI Heatmap</span></span>
@@ -2685,17 +2763,17 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-326"><a href="#cb9-326" aria-hidden="true" tabindex="-1"></a>plot_ranked <span class="ot">&lt;-</span> <span class="cf">function</span>(df, title) {</span>
 <span id="cb9-327"><a href="#cb9-327" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> avg_cost, <span class="at">y =</span> <span class="fu">reorder</span>(name, <span class="sc">-</span>avg_cost))) <span class="sc">+</span></span>
 <span id="cb9-328"><a href="#cb9-328" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">xend =</span> <span class="fu">mean</span>(kpis<span class="sc">$</span>avg_cost), <span class="at">yend =</span> <span class="fu">reorder</span>(name, <span class="sc">-</span>avg_cost)),</span>
-<span id="cb9-329"><a href="#cb9-329" aria-hidden="true" tabindex="-1"></a>                 <span class="at">colour =</span> <span class="st">"#66B5E8"</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb9-329"><a href="#cb9-329" aria-hidden="true" tabindex="-1"></a>                 <span class="at">colour =</span> <span class="st">"#A9B4F0"</span>, <span class="at">linewidth =</span> <span class="fl">1.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
 <span id="cb9-330"><a href="#cb9-330" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> highlight), <span class="at">size =</span> <span class="dv">4</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
 <span id="cb9-331"><a href="#cb9-331" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">mean</span>(kpis<span class="sc">$</span>avg_cost),</span>
 <span id="cb9-332"><a href="#cb9-332" aria-hidden="true" tabindex="-1"></a>               <span class="at">linetype   =</span> <span class="st">"dashed"</span>, <span class="at">colour =</span> <span class="st">"#6B7280"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
 <span id="cb9-333"><a href="#cb9-333" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">prefix =</span> <span class="st">"CHF "</span>, <span class="at">big.mark =</span> <span class="st">","</span>)) <span class="sc">+</span></span>
 <span id="cb9-334"><a href="#cb9-334" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(</span>
-<span id="cb9-335"><a href="#cb9-335" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Top 10 (lowest cost)"</span>    <span class="ot">=</span> <span class="st">"#00A9CE"</span>,</span>
-<span id="cb9-336"><a href="#cb9-336" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bottom 10 (highest cost)"</span> <span class="ot">=</span> <span class="st">"#FF6600"</span></span>
+<span id="cb9-335"><a href="#cb9-335" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Top 10 (lowest cost)"</span>    <span class="ot">=</span> <span class="st">"#2A9D8F"</span>,</span>
+<span id="cb9-336"><a href="#cb9-336" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Bottom 10 (highest cost)"</span> <span class="ot">=</span> <span class="st">"#D96C2C"</span></span>
 <span id="cb9-337"><a href="#cb9-337" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">+</span></span>
 <span id="cb9-338"><a href="#cb9-338" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> title, <span class="at">x =</span> <span class="st">"Avg. Repair Cost"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb9-339"><a href="#cb9-339" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_allianz</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
+<span id="cb9-339"><a href="#cb9-339" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_portfolio</span>(<span class="at">grid =</span> <span class="st">"y"</span>)</span>
 <span id="cb9-340"><a href="#cb9-340" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb9-341"><a href="#cb9-341" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-342"><a href="#cb9-342" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ranked</span>(top10, <span class="st">"Top 10 — Lowest Cost Partners"</span>)</span>
@@ -2714,15 +2792,15 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-355"><a href="#cb9-355" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(<span class="at">columns =</span> avg_csat, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
 <span id="cb9-356"><a href="#cb9-356" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_percent</span>(<span class="at">columns =</span> reopen_rate, <span class="at">decimals =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
 <span id="cb9-357"><a href="#cb9-357" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data_color</span>(<span class="at">columns =</span> avg_cost,</span>
-<span id="cb9-358"><a href="#cb9-358" aria-hidden="true" tabindex="-1"></a>             <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"#003781"</span>, <span class="st">"#66B5E8"</span>),</span>
+<span id="cb9-358"><a href="#cb9-358" aria-hidden="true" tabindex="-1"></a>             <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"#27304F"</span>, <span class="st">"#A9B4F0"</span>),</span>
 <span id="cb9-359"><a href="#cb9-359" aria-hidden="true" tabindex="-1"></a>             <span class="at">domain  =</span> <span class="fu">range</span>(kpis<span class="sc">$</span>avg_cost, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb9-360"><a href="#cb9-360" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data_color</span>(<span class="at">columns =</span> avg_csat,</span>
-<span id="cb9-361"><a href="#cb9-361" aria-hidden="true" tabindex="-1"></a>             <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"#FF6600"</span>, <span class="st">"#00A9CE"</span>),</span>
+<span id="cb9-361"><a href="#cb9-361" aria-hidden="true" tabindex="-1"></a>             <span class="at">palette =</span> <span class="fu">c</span>(<span class="st">"#D96C2C"</span>, <span class="st">"#2A9D8F"</span>),</span>
 <span id="cb9-362"><a href="#cb9-362" aria-hidden="true" tabindex="-1"></a>             <span class="at">domain  =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">10</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb9-363"><a href="#cb9-363" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title    =</span> <span class="st">"Top 15 Partners — Lowest Avg. Cost"</span>,</span>
 <span id="cb9-364"><a href="#cb9-364" aria-hidden="true" tabindex="-1"></a>             <span class="at">subtitle =</span> <span class="st">"Inline bars show relative cost and duration"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb9-365"><a href="#cb9-365" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
-<span id="cb9-366"><a href="#cb9-366" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_fill</span>(<span class="at">color =</span> <span class="st">"#003781"</span>),</span>
+<span id="cb9-366"><a href="#cb9-366" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">cell_fill</span>(<span class="at">color =</span> <span class="st">"#27304F"</span>),</span>
 <span id="cb9-367"><a href="#cb9-367" aria-hidden="true" tabindex="-1"></a>    <span class="at">locations =</span> <span class="fu">cells_column_labels</span>()</span>
 <span id="cb9-368"><a href="#cb9-368" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb9-369"><a href="#cb9-369" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_style</span>(</span>
@@ -2744,14 +2822,14 @@ N = 1,037<span class="gt_footnote_marks" style="white-space:nowrap;font-style:it
 <span id="cb9-385"><a href="#cb9-385" aria-hidden="true" tabindex="-1"></a>                   <span class="fu">aes</span>(<span class="at">x =</span> region, <span class="at">y =</span> pct_steered, <span class="at">fill =</span> claim_type)) <span class="sc">+</span></span>
 <span id="cb9-386"><a href="#cb9-386" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>, <span class="at">width =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
 <span id="cb9-387"><a href="#cb9-387" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(</span>
-<span id="cb9-388"><a href="#cb9-388" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">glass=</span><span class="st">"#003781"</span>, <span class="at">body=</span><span class="st">"#0066CC"</span>, <span class="at">engine=</span><span class="st">"#00A9CE"</span>, <span class="at">total_loss=</span><span class="st">"#FF6600"</span>),</span>
+<span id="cb9-388"><a href="#cb9-388" aria-hidden="true" tabindex="-1"></a>    <span class="at">values =</span> <span class="fu">c</span>(<span class="at">glass=</span><span class="st">"#27304F"</span>, <span class="at">body=</span><span class="st">"#4C5FD5"</span>, <span class="at">engine=</span><span class="st">"#2A9D8F"</span>, <span class="at">total_loss=</span><span class="st">"#D96C2C"</span>),</span>
 <span id="cb9-389"><a href="#cb9-389" aria-hidden="true" tabindex="-1"></a>    <span class="at">name   =</span> <span class="st">"Claim Type"</span></span>
 <span id="cb9-390"><a href="#cb9-390" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
 <span id="cb9-391"><a href="#cb9-391" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
 <span id="cb9-392"><a href="#cb9-392" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Steering Rate by Claim Type × Region"</span>,</span>
 <span id="cb9-393"><a href="#cb9-393" aria-hidden="true" tabindex="-1"></a>       <span class="at">subtitle =</span> <span class="st">"Proportion of claims routed to network partner"</span>,</span>
 <span id="cb9-394"><a href="#cb9-394" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Steering Rate"</span>) <span class="sc">+</span></span>
-<span id="cb9-395"><a href="#cb9-395" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_allianz</span>() <span class="sc">+</span></span>
+<span id="cb9-395"><a href="#cb9-395" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_portfolio</span>() <span class="sc">+</span></span>
 <span id="cb9-396"><a href="#cb9-396" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">30</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
 <span id="cb9-397"><a href="#cb9-397" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-398"><a href="#cb9-398" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplotly</span>(p_steer) <span class="sc">|&gt;</span></span>
