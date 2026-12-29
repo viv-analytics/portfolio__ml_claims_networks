@@ -12,16 +12,9 @@ enables full reproducibility and face-validity checks.
 
 ## Analytical Pipeline
 
-```mermaid
-flowchart LR
-    SIM["Simulate claims and partners"] --> S1["01 Descriptive KPIs"]
-    S1 --> S2["02 Fair comparison"]
-    S2 --> S3["03 Causal steering"]
-    S3 --> S4["04 Partner ranking"]
-    S4 --> DB["Shiny dashboard (local)"]
-```
+![Pipeline. A script simulates claims, partners and events. Four stages read this shared data in order: descriptive KPIs, fair benchmarking, causal steering and partner ranking. The ranking feeds a local Shiny dashboard.](diagrams/claims-networks-pipeline.png)
 
-An editable version with more detail is in [`pipeline.drawio`](pipeline.drawio).
+Editable source: [`claims-networks-pipeline.drawio`](diagrams/claims-networks-pipeline.drawio).
 
 ---
 
