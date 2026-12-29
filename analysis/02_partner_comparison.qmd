@@ -51,15 +51,15 @@ p_naive <- ggplot(naive_stats, aes(x = avg_severity, y = avg_cost,
                                     size = n_claims, colour = type)) +
   geom_point(alpha = 0.65, stroke = 0) +
   scale_colour_manual(values = c(
-    Werkstatt   = "#003781", Glaspartner = "#0066CC",
-    Gutachter   = "#00A9CE", Abschlepp   = "#66B5E8", Mietwagen   = "#FF6600"
+    Werkstatt   = "#27304F", Glaspartner = "#4C5FD5",
+    Gutachter   = "#2A9D8F", Abschlepp   = "#A9B4F0", Mietwagen   = "#D96C2C"
   ), name = "Type") +
   scale_size_continuous(range = c(2, 9), guide = "none") +
   scale_y_continuous(labels = scales::label_number(prefix = "CHF ", big.mark = ",")) +
   labs(title    = "Naive Cost vs. Case Severity",
        subtitle = "Partners handling tougher cases appear more expensive — selection bias",
        x = "Avg. Severity Score", y = "Avg. Repair Cost") +
-  theme_allianz()
+  theme_portfolio()
 
 ggplotly(p_naive, tooltip = c("x", "y"))
 ```
@@ -122,13 +122,13 @@ plot(gg_sev) +
        subtitle = "Gamma GLM — predicted cost",
        x = "Severity Score", y = "Predicted Cost (CHF)") +
   scale_y_continuous(labels = scales::label_number(prefix = "CHF ", big.mark = ",")) +
-  theme_allianz()
+  theme_portfolio()
 
 plot(gg_vcls) +
   labs(title = "Effect of vehicle class (Body model)",
        x = "Vehicle Class", y = "Predicted Cost (CHF)") +
   scale_y_continuous(labels = scales::label_number(prefix = "CHF ", big.mark = ",")) +
-  theme_allianz()
+  theme_portfolio()
 ```
 
 ### Regression Table (sjPlot)
@@ -155,7 +155,7 @@ tbl_merge(
   modify_caption("**Regression results** · Exponentiated coefficients (cost ratios)") |>
   as_gt() |>
   tab_style(
-    style = cell_fill(color = "#003781"),
+    style = cell_fill(color = "#27304F"),
     locations = cells_column_labels()
   ) |>
   tab_style(
@@ -220,14 +220,13 @@ daemons(0)
 ```{r funnel-plot}
 #| fig-height: 6
 p_funnel <- plot_funnel(
-  oe_df |>
-    mutate(oe_lower = oe_boot_lower, oe_upper = oe_boot_upper),
+  oe_df,
   title = "Funnel Plot: O/E Cost Ratio vs. Partner Volume"
 )
 
 p_funnel +
   facet_wrap(~type, nrow = 2, scales = "free_x") +
-  theme_allianz() +
+  theme_portfolio() +
   theme(strip.text = element_text(size = 8))
 ```
 
@@ -252,13 +251,13 @@ ggplot(ranef_df |> arrange(ranef),
        aes(x = ranef, y = reorder(name, ranef), colour = label)) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "#6B7280") +
   geom_segment(aes(xend = 0, yend = reorder(name, ranef)),
-               colour = "#66B5E8", linewidth = 0.8, alpha = 0.5) +
+               colour = "#A9B4F0", linewidth = 0.8, alpha = 0.5) +
   geom_point(size = 2.5) +
   scale_colour_manual(
     values = c(
-      "Significantly cheaper"         = "#00A9CE",
-      "Slightly cheaper"              = "#66B5E8",
-      "Slightly more expensive"       = "#FF6600",
+      "Significantly cheaper"         = "#2A9D8F",
+      "Slightly cheaper"              = "#A9B4F0",
+      "Slightly more expensive"       = "#D96C2C",
       "Significantly more expensive"  = "#CC3300"
     ),
     name = NULL
@@ -269,7 +268,7 @@ ggplot(ranef_df |> arrange(ranef),
     x        = "Log-scale deviation from grand mean",
     y        = NULL
   ) +
-  theme_allianz(grid = "y") +
+  theme_portfolio(grid = "y") +
   theme(axis.text.y = element_text(size = 7))
 ```
 
@@ -302,10 +301,10 @@ league_tbl |>
   fmt_number(columns = composite, decimals = 1) |>
   data_color(
     columns = composite,
-    palette = c("#FF6600", "#66B5E8", "#003781")
+    palette = c("#D96C2C", "#A9B4F0", "#27304F")
   ) |>
   tab_style(
-    style = cell_fill(color = "#003781"),
+    style = cell_fill(color = "#27304F"),
     locations = cells_column_labels()
   ) |>
   tab_style(
@@ -343,7 +342,7 @@ the bootstrap avoids these assumptions and is valid under mild regularity condit
 Parallelising 500 resamples via `mirai` makes this computationally tractable.
 
 ::: {.callout-note}
-**Action items for the Geschäftspartner-Netzwerke team:**
+**Action items for a partner network team:**
 
 - Partners with O/E > 1.2 **and** n_claims > 50 warrant a formal audit conversation
 - Partners with O/E < 0.8 should be examined as potential network expansion candidates

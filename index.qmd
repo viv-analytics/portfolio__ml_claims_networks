@@ -1,6 +1,6 @@
 ---
 title: "Motor Claims Partner Network"
-subtitle: "Geschäftspartner-Netzwerke"
+subtitle: "A portfolio case study on fully synthetic data"
 ---
 
 ```{r setup}
@@ -11,6 +11,7 @@ library(plotly)
 
 source("R/utils_viz.R")
 source("R/utils_kpi.R")
+source("R/utils_models.R")
 
 claims   <- readRDS("data/claims.rds")
 partners <- readRDS("data/partners.rds")
@@ -19,27 +20,30 @@ kpis      <- compute_kpis(claims, partners)
 kpis_cost <- cost_benchmark(kpis)
 speed_df  <- speed_benchmark(claims, partners)
 
-# Steered vs. non-steered cost by claim type
-cost_by_type <- claims |>
-  group_by(claim_type, steering_flag) |>
-  summarise(avg_cost = mean(repair_cost), n = n(), .groups = "drop") |>
-  mutate(group = if_else(steering_flag == 1L, "Network steered", "Free choice"))
+# Doubly robust (AIPW) effect of steering, overall and per claim type
+claims_ps <- fit_propensity(claims)$data
+overall   <- aipw_ate(claims_ps)
+effects   <- cate_by_segment(claims_ps) |>
+  left_join(simulated_effect(claims, partners), by = "claim_type") |>
+  mutate(claim_type = factor(claim_type, levels = levels(claims$claim_type)))
 
-savings_by_type <- cost_by_type |>
-  select(claim_type, group, avg_cost) |>
-  pivot_wider(names_from = group, values_from = avg_cost) |>
-  mutate(
-    saving_chf = `Free choice` - `Network steered`,
-    saving_pct = saving_chf / `Free choice` * 100
-  )
+savings_by_type <- effects |>
+  transmute(claim_type, saving_pct = -cate_pct, saving_lo = -cate_hi,
+            saving_hi = -cate_lo, saving_chf = -cate_chf, se_chf, true_saving = -true_pct)
 
-# Top 5 / Bottom 5 partners by cost (among those with ≥ 50 claims)
+# Partner cost relative to what their case mix predicts (mixed model, shrunk)
+claims_steered <- claims |> filter(steering_flag == 1L, !is.na(partner_id))
 ranked <- kpis_cost |>
+  left_join(shrinkage_estimate(claims_steered) |> select(partner_id, shrunk_oe),
+            by = "partner_id") |>
   filter(n_claims >= 50) |>
-  arrange(cost_zscore)
+  arrange(shrunk_oe)
 
-top5 <- slice_head(ranked, n = 5) |> mutate(tier = "Top 5 — lowest cost")
-bot5 <- slice_tail(ranked, n = 5) |> mutate(tier = "Bottom 5 — highest cost")
+top5 <- slice_head(ranked, n = 5) |> mutate(tier = "Top 5 — lowest adjusted cost")
+bot5 <- slice_tail(ranked, n = 5) |> mutate(tier = "Bottom 5 — highest adjusted cost")
+
+pct <- function(x, d = 1) sprintf(paste0("%.", d, "f%%"), x)
+sav <- function(ct) pct(savings_by_type$saving_pct[savings_by_type$claim_type == ct])
 
 # Steering opportunity: low-steering regions with high savings potential
 opportunity <- claims |>
@@ -54,42 +58,49 @@ opportunity <- claims |>
     savings_by_type |> select(claim_type, saving_pct),
     by = "claim_type"
   ) |>
-  filter(claim_type != "total_loss") |>   # no savings there
+  filter(claim_type != "total_loss") |>   # smallest and least certain effect
   mutate(opportunity_score = (1 - steering_rate) * saving_pct) |>
   slice_max(opportunity_score, n = 6)
 ```
 
 ::: {.hero-banner}
-# Netzwerk-Steuerung spart CHF — aber nicht überall gleich
+# Steering claims to partners lowers cost, but far less than raw averages suggest
 
-Routing motor claims through the partner network reduces average
-repair costs by **~12%**. Effect is concentrated in glass and body damage.
-Total loss cases show no benefit. Three analyses below tell you where to act.
+After adjusting for case mix, routing a claim through the partner network reduces average
+repair cost by **`r pct(-overall$ate_pct)`** (95% CI `r pct(-overall$ate_pct_hi)` to `r pct(-overall$ate_pct_lo)`).
+The unadjusted gap is `r pct((1 - mean(claims$repair_cost[claims$steering_flag == 1]) / mean(claims$repair_cost[claims$steering_flag == 0])) * 100)`, because cheaper claim types are steered more often.
+:::
+
+::: {.callout-note}
+**All data is simulated.** 10,000 claims and 60 fictitious partners, with known effects built
+in, so every estimate can be checked against the truth. No figure describes a real insurer.
 :::
 
 ## Key Numbers
 
 ```{r kpi-row}
 #| echo: false
-total_steered    <- sum(claims$steering_flag)
-annual_saving    <- round(
-  (mean(claims$repair_cost[claims$steering_flag == 0]) -
-   mean(claims$repair_cost[claims$steering_flag == 1])) * total_steered / 4
-)  # annualised over 4 years
+# Adjusted effect per claim type x number of steered claims, averaged over 4 years
+steered_n     <- claims |> filter(steering_flag == 1L) |> count(claim_type, name = "n_steered")
+saving_tbl    <- savings_by_type |> left_join(steered_n, by = "claim_type")
+annual_saving <- sum(saving_tbl$saving_chf * saving_tbl$n_steered) / 4
+annual_se     <- sqrt(sum((saving_tbl$se_chf * saving_tbl$n_steered)^2)) / 4
+chf <- function(x) format(round(x, -3), big.mark = ",", scientific = FALSE)
 
 pct_steered     <- round(mean(claims$steering_flag) * 100, 1)
-partners_at_risk <- sum(kpis_cost$cost_zscore > 1, na.rm = TRUE)
+partners_at_risk <- sum(ranked$shrunk_oe > 1.10)
 
 tibble(
-  ` `     = c("Est. annual cost saving from steering",
+  ` `     = c("Est. annual saving from steering (95% CI)",
                "Current network steering rate",
-               "Partners with elevated cost (z > 1)",
-               "Claim types with no steering benefit"),
+               "Partners over 10% above expected cost",
+               "Smallest effect by claim type"),
   Value   = c(
-    paste0("CHF ", format(annual_saving, big.mark = ",")),
+    paste0("CHF ", chf(annual_saving), " (", chf(annual_saving - 1.96 * annual_se), " to ",
+           chf(annual_saving + 1.96 * annual_se), ")"),
     paste0(pct_steered, "%"),
     as.character(partners_at_risk),
-    "Total loss only"
+    paste0("Total loss, ", sav("total_loss"))
   )
 ) |>
   gt() |>
@@ -97,7 +108,7 @@ tibble(
   cols_label(` ` = "") |>
   tab_style(style = cell_text(weight = "bold"),
             locations = cells_body(columns = Value)) |>
-  tab_style(style = cell_fill(color = "#F4F7FB"),
+  tab_style(style = cell_fill(color = "#F7F7F9"),
             locations = cells_body(rows = c(1, 3))) |>
   tab_options(table.width = pct(65), table.font.size = px(14),
               column_labels.hidden = FALSE)
@@ -109,76 +120,71 @@ tibble(
 #| echo: false
 #| fig-height: 3.8
 p_savings <- savings_by_type |>
-  mutate(
-    label_chf = paste0("CHF ", round(saving_chf)),
-    label_pct = paste0(round(saving_pct, 1), "%"),
-    fill_col  = if_else(saving_pct > 5, "#003781", "#6B7280")
-  ) |>
-  ggplot(aes(x = reorder(claim_type, -saving_pct), y = saving_pct,
-             fill = saving_pct > 5)) +
-  geom_col(width = 0.6, show.legend = FALSE) +
-  geom_text(aes(label = paste0(round(saving_pct, 1), "%\n", label_chf)),
-            vjust = -0.4, size = 3.2, colour = "#003781", fontface = "bold",
-            lineheight = 1.1) +
-  geom_hline(yintercept = 0, colour = "#6B7280", linewidth = 0.4) +
-  scale_fill_manual(values = c(`FALSE` = "#6B7280", `TRUE` = "#003781")) +
+  ggplot(aes(x = reorder(claim_type, -saving_pct), y = saving_pct)) +
+  geom_col(width = 0.6, fill = "#4C5FD5") +
+  geom_errorbar(aes(ymin = saving_lo, ymax = saving_hi), width = 0.12, colour = "#27304F") +
+  geom_point(aes(y = true_saving), shape = 18, size = 4, colour = "#D96C2C") +
+  geom_text(aes(y = saving_hi, label = paste0(round(saving_pct, 1), "%")),
+            nudge_y = 1.2, size = 3.4, colour = "#27304F", fontface = "bold") +
   scale_y_continuous(labels = scales::percent_format(scale = 1),
-                     expand = expansion(mult = c(0.05, 0.25))) +
-  labs(title    = "Average Cost Reduction: Network Partner vs. Free Choice",
-       subtitle = "Causal estimate (AIPW doubly-robust) · 2021–2024",
-       x = NULL, y = "Cost reduction (%)") +
-  theme_allianz(grid = "y")
+                     limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
+  labs(title = "Adjusted cost reduction from steering", x = NULL, y = "Cost reduction (%)") +
+  theme_portfolio(grid = "y")
 
 ggplotly(p_savings, tooltip = c("x", "y")) |>
-  layout(hoverlabel = list(bgcolor = "#003781", font = list(color = "white")))
+  layout(hoverlabel = list(bgcolor = "#27304F", font = list(color = "white")))
 ```
 
+Bars show the doubly robust (AIPW) estimate with its 95% interval. Orange diamonds show the
+effect built into the simulation, including the cost level of the assigned partners.
+
 ::: {.callout-important}
-**Action:** Prioritise steering for glass and body damage claims — the evidence shows a
-clear, consistent cost benefit. Do not invest in expanding steering for total loss cases;
-the savings are negligible and resources are better spent on compliance and valuation quality.
+**Reading this:** Glass benefits most (`r sav("glass")`), followed by body (`r sav("body")`) and
+engine damage (`r sav("engine")`). The total loss effect is small and the least certain. It comes from
+the cost level of the assigned assessors, since the simulation gives steering itself no effect there.
 :::
 
 ## Partner Performance: Who Stands Out
 
-Partners are ranked on **case-mix adjusted cost** (Gamma GLM + partial pooling) to remove
-selection effects from the comparison. Volume shown as bubble size.
+Partners are ranked on **case-mix adjusted cost**: observed cost relative to what their claim
+types, vehicle classes and severity predict, with partial pooling for small volumes (Stage 2).
+A value of 1.10 means 10% more expensive than expected.
 
 ```{r top-bottom-partners}
 #| echo: false
-#| fig-height: 3.5
+#| fig-height: 4.5
 bind_rows(top5, bot5) |>
   mutate(
-    partner_label = paste0(name, "\n(", region, ")"),
-    tier_col      = if_else(tier == "Top 5 — lowest cost", "#003781", "#FF6600")
+    partner_label = paste0(name, " (", region, ")"),
+    tier_col      = if_else(tier == "Top 5 — lowest adjusted cost", "#27304F", "#D96C2C")
   ) |>
-  ggplot(aes(x = avg_cost,
-             y = reorder(partner_label, -avg_cost),
+  ggplot(aes(x = shrunk_oe,
+             y = reorder(partner_label, -shrunk_oe),
              colour = tier, size = n_claims)) +
-  geom_vline(xintercept = mean(kpis$avg_cost), linetype = "dashed",
+  geom_vline(xintercept = 1, linetype = "dashed",
              colour = "#6B7280", linewidth = 0.5) +
   geom_point(alpha = 0.85) +
   scale_colour_manual(
-    values = c("Top 5 — lowest cost" = "#003781", "Bottom 5 — highest cost" = "#FF6600"),
+    values = c("Top 5 — lowest adjusted cost" = "#27304F", "Bottom 5 — highest adjusted cost" = "#D96C2C"),
     name   = NULL
   ) +
   scale_size_continuous(range = c(3, 9), name = "Claims") +
-  scale_x_continuous(labels = scales::label_number(prefix = "CHF ", big.mark = ",")) +
-  annotate("text", x = mean(kpis$avg_cost), y = 0.5, label = "Network avg",
+  annotate("text", x = 1, y = 0.5, label = "As expected",
            colour = "#6B7280", size = 2.8, hjust = -0.1, vjust = -0.2) +
-  labs(title    = "Top 5 vs. Bottom 5 Partners — Adjusted Average Cost",
+  labs(title    = "Top 5 vs. Bottom 5 Partners: Adjusted Cost Ratio",
        subtitle = "Partners with ≥ 50 claims · Bubble size = claim volume",
-       x = "Avg. repair cost (case-mix adjusted)", y = NULL) +
-  theme_allianz(grid = "y")
+       x = "Observed / expected cost (shrunk)", y = NULL) +
+  theme_portfolio(grid = "y")
 ```
 
 ```{r partner-table}
 #| echo: false
 bind_rows(top5, bot5) |>
   left_join(speed_df |> select(partner_id, speed_index), by = "partner_id") |>
-  select(tier, name, region, type, n_claims, avg_cost, avg_csat, reopen_rate, speed_index) |>
-  arrange(tier, avg_cost) |>
+  select(tier, name, region, type, n_claims, shrunk_oe, avg_cost, avg_csat, reopen_rate, speed_index) |>
+  arrange(desc(tier), shrunk_oe) |>
   gt(groupname_col = "tier") |>
+  fmt_number(columns = shrunk_oe,   decimals = 2) |>
   fmt_number(columns = avg_cost,    decimals = 0, sep_mark = ",") |>
   fmt_number(columns = avg_csat,    decimals = 1) |>
   fmt_number(columns = speed_index, decimals = 2) |>
@@ -186,34 +192,33 @@ bind_rows(top5, bot5) |>
   cols_label(
     name        = "Partner",  region    = "Region",
     type        = "Type",     n_claims  = "Claims",
-    avg_cost    = "Avg. Cost (CHF)",
+    shrunk_oe   = "Cost ratio", avg_cost = "Raw avg. cost (CHF)",
     avg_csat    = "CSAT",     reopen_rate = "Reopen",
     speed_index = "Speed Idx"
   ) |>
-  data_color(columns = avg_cost,
-             palette = c("#003781", "#66B5E8"),
-             domain  = range(kpis$avg_cost, na.rm = TRUE)) |>
-  tab_style(style = cell_fill(color = "#003781"),
+  data_color(columns = shrunk_oe,
+             palette = c("#27304F", "#A9B4F0"),
+             domain  = range(ranked$shrunk_oe, na.rm = TRUE)) |>
+  tab_style(style = cell_fill(color = "#27304F"),
             locations = cells_column_labels()) |>
   tab_style(style = list(cell_text(color = "white", weight = "bold")),
             locations = cells_column_labels()) |>
-  tab_style(style = cell_fill(color = "#FFF3EC"),
-            locations = cells_row_groups(groups = "Bottom 5 — highest cost")) |>
-  tab_style(style = cell_fill(color = "#EBF4FF"),
-            locations = cells_row_groups(groups = "Top 5 — lowest cost")) |>
+  tab_style(style = cell_fill(color = "#FBF1EB"),
+            locations = cells_row_groups(groups = "Bottom 5 — highest adjusted cost")) |>
+  tab_style(style = cell_fill(color = "#EEF0FD"),
+            locations = cells_row_groups(groups = "Top 5 — lowest adjusted cost")) |>
   tab_options(table.font.size = px(12))
 ```
 
 ::: {.callout-important}
-**Action:** The bottom-5 partners warrant individual performance reviews. Check whether
-elevated costs reflect case-mix (not penalisable) or genuine inefficiency. Stage 2 provides
-full funnel-plot diagnostics and lme4-shrunk estimates for this conversation.
+**Action:** The bottom five are expensive even after case-mix adjustment, so they are the
+places to start a performance review. Stage 2 has the funnel plot and shrunk estimates.
 :::
 
 ## Where to Steer More
 
-Segments where the steering rate is **below the network average** and the **cost benefit
-is proven**. These are the highest-return opportunities for increasing referrals.
+Region and claim-type combinations ranked by unsteered share times the **estimated** saving
+for that claim type. The saving is estimated per claim type, not separately per region.
 
 ```{r opportunity-table}
 #| echo: false
@@ -232,19 +237,19 @@ opportunity |>
   fmt_number(columns  = opp_score,      decimals  = 1) |>
   cols_label(
     steering_rate_n = "Steering Rate",
-    saving_pct_n    = "Cost Saving",
+    saving_pct_n    = "Est. Saving (claim type)",
     opp_score       = "Opportunity Score"
   ) |>
   tab_header(
     title    = "Top Steering Opportunities",
-    subtitle = "Ranked by (1 − steering rate) × cost saving potential"
+    subtitle = "Ranked by (1 − steering rate) × estimated saving"
   ) |>
   data_color(
     columns = opp_score,
-    palette = c("#66B5E8", "#003781"),
-    domain  = range(opportunity$opportunity_score, na.rm = TRUE)
+    palette = c("#A9B4F0", "#27304F"),
+    domain  = range(round(opportunity$opportunity_score, 1), na.rm = TRUE)
   ) |>
-  tab_style(style = cell_fill(color = "#003781"),
+  tab_style(style = cell_fill(color = "#27304F"),
             locations = cells_column_labels()) |>
   tab_style(style = list(cell_text(color = "white", weight = "bold")),
             locations = cells_column_labels()) |>
@@ -253,8 +258,8 @@ opportunity |>
 
 ::: {.callout-important}
 **Action:** Focus steering campaigns on the highlighted region × type combinations.
-Each percentage point increase in steering rate in these segments translates directly
-to reduced average claim cost. Stage 3 quantifies the causal effect size per segment.
+The estimate assumes that claims steered in future respond like the comparable claims
+steered today. Stage 3 shows the assumptions and checks.
 :::
 
 ---
@@ -264,26 +269,26 @@ to reduced average claim cost. Stage 3 quantifies the causal effect size per seg
 Four linked analyses underpin the numbers above. Each answers a specific management question.
 
 ```{mermaid}
-%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#003781', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#002060', 'lineColor': '#6B7280', 'secondaryColor': '#0066CC', 'tertiaryColor': '#EEF3FA', 'tertiaryTextColor': '#003781', 'tertiaryBorderColor': '#003781'}}}%%
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#27304F', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#181E33', 'lineColor': '#6B7280', 'secondaryColor': '#4C5FD5', 'tertiaryColor': '#EFF0F8', 'tertiaryTextColor': '#27304F', 'tertiaryBorderColor': '#27304F'}}}%%
 flowchart TD
-    classDef dataStyle  fill:#003781,color:#fff,stroke:#002060
-    classDef storeStyle fill:#DAEAF7,color:#003781,stroke:#003781
-    classDef stageStyle fill:#0066CC,color:#fff,stroke:#004D99
-    classDef outputStyle fill:#00A9CE,color:#fff,stroke:#007A99
-    classDef dashStyle  fill:#FF6600,color:#fff,stroke:#CC5200
+    classDef dataStyle  fill:#27304F,color:#fff,stroke:#181E33
+    classDef storeStyle fill:#E4E7FA,color:#27304F,stroke:#27304F
+    classDef stageStyle fill:#4C5FD5,color:#fff,stroke:#3A49A8
+    classDef outputStyle fill:#2A9D8F,color:#fff,stroke:#1F776C
+    classDef dashStyle  fill:#D96C2C,color:#fff,stroke:#AD5320
 
     SIM["00_simulate_data.R · mirai 4 workers"]:::dataStyle
 
     C[("claims.rds · 10k rows")]:::storeStyle
     P[("partners.rds · 60")]:::storeStyle
-    E[("events.rds · ~50k")]:::storeStyle
+    E[("events.rds · 60k")]:::storeStyle
 
     SIM --> C & P & E
 
-    S1["01 · Descriptive KPIs\nNetwork overview · EDA · Heatmap"]:::stageStyle
-    S2["02 · Fair Benchmarking\nGamma GLM · O/E ratios · lme4"]:::stageStyle
-    S3["03 · Causal Steering\nIPW · AIPW · CATE · Causal forest"]:::stageStyle
-    S4["04 · Partner Ranking\nComposite score · XGBoost · CatBoost"]:::stageStyle
+    S1["01 · Descriptive KPIs<br>Network overview · EDA · Heatmap"]:::stageStyle
+    S2["02 · Fair Benchmarking<br>Gamma GLM · O/E ratios · lme4"]:::stageStyle
+    S3["03 · Causal Steering<br>IPW · AIPW · CATE · Causal forest"]:::stageStyle
+    S4["04 · Partner Ranking<br>Composite score · XGBoost · CatBoost"]:::stageStyle
 
     C & P & E --> S1
     C --> S2 & S3 & S4

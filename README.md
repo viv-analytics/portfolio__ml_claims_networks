@@ -1,6 +1,6 @@
 # Motor Claims Partner Network — ML Analysis
 
-> **Audience:** Leiter Geschäftspartner-Netzwerke
+> **Audience:** heads of partner networks and claims analytics teams
 > **Stack:** R · Quarto · mirai · tidyverse · lme4 · XGBoost · WeightIt · easystats
 
 A portfolio-grade R/Quarto project demonstrating end-to-end machine learning analysis of a
@@ -12,7 +12,16 @@ enables full reproducibility and face-validity checks.
 
 ## Analytical Pipeline
 
-![Pipeline](assets/pipeline.png)
+```mermaid
+flowchart LR
+    SIM["Simulate claims and partners"] --> S1["01 Descriptive KPIs"]
+    S1 --> S2["02 Fair comparison"]
+    S2 --> S3["03 Causal steering"]
+    S3 --> S4["04 Partner ranking"]
+    S4 --> DB["Shiny dashboard (local)"]
+```
+
+An editable version with more detail is in [`pipeline.drawio`](pipeline.drawio).
 
 ---
 
@@ -26,7 +35,7 @@ ml_analysis_networks/
 ├── R/
 │   ├── 00_simulate_data.R           ← Parallel data generation (mirai)
 │   ├── utils_kpi.R                  ← KPI calculation helpers
-│   ├── utils_viz.R                  ← ggplot2 Allianz theme + plot functions
+│   ├── utils_viz.R                  ← ggplot2 theme + plot functions
 │   └── utils_models.R               ← Modelling helpers (O/E, shrinkage, propensity)
 ├── analysis/
 │   ├── 01_descriptive.qmd           ← Stage 1: KPI Dashboard & EDA
@@ -34,8 +43,7 @@ ml_analysis_networks/
 │   ├── 03_causal_steering.qmd       ← Stage 3: Causal effect of network steering
 │   └── 04_partner_ranking.qmd       ← Stage 4: Composite scoring + XGBoost
 └── assets/
-    ├── allianz.scss                 ← Custom Quarto SCSS theme
-    └── pipeline.png                 ← Pipeline diagram
+    └── theme.scss                   ← Custom Quarto SCSS theme
 ```
 
 ---
@@ -51,17 +59,22 @@ ml_analysis_networks/
 
 ---
 
-## Key Findings (Ground Truth)
+## Key Findings
 
-The synthetic data embeds the following effects that the analysis recovers:
+All figures are estimates on the synthetic data, checked against the effect the simulation built in.
 
-- **Overall steering benefit**: −12% average repair cost (network vs. free choice)
-- **Heterogeneous effects by claim type**:
-  - Glass repairs: −20% cost reduction
-  - Body damage: −10%
-  - Engine damage: −8%
-  - Total loss: ~0% (no benefit, commoditised valuation)
-- **Top partners** correlate with latent `true_cost_factor` — Stage 4 ranking recovers this
+| Claim type | AIPW estimate | Built-in effect | Steering factor alone |
+|---|---|---|---|
+| Glass | −15.9% [−17.0, −14.7] | −15.2% | −20% |
+| Body | −8.6% [−9.5, −7.6] | −7.6% | −10% |
+| Engine | −5.7% [−7.1, −4.2] | −5.7% | −8% |
+| Total loss | −3.5% [−6.1, −0.9] | −2.1% | 0% |
+
+- **Overall**: −6.0% [−7.2, −4.7] average repair cost after adjustment, against −44.2% in the raw comparison.
+- **Partner ranking**: the adjusted cost ratio tracks the latent `true_cost_factor` closely
+  (Spearman correlation 0.96).
+- The built-in effect combines the steering factor with the cost level of the assigned partners,
+  so it differs from the steering factor alone.
 
 ---
 
@@ -127,7 +140,7 @@ tidygraph, ggraph, shiny
 | reopening_flag | int | 1 = claim was reopened |
 | csat_score | dbl | Customer satisfaction (1–10) |
 
-### `process_events.rds` (n ≈ 50,000)
+### `process_events.rds` (n = 60,000)
 | Column | Type | Description |
 |--------|------|-------------|
 | claim_id | chr | Foreign key to claims |

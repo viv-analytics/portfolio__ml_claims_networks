@@ -4,7 +4,7 @@ format:
   dashboard:
     theme:
       - cosmo
-      - assets/allianz.scss
+      - assets/theme.scss
     nav-buttons:
       - icon: house
         href: index.qmd
@@ -247,8 +247,8 @@ output$map_partners <- renderLeaflet({
     addCircleMarkers(
       lng      = ~lng, lat = ~lat,
       radius   = ~sqrt(n_claims) / 3,
-      color    = "#003781",
-      fillColor = "#0066CC",
+      color    = "#27304F",
+      fillColor = "#4C5FD5",
       fillOpacity = 0.7,
       stroke   = TRUE, weight = 1.5,
       popup    = ~paste0(
@@ -258,7 +258,7 @@ output$map_partners <- renderLeaflet({
       )
     ) |>
     addLegend("bottomright",
-              colors = c("#003781"),
+              colors = c("#27304F"),
               labels = c("Region (size = claim volume)"),
               title  = "Partner Network")
 })
@@ -269,11 +269,11 @@ output$donut_claim_type <- renderPlotly({
     plot_ly(
       labels  = ~claim_type, values = ~n,
       type    = "pie", hole = 0.55,
-      marker  = list(colors = c("#003781","#0066CC","#00A9CE","#FF6600")),
+      marker  = list(colors = c("#27304F","#4C5FD5","#2A9D8F","#D96C2C")),
       textinfo = "label+percent"
     ) |>
     layout(showlegend = FALSE,
-           paper_bgcolor = "#F4F7FB", plot_bgcolor = "#F4F7FB",
+           paper_bgcolor = "#F7F7F9", plot_bgcolor = "#F7F7F9",
            margin = list(t = 10, b = 10))
 })
 
@@ -283,11 +283,11 @@ output$donut_partner_type <- renderPlotly({
     plot_ly(
       labels  = ~type, values = ~n,
       type    = "pie", hole = 0.55,
-      marker  = list(colors = c("#003781","#0066CC","#00A9CE","#66B5E8","#FF6600")),
+      marker  = list(colors = c("#27304F","#4C5FD5","#2A9D8F","#A9B4F0","#D96C2C")),
       textinfo = "label+percent"
     ) |>
     layout(showlegend = FALSE,
-           paper_bgcolor = "#F4F7FB", plot_bgcolor = "#F4F7FB",
+           paper_bgcolor = "#F7F7F9", plot_bgcolor = "#F7F7F9",
            margin = list(t = 10, b = 10))
 })
 
@@ -323,15 +323,15 @@ output$funnel_plot <- renderPlotly({
     geom_point(aes(colour = oe_ratio > 1.1 | oe_ratio < 0.9),
                size = 3, alpha = 0.8) +
     scale_colour_manual(
-      values = c(`FALSE` = "#0066CC", `TRUE` = "#FF6600"),
+      values = c(`FALSE` = "#4C5FD5", `TRUE` = "#D96C2C"),
       labels = c("Within range", "Outlier"), name = NULL
     ) +
     scale_x_continuous(trans = "log10") +
     labs(x = "Claim Volume (log)", y = "O/E Ratio") +
-    theme_allianz()
+    theme_portfolio()
 
   ggplotly(p, tooltip = "text") |>
-    layout(paper_bgcolor = "#F4F7FB", plot_bgcolor = "#F4F7FB")
+    layout(paper_bgcolor = "#F7F7F9", plot_bgcolor = "#F7F7F9")
 })
 
 output$league_table <- render_gt({
@@ -345,9 +345,9 @@ output$league_table <- render_gt({
     gt() |>
     fmt_number(columns = avg_cost, decimals = 0, sep_mark = ",") |>
     fmt_number(columns = c(composite, avg_csat), decimals = 1) |>
-    data_color(columns = composite, palette = c("#FF6600","#66B5E8","#003781")) |>
+    data_color(columns = composite, palette = c("#D96C2C","#A9B4F0","#27304F")) |>
     tab_style(
-      style = cell_fill(color = "#003781"),
+      style = cell_fill(color = "#27304F"),
       locations = cells_column_labels()
     ) |>
     tab_style(
@@ -375,12 +375,12 @@ output$cate_chart <- renderPlotly({
                               text = paste0(claim_type, ": ", round(estimated, 1), "%"))) +
     geom_col(aes(fill = estimated < 0), width = 0.65, alpha = 0.9) +
     geom_hline(yintercept = 0, linetype = "dashed", colour = "#6B7280") +
-    scale_fill_manual(values = c(`TRUE`="#00A9CE",`FALSE`="#FF6600"), guide="none") +
+    scale_fill_manual(values = c(`TRUE`="#2A9D8F",`FALSE`="#D96C2C"), guide="none") +
     scale_y_continuous(labels = scales::percent_format(scale=1)) +
     labs(x = "Claim Type", y = "Cost Change (%)") +
-    theme_allianz()
+    theme_portfolio()
   ggplotly(p, tooltip = "text") |>
-    layout(paper_bgcolor = "#F4F7FB", plot_bgcolor = "#F4F7FB")
+    layout(paper_bgcolor = "#F7F7F9", plot_bgcolor = "#F7F7F9")
 })
 
 output$region_effect <- renderPlotly({
@@ -405,15 +405,15 @@ output$region_effect <- renderPlotly({
                                                   scales::comma(round(cost_saving))))) +
     geom_point(aes(colour = cost_saving), alpha = 0.8, stroke = 0) +
     ggrepel::geom_label_repel(aes(label = region), size = 2.5, fill = "white",
-                               colour = "#003781", max.overlaps = 8) +
-    scale_colour_gradient(low = "#66B5E8", high = "#003781", guide = "none") +
+                               colour = "#27304F", max.overlaps = 8) +
+    scale_colour_gradient(low = "#A9B4F0", high = "#27304F", guide = "none") +
     scale_size_continuous(range = c(4, 12), guide = "none") +
     scale_x_continuous(labels = scales::percent) +
     scale_y_continuous(labels = scales::label_number(prefix = "CHF ", big.mark = ",")) +
-    labs(x = "Steering Rate", y = "Avg. Cost Saving (CHF)") +
-    theme_allianz()
+    labs(x = "Steering Rate", y = "Raw cost gap, not case-mix adjusted (CHF)") +
+    theme_portfolio()
   ggplotly(p, tooltip = "text") |>
-    layout(paper_bgcolor = "#F4F7FB", plot_bgcolor = "#F4F7FB")
+    layout(paper_bgcolor = "#F7F7F9", plot_bgcolor = "#F7F7F9")
 })
 
 # ── Page 4: Partner Lookup ───────────────────────────────────────────────────
@@ -478,9 +478,9 @@ output$partner_recs <- render_gt({
     fmt_number(columns = `Avg. Cost (CHF)`, decimals = 0, sep_mark = ",") |>
     fmt_number(columns = c(`Composite Score`, `Avg. Duration (d)`, CSAT), decimals = 1) |>
     data_color(columns = `Composite Score`,
-               palette = c("#FF6600","#66B5E8","#003781")) |>
+               palette = c("#D96C2C","#A9B4F0","#27304F")) |>
     tab_style(
-      style = cell_fill(color = "#003781"),
+      style = cell_fill(color = "#27304F"),
       locations = cells_column_labels()
     ) |>
     tab_style(

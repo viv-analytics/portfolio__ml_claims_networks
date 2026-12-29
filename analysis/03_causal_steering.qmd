@@ -42,13 +42,13 @@ claims |>
   mutate(steered = factor(steering_flag, labels = c("Not steered", "Steered"))) |>
   ggplot(aes(x = claim_type, y = avg_severity, fill = steered)) +
   geom_col(position = "dodge", width = 0.7) +
-  scale_fill_manual(values = c("Not steered" = "#66B5E8", "Steered" = "#003781"),
+  scale_fill_manual(values = c("Not steered" = "#A9B4F0", "Steered" = "#27304F"),
                     name = NULL) +
   scale_y_continuous(limits = c(0, 0.5)) +
   labs(title    = "Selection Bias: Severity Differs Between Steered vs. Non-Steered",
        subtitle = "Steered claims tend to have different severity profiles",
        x = "Claim Type", y = "Average Severity Score") +
-  theme_allianz()
+  theme_portfolio()
 ```
 
 ## Propensity Score Model
@@ -71,7 +71,7 @@ cat("Propensity model AUC:", round(
 ggplot(claims_ps, aes(x = ps, fill = factor(steering_flag))) +
   geom_histogram(binwidth = 0.025, alpha = 0.7, position = "identity") +
   scale_fill_manual(
-    values = c("0" = "#66B5E8", "1" = "#003781"),
+    values = c("0" = "#A9B4F0", "1" = "#27304F"),
     labels = c("0" = "Not steered", "1" = "Steered"),
     name   = NULL
   ) +
@@ -79,7 +79,7 @@ ggplot(claims_ps, aes(x = ps, fill = factor(steering_flag))) +
   labs(title    = "Propensity Score Distribution by Claim Type",
        subtitle = "Good overlap is required for valid IPW estimates",
        x = "Propensity Score P(Steered | X)", y = "Count") +
-  theme_allianz()
+  theme_portfolio()
 ```
 
 ### Propensity Model Coefficients (sjPlot)
@@ -88,8 +88,8 @@ ggplot(claims_ps, aes(x = ps, fill = factor(steering_flag))) +
 #| fig-height: 5
 plot_model(m_ps, type = "est",
            title = "Propensity Model: Log-Odds of Steering",
-           colors = c("#FF6600", "#003781")) +
-  theme_allianz()
+           colors = c("#D96C2C", "#27304F")) +
+  theme_portfolio()
 ```
 
 ### Marginal Predictions (ggeffects)
@@ -99,12 +99,12 @@ plot_model(m_ps, type = "est",
 gg_ps <- ggpredict(m_ps, terms = c("severity_score [all]", "claim_type"))
 plot(gg_ps) +
   scale_colour_manual(values = c(
-    glass="#003781", body="#0066CC", engine="#00A9CE", total_loss="#FF6600"
+    glass="#27304F", body="#4C5FD5", engine="#2A9D8F", total_loss="#D96C2C"
   )) +
   labs(title    = "P(Steered) by Severity and Claim Type",
        subtitle = "Marginal predictions from propensity model",
        x = "Severity Score", y = "P(Steered)") +
-  theme_allianz()
+  theme_portfolio()
 ```
 
 ### Overlap (Positivity) Diagnostic
@@ -131,16 +131,16 @@ overlap_check |>
     title    = "Propensity Score Overlap Diagnostics",
     subtitle = "Rows with PS < 0.05 or > 0.95 signal potential positivity violations"
   ) |>
-  fmt_number(columns = c(pct_ps_low, pct_ps_high), decimals = 1, suffix = "%") |>
+  fmt_number(columns = c(pct_ps_low, pct_ps_high), decimals = 1, pattern = "{x}%") |>
   fmt_number(columns = c(max_trim_ipw, median_trim_ipw), decimals = 2) |>
   tab_style(
-    style = cell_fill(color = "#FFE0CC"),
+    style = cell_fill(color = "#F6DDCF"),
     locations = cells_body(
       rows = pct_ps_low > 5 | pct_ps_high > 5
     )
   ) |>
   tab_style(
-    style = cell_fill(color = "#003781"),
+    style = cell_fill(color = "#27304F"),
     locations = cells_column_labels()
   ) |>
   tab_style(
@@ -198,15 +198,15 @@ smd_df <- tidy_smd(
   )
 
 love_plot(smd_df) +
-  geom_vline(xintercept = 0.1, linetype = "dashed", colour = "#FF6600", linewidth = 0.8) +
-  scale_colour_manual(values = c(Unweighted = "#FF6600", `IPW weighted` = "#003781"),
+  geom_vline(xintercept = 0.1, linetype = "dashed", colour = "#D96C2C", linewidth = 0.8) +
+  scale_colour_manual(values = c(Unweighted = "#D96C2C", `IPW weighted` = "#27304F"),
                       aesthetics = c("colour", "fill"), name = NULL) +
   labs(
     title    = "Love Plot: Covariate Balance Before vs. After IPW",
     subtitle = "Dashed line = |SMD| = 0.1 threshold · Values below = good balance",
     x        = "|Standardized Mean Difference|", y = NULL
   ) +
-  theme_allianz(grid = "y")
+  theme_portfolio(grid = "y")
 ```
 
 ### Doubly-Robust AIPW (with mirai bootstrap CIs)
@@ -263,7 +263,11 @@ tibble(
   ATE_pct   = c(
     (mean(claims$repair_cost[claims$steering_flag==1]) /
        mean(claims$repair_cost[claims$steering_flag==0]) - 1) * 100,
-    NA_real_,
+    {
+      w1 <- w_out$weights * (claims$steering_flag == 1)
+      w0 <- w_out$weights * (claims$steering_flag == 0)
+      (weighted.mean(claims$repair_cost, w1) / weighted.mean(claims$repair_cost, w0) - 1) * 100
+    },
     ate_result$ate_pct
   ),
   CI_95     = c("—", "—", sprintf("[%.1f%%, %.1f%%]", ci_lower, ci_upper)),
@@ -271,9 +275,9 @@ tibble(
 ) |>
   gt() |>
   tab_header(title = "Summary: ATE of Network Steering on Repair Cost") |>
-  fmt_number(columns = ATE_pct, decimals = 1, suffix = "%") |>
+  fmt_number(columns = ATE_pct, decimals = 1, pattern = "{x}%") |>
   tab_style(
-    style = cell_fill(color = "#003781"),
+    style = cell_fill(color = "#27304F"),
     locations = cells_column_labels()
   ) |>
   tab_style(
@@ -291,28 +295,7 @@ claim type — this is where the real business value lies.
 ### CATE by Claim Type
 
 ```{r cate-types}
-#| cache: false
-cat("Fitting CATE models per segment (4 mirai workers)...\n")
-daemons(4)
-
-cate_results_mirai <- mirai_map(
-  levels(claims_ps$claim_type),
-  function(ct, claims_ps, utils_path) {
-    suppressMessages(library(tidyverse))
-    source(utils_path, local = TRUE)
-    d   <- claims_ps[claims_ps$claim_type == ct, ]
-    res <- tryCatch(aipw_ate(d), error = function(e) list(ate_pct = NA_real_))
-    list(claim_type = ct, cate_pct = res$ate_pct, n = nrow(d))
-  },
-  .args = list(claims_ps = claims_ps, utils_path = "../R/utils_models.R")
-)
-
-cate_df <- do.call(rbind, lapply(cate_results_mirai[], function(x) {
-  data.frame(claim_type = x$claim_type, cate_pct = x$cate_pct, n = x$n)
-})) |>
-  as_tibble()
-
-daemons(0)
+cate_df <- cate_by_segment(claims_ps)
 
 # Persist CATE results for the Shiny dashboard (avoids hard-coded values there)
 saveRDS(cate_df, "../data/cate_results.rds")
@@ -320,33 +303,33 @@ saveRDS(cate_df, "../data/cate_results.rds")
 
 ```{r cate-plot}
 #| fig-height: 4
-# Add ground truth for reference
-ground_truth <- tibble(
-  claim_type = c("glass","body","engine","total_loss"),
-  true_ate   = c(-20, -10, -8, 0)
-)
+# Effect built into the simulation, including the assigned partners' cost level
+ground_truth <- simulated_effect(claims, partners)
 
 cate_df |>
   left_join(ground_truth, by = "claim_type") |>
+  mutate(claim_type = factor(claim_type, levels = levels(claims$claim_type))) |>
   ggplot(aes(x = claim_type)) +
-  geom_col(aes(y = cate_pct, fill = cate_pct < 0), width = 0.65, alpha = 0.9) +
-  geom_point(aes(y = true_ate), shape = 18, size = 5, colour = "#FF6600",
-             position = position_nudge(x = 0)) +
+  geom_col(aes(y = cate_pct), fill = "#4C5FD5", width = 0.65, alpha = 0.9) +
+  geom_errorbar(aes(ymin = cate_lo, ymax = cate_hi), width = 0.12, colour = "#27304F") +
+  geom_point(aes(y = true_pct), shape = 18, size = 5, colour = "#D96C2C") +
   geom_hline(yintercept = 0, colour = "#6B7280", linewidth = 0.5, linetype = "dashed") +
-  geom_text(aes(y = cate_pct, label = sprintf("%.1f%%", cate_pct)),
-            vjust = ifelse(cate_df$cate_pct < 0, 1.5, -0.5),
-            size = 3.5, fontface = "bold", colour = "#1A1A1A") +
-  scale_fill_manual(values = c(`TRUE` = "#00A9CE", `FALSE` = "#FF6600"), guide = "none") +
-  scale_y_continuous(labels = scales::percent_format(scale = 1)) +
+  geom_text(aes(y = cate_lo, label = sprintf("%.1f%%", cate_pct)),
+            vjust = 1.5, size = 3.5, fontface = "bold", colour = "#1A1A1A") +
+  scale_y_continuous(labels = scales::percent_format(scale = 1),
+                     expand = expansion(mult = c(0.12, 0.05))) +
   labs(
     title    = "CATE: Steering Effect on Cost by Claim Type",
-    subtitle = "Bars = AIPW estimate · Orange diamonds = ground truth | n per segment labeled",
-    caption  = "Ground truth: glass −20%, body −10%, engine −8%, total_loss ~0%",
+    subtitle = "Bars = AIPW estimate with 95% CI · Orange diamonds = effect built into the simulation",
     x        = "Claim Type",
     y        = "Cost Change (%)"
   ) +
-  theme_allianz()
+  theme_portfolio()
 ```
+
+The simulation multiplies the cost of a steered claim by a steering factor (glass −20%, body −10%,
+engine −8%, total loss 0%) **and** by the cost level of the assigned partner. The diamonds show the
+combination, which is what a comparison of steered and unsteered claims can identify.
 
 ### CATE by Region
 
@@ -368,7 +351,7 @@ p_region <- ggplot(cate_region, aes(x = reorder(region, cate_pct), y = cate_pct,
             hjust = ifelse(cate_region$cate_pct[order(cate_region$cate_pct)] < 0, 1.1, -0.1),
             size = 2.8, colour = "#1A1A1A") +
   scale_fill_gradient2(
-    low = "#FF6600", mid = "#66B5E8", high = "#003781", midpoint = -10,
+    low = "#D96C2C", mid = "#A9B4F0", high = "#27304F", midpoint = -10,
     guide = "none"
   ) +
   scale_y_continuous(labels = scales::percent_format(scale = 1)) +
@@ -378,7 +361,7 @@ p_region <- ggplot(cate_region, aes(x = reorder(region, cate_pct), y = cate_pct,
     subtitle = "Regional heterogeneity in steering benefit",
     x        = NULL, y = "Estimated Cost Change (%)"
   ) +
-  theme_allianz(grid = "y")
+  theme_portfolio(grid = "y")
 
 ggplotly(p_region)
 ```
@@ -415,8 +398,8 @@ left_join(
   tab_header(title = "Sensitivity: OLS marginaleffects vs. AIPW",
              subtitle = "Both estimators should agree in direction if assumptions hold") |>
   fmt_number(columns = c(ols_est, ols_lo, ols_hi), decimals = 4) |>
-  fmt_number(columns = aipw_pct, decimals = 1, suffix = "%") |>
-  tab_style(style = cell_fill(color = "#003781"), locations = cells_column_labels()) |>
+  fmt_number(columns = aipw_pct, decimals = 1, pattern = "{x}%") |>
+  tab_style(style = cell_fill(color = "#27304F"), locations = cells_column_labels()) |>
   tab_style(style = list(cell_text(color = "white", weight = "bold")),
             locations = cells_column_labels()) |>
   tab_options(table.font.size = px(13))
@@ -425,29 +408,31 @@ left_join(
 ## Business Interpretation
 
 ::: {.callout-note}
-**Steering delivers the most value for glass and body damage claims.** Engine damage shows
-moderate benefits. For total loss, steering provides no cost advantage — resources should
-focus on quality (CSAT) and speed rather than cost optimisation in this segment.
+**Steering has the largest relative effect for glass, then body and engine damage.** For total
+loss the effect is small and uncertain, so quality (CSAT) and speed matter more in this segment.
 :::
 
 ```{r business-table}
 #| echo: false
 tibble(
-  `Claim Type`     = c("Glass", "Body", "Engine", "Total Loss"),
-  `CATE (est.)`    = sprintf("%.1f%%", cate_df$cate_pct),
-  `Ground Truth`   = c("−20%","−10%","−8%","~0%"),
-  `Volume Share`   = sprintf("%.0f%%", c(30,40,20,10)),
+  `Claim Type`     = c(glass = "Glass", body = "Body", engine = "Engine",
+                       total_loss = "Total Loss")[cate_df$claim_type],
+  `CATE (est.)`    = sprintf("%.1f%% [%.1f%%, %.1f%%]",
+                             cate_df$cate_pct, cate_df$cate_lo, cate_df$cate_hi),
+  `Simulated effect` = sprintf("%.1f%%",
+                             ground_truth$true_pct[match(cate_df$claim_type, ground_truth$claim_type)]),
+  `Volume Share`   = sprintf("%.0f%%", 100 * cate_df$n / sum(cate_df$n)),
   `Recommendation` = c(
-    "Prioritise steering — large cost saving",
+    "Prioritise steering — largest relative saving",
     "High priority — moderate saving at high volume",
     "Moderate priority — select quality partners",
-    "No cost advantage — focus on speed & CSAT"
+    "Small, uncertain effect — focus on speed & CSAT"
   )
 ) |>
   gt() |>
   tab_header(title = "Steering Strategy Recommendations by Claim Type") |>
   tab_style(
-    style = cell_fill(color = "#003781"),
+    style = cell_fill(color = "#27304F"),
     locations = cells_column_labels()
   ) |>
   tab_style(
@@ -462,15 +447,16 @@ tibble(
 ::: {.callout-warning}
 **Immediate steering optimisation opportunities:**
 
-1. **Glass claims: maximise steering rate** — a −20% cost effect at scale (30% of claims)
-   represents the single largest cost-reduction lever. Target steering rate > 85% for glass.
+1. **Glass claims: maximise steering rate** — an estimated `r sprintf("%.0f%%", cate_df$cate_pct[cate_df$claim_type == "glass"])` cost effect
+   is the largest relative reduction, although glass claims are cheap in absolute terms. Target steering rate > 85% for glass.
 2. **Body damage: partner quality gate** — steer to partners with composite score > 60;
-   average O/E ratio < 1.05. The −10% effect is real but heterogeneous by partner.
-3. **Total loss: switch priority metric** — since steering provides no cost benefit, rank
+   average O/E ratio < 1.05. The estimated effect is `r sprintf("%.0f%%", cate_df$cate_pct[cate_df$claim_type == "body"])` and
+   depends on the partner.
+3. **Total loss: switch priority metric** — since the cost effect is small, rank
    total loss partners by `duration_days` and `csat_score` instead. Speed of settlement
    drives customer satisfaction in total loss cases.
-4. **Engine damage: segment by vehicle class** — CATE for engine damage varies by vehicle
-   class; premium vehicles with ADAS systems have a higher partner-skill dependency.
+4. **Engine damage: test by vehicle class** — this analysis does not estimate whether the
+   effect differs for premium vehicles; check that before segmenting.
 5. **New variables to activate:** `fraud_flag` × `notification_delay_days` as a real-time
    triage signal; incorporate into the steering decision logic.
 :::
@@ -509,7 +495,7 @@ derivations and is asymptotically equivalent under mild regularity conditions.
 **Why segment CATE by claim type?**
 The Conditional Average Treatment Effect (CATE) is the causally correct estimand when
 treatment effects are heterogeneous across subgroups. Reporting a single ATE would mask the
-zero effect in total loss (and could justify wasteful steering resources in that segment).
+small effect in total loss (and could justify wasteful steering resources in that segment).
 Segment-level CATE directly maps to the steering strategy decision for each peril type.
 
 ## Causal ML: Honest Causal Forests (grf)
@@ -596,9 +582,9 @@ cat("95% CI: [",
 #| fig-height: 4
 ggplot(claims_cf, aes(x = cate_pct, fill = claim_type)) +
   geom_histogram(binwidth = 2, alpha = 0.75, colour = "white", linewidth = 0.2) +
-  geom_vline(xintercept = 0, linetype = "dashed", colour = "#FF6600", linewidth = 0.8) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "#D96C2C", linewidth = 0.8) +
   scale_fill_manual(
-    values = c(glass="#003781", body="#0066CC", engine="#00A9CE", total_loss="#FF6600"),
+    values = c(glass="#27304F", body="#4C5FD5", engine="#2A9D8F", total_loss="#D96C2C"),
     name   = "Claim Type"
   ) +
   facet_wrap(~claim_type, nrow = 1, scales = "free_y") +
@@ -608,7 +594,7 @@ ggplot(claims_cf, aes(x = cate_pct, fill = claim_type)) +
     subtitle = "Each bar = one claim · Dashed = zero effect · Colour = claim type",
     x        = "Estimated Treatment Effect on Cost (%)", y = "Count"
   ) +
-  theme_allianz() +
+  theme_portfolio() +
   theme(legend.position = "none")
 ```
 
@@ -649,7 +635,7 @@ ggplot(cate_compare_long, aes(x = claim_type, y = estimate,
     aes(ymin = cf_lo, ymax = cf_hi), width = 0.2, linewidth = 0.8
   ) +
   scale_colour_manual(
-    values = c("AIPW (doubly robust)" = "#003781", "Causal Forest (grf)" = "#00A9CE"),
+    values = c("AIPW (doubly robust)" = "#27304F", "Causal Forest (grf)" = "#2A9D8F"),
     name   = NULL
   ) +
   scale_y_continuous(labels = scales::percent_format(scale = 1)) +
@@ -658,7 +644,7 @@ ggplot(cate_compare_long, aes(x = claim_type, y = estimate,
     subtitle = "Error bars = 95% CI from causal forest · Both methods should broadly agree",
     x        = "Claim Type", y = "Estimated Cost Change (%)"
   ) +
-  theme_allianz()
+  theme_portfolio()
 ```
 
 ::: {.callout-note}

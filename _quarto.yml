@@ -23,9 +23,6 @@ website:
             href: analysis/03_causal_steering.qmd
           - text: "04 · Partner Ranking"
             href: analysis/04_partner_ranking.qmd
-      - text: "Dashboard ↗"
-        href: "https://shiny.posit.co"
-        # To run locally: quarto serve dashboard.qmd
     right:
       - icon: github
         href: https://github.com/viv-analytics/portfolio__ml_claims_networks
@@ -35,7 +32,7 @@ format:
   html:
     theme:
       - cosmo
-      - assets/allianz.scss
+      - assets/theme.scss
     toc: true
     toc-depth: 3
     toc-location: right
