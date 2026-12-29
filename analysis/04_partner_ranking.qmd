@@ -84,10 +84,10 @@ seg_rankings |>
   fmt_number(columns = c(avg_duration, avg_csat, composite), decimals = 1) |>
   data_color(
     columns = composite,
-    palette = c("#FF6600", "#66B5E8", "#003781")
+    palette = c("#D96C2C", "#A9B4F0", "#27304F")
   ) |>
   tab_style(
-    style = cell_fill(color = "#003781"),
+    style = cell_fill(color = "#27304F"),
     locations = cells_column_labels()
   ) |>
   tab_style(
@@ -233,7 +233,7 @@ bind_rows(
   fmt_number(columns = c(RMSE, MAE), decimals = 0) |>
   fmt_number(columns = Rsquared, decimals = 3) |>
   tab_style(
-    style = cell_fill(color = "#F4F7FB"),
+    style = cell_fill(color = "#F7F7F9"),
     locations = cells_body(rows = 6)
   ) |>
   tab_style(
@@ -241,7 +241,7 @@ bind_rows(
     locations = cells_body(rows = 6)
   ) |>
   tab_style(
-    style = cell_fill(color = "#003781"),
+    style = cell_fill(color = "#27304F"),
     locations = cells_column_labels()
   ) |>
   tab_style(
@@ -263,12 +263,12 @@ importance_df <- xgb_final$fit |>
 
 ggplot(importance_df, aes(x = Gain, y = reorder(Feature, Gain), fill = Gain)) +
   geom_col(width = 0.7) +
-  scale_fill_gradient(low = "#66B5E8", high = "#003781", guide = "none") +
+  scale_fill_gradient(low = "#A9B4F0", high = "#27304F", guide = "none") +
   scale_x_continuous(labels = scales::percent_format()) +
   labs(title    = "XGBoost Feature Importance (Gain)",
        subtitle = "Top 10 features",
        x = "Relative Gain", y = NULL) +
-  theme_allianz(grid = "y")
+  theme_portfolio(grid = "y")
 ```
 
 ## Ground Truth Recovery
@@ -283,25 +283,33 @@ gt_check <- kpis_full |>
 ggplot(gt_check, aes(x = true_cost_factor, y = composite,
                       size = n_claims, colour = composite)) +
   geom_point(alpha = 0.75, stroke = 0) +
-  geom_smooth(method = "lm", se = TRUE, colour = "#003781", linewidth = 1,
-              fill = "#66B5E8", alpha = 0.2) +
+  geom_smooth(method = "lm", se = TRUE, colour = "#27304F", linewidth = 1,
+              fill = "#A9B4F0", alpha = 0.2) +
   geom_label_repel(
     data = gt_check |> filter(composite > quantile(composite, 0.85, na.rm=T) |
                                 composite < quantile(composite, 0.15, na.rm=T)),
     aes(label = name),
-    size = 2.5, colour = "#003781", fill = "white",
+    size = 2.5, colour = "#27304F", fill = "white",
     box.padding = 0.3, max.overlaps = 12
   ) +
-  scale_colour_gradient(low = "#FF6600", high = "#003781", guide = "none") +
+  scale_colour_gradient(low = "#D96C2C", high = "#27304F", guide = "none") +
   scale_size_continuous(range = c(2, 8), guide = guide_legend("Volume")) +
   labs(
     title    = "Composite Score vs. Latent True Cost Factor",
-    subtitle = "Negative correlation expected: lower true cost → higher composite score",
+    subtitle = "A score that captured partner cost would slope downwards",
     x        = "True Cost Factor (ground truth)",
     y        = "Composite Score (0–100)"
   ) +
-  theme_allianz()
+  theme_portfolio()
 ```
+
+::: {.callout-warning}
+**The composite score does not recover partner cost.** Its Spearman correlation with the true cost
+factor is `r sprintf("%.2f", cor(gt_check$composite, gt_check$true_cost_factor, method = "spearman"))`,
+where a clearly negative value was expected. Its cost component uses raw average cost, which mostly
+reflects whether a partner handles glass or total loss claims. For cost comparisons, use the
+case-mix adjusted ratios from Stage 2.
+:::
 
 ## Case-to-Partner Recommendation
 
@@ -397,10 +405,10 @@ recommendations |>
              decimals = 1) |>
   data_color(
     columns = recommendation_score,
-    palette = c("#66B5E8", "#003781")
+    palette = c("#A9B4F0", "#27304F")
   ) |>
   tab_style(
-    style = cell_fill(color = "#003781"),
+    style = cell_fill(color = "#27304F"),
     locations = cells_column_labels()
   ) |>
   tab_style(
@@ -430,17 +438,17 @@ tibble(
   Rsquared = cv_df$Rsquared
 ) |>
   ggplot(aes(x = Fold, y = RMSE)) +
-  geom_col(fill = "#0066CC", width = 0.6, alpha = 0.85) +
+  geom_col(fill = "#4C5FD5", width = 0.6, alpha = 0.85) +
   geom_text(aes(label = round(RMSE, 0)), vjust = -0.4, size = 3.5) +
   geom_hline(yintercept = mean(cv_df$RMSE), linetype = "dashed",
-             colour = "#FF6600", linewidth = 0.8) +
+             colour = "#D96C2C", linewidth = 0.8) +
   scale_y_continuous(labels = scales::label_number(prefix = "CHF ", big.mark = ",")) +
   labs(
     title    = "XGBoost: Out-of-Fold RMSE per CV Fold",
     subtitle = "Dashed = mean RMSE · All folds on held-out data (not training data)",
     x = "CV Fold", y = "RMSE (CHF)"
   ) +
-  theme_allianz()
+  theme_portfolio()
 ```
 
 ## Competitor Model Comparison: Logistic Regression vs. XGBoost vs. LightGBM
@@ -639,7 +647,7 @@ scores |>
   fmt_number(columns = c(`AUC-ROC`, Accuracy), decimals = 3) |>
   gt_highlight_rows(
     rows = which.min(scores$`Brier Score`),
-    fill = "#EEF3FA", font_weight = "bold"
+    fill = "#EFF0F8", font_weight = "bold"
   ) |>
   tab_header(
     title    = "Model Performance on Hold-Out Test Set",
@@ -648,7 +656,7 @@ scores |>
   tab_spanner(label = "Proper Scoring Rules", columns = c(`Brier Score`, `Log-Loss`)) |>
   tab_spanner(label = "Discrimination", columns = c(`AUC-ROC`, Accuracy)) |>
   tab_style(
-    style = cell_fill(color = "#003781"),
+    style = cell_fill(color = "#27304F"),
     locations = cells_column_labels()
   ) |>
   tab_style(
@@ -688,9 +696,9 @@ ggplot(cal_bins, aes(x = mean_pred, y = mean_obs, colour = model, size = n)) +
   geom_point(alpha = 0.8) +
   geom_line(aes(group = model), linewidth = 0.8, alpha = 0.6) +
   scale_colour_manual(
-    values = c("Logistic Regression" = "#FF6600",
-               "XGBoost"            = "#003781",
-               "CatBoost"           = "#00A9CE"),
+    values = c("Logistic Regression" = "#D96C2C",
+               "XGBoost"            = "#27304F",
+               "CatBoost"           = "#2A9D8F"),
     name = NULL
   ) +
   scale_size_continuous(range = c(2, 8), guide = "none") +
@@ -702,7 +710,7 @@ ggplot(cal_bins, aes(x = mean_pred, y = mean_obs, colour = model, size = n)) +
     x        = "Mean Predicted Probability",
     y        = "Observed Fraction Positive"
   ) +
-  theme_allianz()
+  theme_portfolio()
 ```
 
 ### Beta Calibration
@@ -772,8 +780,8 @@ ggplot(plot_cal, aes(x = mean_pred, y = mean_obs, colour = version, size = n)) +
   geom_point(alpha = 0.85) +
   geom_line(aes(group = version), linewidth = 0.9, alpha = 0.7) +
   scale_colour_manual(values = c(
-    "Before calibration"   = "#FF6600",
-    "After β-calibration"  = "#003781"
+    "Before calibration"   = "#D96C2C",
+    "After β-calibration"  = "#27304F"
   ), name = NULL) +
   scale_size_continuous(range = c(2, 8), guide = "none") +
   scale_x_continuous(labels = scales::percent, limits = c(0,1)) +
@@ -783,7 +791,7 @@ ggplot(plot_cal, aes(x = mean_pred, y = mean_obs, colour = version, size = n)) +
     subtitle = "Orange = uncalibrated · Navy = after beta calibration · Diagonal = perfect",
     x = "Mean Predicted P(cost-efficient)", y = "Observed Fraction"
   ) +
-  theme_allianz()
+  theme_portfolio()
 ```
 
 ### Model Selection Decision
@@ -810,7 +818,7 @@ cat(sprintf("Runner-up: %s (BS = %.4f, Δ = %.4f)\n",
    their claim-type segment; bottom quartile should trigger a structured performance dialogue.
 3. **Capacity planning** — combine partner volume × composite score to identify capacity gaps:
    high-quality partners with small volumes should be prioritised for contract expansion.
-4. **Glass segment: fast-track routing** — glass claims (−20% cost reduction from steering)
+4. **Glass segment: fast-track routing** — glass claims (largest relative saving from steering, see Stage 3)
    should be routed within 2 hours of FNOL; current median notification delay is
    `r round(median(claims$notification_delay_days[claims$claim_type == "glass"]), 1)` days.
 5. **Fraud prevention signal** — `notification_delay_days > 7` combined with `fraud_flag = 1`

@@ -318,7 +318,7 @@ cat("   Avg repair cost (steered vs not):",
     round(mean(claims$repair_cost[claims$steering_flag == 0])), "CHF\n")
 
 # =============================================================================
-# 3. PROCESS EVENTS TABLE (n ≈ 50,000)
+# 3. PROCESS EVENTS TABLE (n = 60,000)
 # =============================================================================
 cat("[3/3] Generating process events...\n")
 

@@ -22,7 +22,9 @@ observed_vs_expected <- function(model, claims_steered) {
   # Empirical coefficient of variation: accounts for continuous (not count) cost data.
   # Poisson limits (Spiegelhalter 2005) assume count data and produce wrong intervals for
   # CHF costs. CV-based limits use the observed dispersion: SE(O/E) ≈ cv / sqrt(n_claims).
-  cv_cost <- sd(claims_steered$repair_cost) / mean(claims_steered$repair_cost)
+  # The CV is taken around the case-mix expectation, so differences between claim types
+  # do not widen the limits.
+  cv_cost <- sd(claims_steered$repair_cost / claims_steered$expected_cost)
 
   # Sum observed and expected per partner
   oe <- claims_steered |>
@@ -118,21 +120,26 @@ fit_propensity <- function(claims) {
 # Outcome model: Gamma GLM with log-link (consistent with Stage 2 O/E model).
 # Using OLS on log(cost) would estimate E[log Y] and create Jensen's inequality
 # bias when back-transforming. Gamma GLM models E[Y] directly on the CHF scale.
-# Returns: list(ate_chf, ate_pct, phi1, phi0)
+# Covariates that are constant in the data (e.g. claim_type inside a claim-type
+# segment) are dropped, because glm() cannot build contrasts for them.
+# Returns: list(ate_chf, ate_pct, ate_*_lo/hi, se_chf, phi1, phi0); intervals are 95%
+# and use the influence function
 # -----------------------------------------------------------------------------
 aipw_ate <- function(claims_ps) {
   d <- claims_ps
 
+  covars    <- c("claim_type", "vehicle_class", "severity_score", "region")
+  covars    <- covars[vapply(d[covars], n_distinct, integer(1)) > 1]
+  m_formula <- reformulate(c(covars, "steering_flag"), response = "repair_cost")
+
   # Outcome model: E[cost | X, A] — Gamma GLM with log-link
   m_out <- tryCatch(
-    glm(repair_cost ~ claim_type + vehicle_class + severity_score + region +
-          steering_flag,
+    glm(m_formula,
         data   = d,
         family = Gamma(link = "log")),
     error = function(e) {
       warning("Gamma GLM failed, falling back to log-Gaussian: ", e$message)
-      glm(repair_cost ~ claim_type + vehicle_class + severity_score + region +
-            steering_flag,
+      glm(m_formula,
           data   = d,
           family = gaussian(link = "log"))
     }
@@ -150,11 +157,17 @@ aipw_ate <- function(claims_ps) {
   phi0 <- (1 - A) / (1 - ps) * (Y - mu0) + mu0
 
   ate_chf <- mean(phi1) - mean(phi0)
-  ate_pct <- (mean(phi1) / mean(phi0) - 1) * 100
+  ratio   <- mean(phi1) / mean(phi0)
+  ate_pct <- (ratio - 1) * 100
+  se_chf  <- sd(phi1 - phi0) / sqrt(nrow(d))
+  se_pct  <- sd((phi1 - ratio * phi0) / mean(phi0)) / sqrt(nrow(d)) * 100
 
   list(
     ate_chf = ate_chf,
     ate_pct = ate_pct,
+    se_chf  = se_chf,
+    ate_pct_lo = ate_pct - 1.96 * se_pct,
+    ate_pct_hi = ate_pct + 1.96 * se_pct,
     phi1    = phi1,
     phi0    = phi0
   )
@@ -163,7 +176,7 @@ aipw_ate <- function(claims_ps) {
 # -----------------------------------------------------------------------------
 # cate_by_segment()
 # Conditional ATE by claim_type segment using subgroup outcome models
-# Returns: tibble(claim_type, cate_pct)
+# Returns: tibble(claim_type, cate_pct, cate_lo, cate_hi, cate_chf, se_chf, n)
 # -----------------------------------------------------------------------------
 cate_by_segment <- function(claims_ps) {
   types <- levels(claims_ps$claim_type)
@@ -174,10 +187,30 @@ cate_by_segment <- function(claims_ps) {
       return(tibble(claim_type = ct, cate_pct = NA_real_, n = nrow(d)))
     }
 
-    res <- tryCatch(
-      aipw_ate(d),
-      error = function(e) list(ate_pct = NA_real_)
-    )
-    tibble(claim_type = ct, cate_pct = res$ate_pct, n = nrow(d))
+    res <- aipw_ate(d)
+    tibble(claim_type = ct, cate_pct = res$ate_pct, cate_lo = res$ate_pct_lo,
+           cate_hi = res$ate_pct_hi, cate_chf = res$ate_chf, se_chf = res$se_chf,
+           n = nrow(d))
   })
+}
+
+# -----------------------------------------------------------------------------
+# simulated_effect()
+# Effect of steering that the simulation actually built in, per claim type.
+# A steered claim's cost is multiplied by the steering factor AND by the cost
+# factor of its assigned partner (see 00_simulate_data.R), so the total effect
+# differs from the steering factor alone.
+# Returns: tibble(claim_type, factor_pct, true_pct)
+# -----------------------------------------------------------------------------
+simulated_effect <- function(claims, partners) {
+  steering_factor <- c(glass = 0.80, body = 0.90, engine = 0.92, total_loss = 1.00)
+  claims |>
+    filter(steering_flag == 1L) |>
+    left_join(partners |> select(partner_id, true_cost_factor), by = "partner_id") |>
+    mutate(claim_type = as.character(claim_type)) |>
+    summarise(
+      factor_pct = (steering_factor[[claim_type[1]]] - 1) * 100,
+      true_pct   = (steering_factor[[claim_type[1]]] * mean(true_cost_factor) - 1) * 100,
+      .by = claim_type
+    )
 }

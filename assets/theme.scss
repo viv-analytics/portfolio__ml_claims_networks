@@ -1,0 +1,175 @@
+/*-- scss:defaults --*/
+
+// Brand Colors
+$brand-navy:    #27304F;
+$brand-blue:    #4C5FD5;
+$brand-light:   #A9B4F0;
+$brand-teal:    #2A9D8F;
+$brand-orange:  #D96C2C;
+$brand-white:   #FFFFFF;
+$brand-grey:    #6B7280;
+$brand-bg:      #F7F7F9;
+$brand-dark:    #1A1A1A;
+
+// Map Quarto Bootstrap variables to the project palette
+$primary:         $brand-navy;
+$secondary:       $brand-blue;
+$info:            $brand-teal;
+$warning:         $brand-orange;
+$light:           $brand-bg;
+$dark:            $brand-dark;
+
+// Typography
+$font-family-sans-serif: "Inter", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace:  "Fira Code", "Fira Mono", monospace;
+$font-size-root:         16px;
+$headings-font-weight:   700;
+$headings-color:         $brand-navy;
+
+// Body
+$body-bg:                $brand-white;
+$body-color:             $brand-dark;
+
+// Links
+$link-color:             $brand-blue;
+$link-hover-color:       $brand-navy;
+
+// Navbar
+$navbar-bg:              $brand-navy;
+$navbar-fg:              $brand-white;
+
+// Sidebar / TOC
+$sidebar-fg:             $brand-navy;
+
+// Code blocks
+$code-bg:                #EFF0F8;
+$code-color:             $brand-navy;
+
+/*-- scss:rules --*/
+
+// Page background
+body {
+  background-color: $brand-bg;
+}
+
+.quarto-container {
+  background-color: $brand-white;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(39, 48, 79, 0.08);
+  padding: 2rem;
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+// Headers
+h1, h2, h3 {
+  color: $brand-navy;
+  border-bottom: none;
+}
+
+h2 {
+  border-bottom: 2px solid $brand-light;
+  padding-bottom: 0.4rem;
+  margin-top: 2rem;
+}
+
+h3 {
+  color: $brand-blue;
+}
+
+// Callouts / alerts
+.callout-tip {
+  border-left: 4px solid $brand-teal;
+  background: rgba(42, 157, 143, 0.05);
+}
+
+.callout-note {
+  border-left: 4px solid $brand-blue;
+  background: rgba(76, 95, 213, 0.05);
+}
+
+.callout-warning {
+  border-left: 4px solid $brand-orange;
+  background: rgba(217, 108, 44, 0.05);
+}
+
+// Tables (gt / kable)
+table {
+  font-size: 0.9rem;
+}
+
+thead {
+  background-color: $brand-navy;
+  color: $brand-white;
+}
+
+// Navbar brand logo area
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+// Value box colors (dashboard)
+.value-box-primary   { background-color: $brand-navy !important; }
+.value-box-secondary { background-color: $brand-blue !important; }
+.value-box-info      { background-color: $brand-teal !important; }
+.value-box-warning   { background-color: $brand-orange !important; }
+
+// Code fold button
+.code-fold-btn {
+  color: $brand-blue;
+  font-size: 0.8rem;
+}
+
+// Figures
+figure {
+  margin: 1.5rem 0;
+}
+
+figcaption {
+  color: $brand-grey;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+// Hero section on index
+.hero-banner {
+  background: linear-gradient(135deg, $brand-navy 0%, $brand-blue 100%);
+  color: white;
+  padding: 3rem 2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.hero-banner h1 {
+  color: white;
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero-banner p {
+  color: rgba(255,255,255,0.85);
+  font-size: 1.1rem;
+}
+
+// Stage cards
+.stage-card {
+  border: 1px solid $brand-light;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: box-shadow 0.2s;
+}
+
+.stage-card:hover {
+  box-shadow: 0 4px 12px rgba(39, 48, 79, 0.15);
+}
+
+.stage-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: $brand-light;
+  line-height: 1;
+}
