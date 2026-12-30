@@ -3,70 +3,28 @@ title: "Motor Claims Partner Network"
 subtitle: "A portfolio case study on fully synthetic data"
 ---
 
-```{r setup}
-#| include: false
-library(tidyverse)
-library(lme4)
-library(gt)
-
-source("R/utils_viz.R")
-source("R/utils_models.R")
-source("R/utils_choice.R")
-
-claims   <- readRDS("data/claims.rds")
-partners <- readRDS("data/partners.rds")
-steered  <- claims |> filter(steering_flag == 1L)
-years    <- as.numeric(diff(range(claims$date))) / 365.25
-
-overall <- aipw_ate(fit_propensity(claims)$data)
-raw     <- 100 * (1 - mean(claims$repair_cost[claims$steering_flag == 1]) / mean(claims$repair_cost[claims$steering_flag == 0]))
-sf      <- c(glass = .80, body = .90, engine = .92, total_loss = 1)
-built   <- steered |>
-  left_join(partners |> select(partner_id, true_cost_factor), by = "partner_id") |>
-  mutate(m = sf[as.character(claim_type)] * true_cost_factor, saved = repair_cost / m - repair_cost)
-
-choice <- read_csv("data/choice_scenarios.csv", show_col_types = FALSE)
-study  <- read_csv("data/simulation_study.csv", show_col_types = FALSE)
-pct <- function(x, d = 1) sprintf(paste0("%.", d, "f%%"), x)
-chf <- function(x) paste("CHF", format(round(x, -3), big.mark = "'", scientific = FALSE, trim = TRUE))
-```
-
 ::: {.hero-banner}
 # Which partner gets the claim matters as much as steering itself
 
-Steering claims to the partner network lowers repair cost by **`r pct(-overall$ate_pct)`**, not by the
-`r pct(raw)` that raw averages suggest. That is worth `r chf(sum(built$saved) / years)` a year. Choosing the partner by
-cost adds **`r chf(choice$truth[choice$capacity == 1.25])`** a year if every partner can take 25% more claims.
+Steering claims to the partner network lowers repair cost by **5.9%**, not by the 44.2% that raw averages suggest. That is worth CHF 387'000 a year. Choosing the partner by cost adds **CHF 407'000** a year if every partner can take 25% more claims.
 :::
 
 ::: {.callout-note}
-**All data is simulated.** 10'000 claims and 60 fictitious partners, with known effects built in, so every estimate can
-be checked against the truth. `r n_distinct(steered$partner_id)` of the partners receive steered claims. No figure
-describes a real insurer.
+**All data is simulated.** 10'000 claims and 60 fictitious partners, with known effects built in, so every estimate can be checked against the truth. 45 of the partners receive steered claims. No figure describes a real insurer.
 :::
 
 ## Key numbers
 
-```{r key}
-#| echo: false
-tibble(
-  what = c("Effect of steering, for these partners", "The same effect, for any network of this kind",
-           "Steered claims that went to a partner dearer than no steering",
-           "Extra saving by partner choice, no spare capacity", "Extra saving by partner choice, 25% spare capacity",
-           "Extra saving by partner choice, partners can take twice as many"),
-  value = c(sprintf("%s to %s saved", pct(-overall$ate_pct_hi), pct(-overall$ate_pct_lo)),
-            sprintf("%s more to %s less cost", pct(overall$net_pct_hi), pct(-overall$net_pct_lo)),
-            pct(100 * mean(built$m > 1), 0),
-            chf(choice$truth[choice$capacity == 1]), chf(choice$truth[choice$capacity == 1.25]), chf(choice$truth[choice$capacity == 2]))
-) |>
-  gt() |>
-  cols_label(what = "", value = "Result") |>
-  cols_align("right", value) |>
-  tab_style(cell_text(weight = "bold"), cells_body(columns = value)) |>
-  tab_options(table.width = pct(85))
-```
+| | Result |
+|:---|---:|
+| Effect of steering, for these partners | **4.7% to 7.2% saved** |
+| The same effect, for any network of this kind | **0.5% more to 12.4% less cost** |
+| Steered claims that went to a partner dearer than no steering | **28%** |
+| Extra saving by partner choice, no spare capacity | **CHF 71'000** |
+| Extra saving by partner choice, 25% spare capacity | **CHF 407'000** |
+| Extra saving by partner choice, partners can take twice as many | **CHF 785'000** |
 
-Intervals are 95%. The savings are true values of the simulation, per year. The estimates from the data are in Stage 4.
+Intervals are 95%. The savings are true values of the simulation, per year. The estimates from the data are in notebook 04.
 
 ## What to take away
 
@@ -74,59 +32,57 @@ Intervals are 95%. The savings are true values of the simulation, per year. The 
 - **Capacity is the bottleneck.** Without room at the good partners, a better assignment saves little.
 - **Glass is not the priority.** It has the largest percentage, but saves less than CHF 100 per claim.
 - **The interval depends on the question.** For these partners the saving is clear. For a new network it is not.
-- **Hidden factors are the real risk.** If an unrecorded factor shifts cost by 10% per standard deviation, the intervals
-  contained the truth in only `r pct(100 * study$cover_these[study$scenario == "Hidden factor, 10% cost per SD"], 0)` of
-  500 simulated networks. An experiment would settle it.
+- **Hidden factors are the real risk.** If an unrecorded factor shifts cost by 10% per standard deviation, the intervals contained the truth in only 3% of 500 simulated networks. An experiment would settle it.
 
-## Stages
+## Notebooks
 
 :::: {.columns}
 ::: {.column width="50%"}
 
 ::: {.stage-card}
-**`01`  KPI Overview**
+**`01`  Question and data**
 
-Which partners handle which claims, before any adjustment.
+Why steered claims look cheap, and what the simulation built in.
 
-[→ View Stage 1](analysis/01_descriptive.qmd)
+[→ Open notebook 01](notebooks/01_question_and_data.ipynb)
 :::
 
 ::: {.stage-card}
-**`03`  Effect of Steering**
+**`03`  Effect of steering**
 
 Doubly robust estimate, two kinds of intervals, sensitivity, and the design of an experiment.
 
-[→ View Stage 3](analysis/03_causal_steering.qmd)
+[→ Open notebook 03](notebooks/03_effect_of_steering.ipynb)
 :::
 
 ::: {.stage-card}
-**`05`  Simulation Study**
+**`05`  Simulation study**
 
 Bias and coverage in 500 simulated networks per scenario.
 
-[→ View Stage 5](analysis/05_simulation_study.qmd)
+[→ Open notebook 05](notebooks/05_simulation_study.ipynb)
 :::
 
 :::
 ::: {.column width="50%"}
 
 ::: {.stage-card}
-**`02`  Fair Comparison**
+**`02`  Fair comparison**
 
 One hierarchical model, and the probability that a partner is among the cheapest.
 
-[→ View Stage 2](analysis/02_partner_comparison.qmd)
+[→ Open notebook 02](notebooks/02_fair_comparison.ipynb)
 :::
 
 ::: {.stage-card}
-**`04`  Partner Choice**
+**`04`  Partner choice**
 
-An assignment rule with capacity limits, learned on past claims and tested on later ones.
+An assignment rule with limits, tested on later claims, and the cost range of a single claim.
 
-[→ View Stage 4](analysis/04_partner_choice.qmd)
+[→ Open notebook 04](notebooks/04_partner_choice.ipynb)
 :::
 
 :::
 ::::
 
-![](diagrams/claims-networks-pipeline.png){fig-alt="Pipeline. A script simulates claims, partners and events. The stages read this shared data: descriptive KPIs, fair comparison, effect of steering and partner choice. A simulation study checks the methods."}
+![](reports/diagrams/claims-networks-pipeline.png){fig-alt="Pipeline. Simulated claims feed five notebooks: question and data, fair comparison, effect of steering, partner choice and a simulation study."}

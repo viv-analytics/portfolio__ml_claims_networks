@@ -2,29 +2,28 @@ project:
   type: website
   output-dir: _site
   render:
-    - "index.qmd"
-    - "analysis/*.qmd"
-    # dashboard.qmd excluded: requires shiny server, run with quarto serve dashboard.qmd
+    - index.qmd
+    - notebooks/*.ipynb
 
 website:
   title: "Motor Claims Partner Network"
-  description: "ML Analysis of the Motor Claims Partner Network"
+  description: "Does steering motor claims to partners save money, and which partner should get which claim?"
   navbar:
     left:
       - text: "Overview"
         href: index.qmd
-      - text: "Analysis"
+      - text: "Notebooks"
         menu:
-          - text: "01 · Descriptive KPIs"
-            href: analysis/01_descriptive.qmd
-          - text: "02 · Fair Comparison"
-            href: analysis/02_partner_comparison.qmd
-          - text: "03 · Effect of Steering"
-            href: analysis/03_causal_steering.qmd
-          - text: "04 · Partner Choice"
-            href: analysis/04_partner_choice.qmd
-          - text: "05 · Simulation Study"
-            href: analysis/05_simulation_study.qmd
+          - text: "01 · Question and data"
+            href: notebooks/01_question_and_data.ipynb
+          - text: "02 · Fair comparison"
+            href: notebooks/02_fair_comparison.ipynb
+          - text: "03 · Effect of steering"
+            href: notebooks/03_effect_of_steering.ipynb
+          - text: "04 · Partner choice"
+            href: notebooks/04_partner_choice.ipynb
+          - text: "05 · Simulation study"
+            href: notebooks/05_simulation_study.ipynb
     right:
       - icon: github
         href: https://github.com/viv-analytics/portfolio__ml_claims_networks
@@ -38,23 +37,15 @@ format:
     toc: true
     toc-depth: 3
     toc-location: right
-    number-sections: false
     code-fold: true
-    code-tools: true
+    code-tools: false
     code-summary: "Show code"
-    fig-width: 9
-    fig-height: 6
-    fig-dpi: 150
-    df-print: paged
     highlight-style: github
-    html-math-method: katex
     grid:
       sidebar-width: 0px
       body-width: 1100px
       margin-width: 200px
 
+# The notebooks hold their results, so publishing needs no Python.
 execute:
-  warning: false
-  message: false
-  cache: false
-  freeze: auto
+  enabled: false

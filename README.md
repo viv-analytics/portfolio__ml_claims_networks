@@ -2,18 +2,16 @@
 
 Does it save money to send motor claims to partner garages, and which partner should get which claim?
 
-**[Read the full report](https://viv-analytics.github.io/portfolio__ml_claims_networks/)** · R, Quarto, lme4, lpSolve, mirai · all data is simulated
+**[Read the full report](https://viv-analytics.github.io/portfolio__ml_claims_networks/)** · all data is simulated
 
 **The short version**
 
-- Steered claims are 44.2% cheaper on average, but only **6.0%** is an effect of steering. The rest is the mix of claims.
-- That interval is −7.2% to −4.7% for **these** partners. For a new network of the same kind it is −12.8% to +0.9%, because 45 partners are a small sample.
+- Steered claims are 44.2% cheaper on average, but only **5.9%** is an effect of steering. The rest is the mix of claims.
+- The 95% interval is −7.2% to −4.7% for **these** partners. For a new network of the same kind it is −12.4% to +0.5%, because 45 partners are a small sample.
 - 28% of the steered claims go to a partner that costs more than no steering. Choosing the partner by cost adds about **CHF 407'000 a year** if every partner can take 25% more claims, on top of CHF 387'000 from steering. Without spare capacity it adds only CHF 71'000.
-- If a hidden factor shifts cost by 10%, the 95% interval contains the truth in 2% of the simulated networks. Only an experiment protects against this.
+- If a hidden factor shifts cost by 10%, the 95% interval contains the truth in 3% of the simulated networks. Only an experiment protects against this.
 
-![Pipeline. Simulated claims feed four stages: descriptive KPIs, fair comparison, causal steering and partner choice. A simulation study checks the intervals of the causal stage.](diagrams/claims-networks-pipeline.png)
-
-Editable source: [`claims-networks-pipeline.drawio`](diagrams/claims-networks-pipeline.drawio)
+![Effect of steering by claim type with two intervals. For these partners the saving is clear. For any such network the interval of all claims includes zero.](reports/figures/steering_effect.png)
 
 ---
 
@@ -23,13 +21,17 @@ An insurer can steer a claim to a partner garage. Two decisions depend on data: 
 
 ## Approach
 
-| Stage | Method |
+| Notebook | Method |
 |---|---|
-| [1 Descriptive KPIs](analysis/01_descriptive.qmd) | Overview of the network before any adjustment |
-| [2 Fair comparison](analysis/02_partner_comparison.qmd) | Hierarchical model for case mix and partner effects, ranks with uncertainty |
-| [3 Causal steering](analysis/03_causal_steering.qmd) | Doubly robust estimate (AIPW), one interval for these partners and one for any network, robustness value, design of an experiment |
-| [4 Partner choice](analysis/04_partner_choice.qmd) | Linear programme with limits for capacity, region, duration and satisfaction. Learned on 2021 and 2022, tested on 2023 and 2024 |
-| [5 Simulation study](analysis/05_simulation_study.qmd) | Bias and coverage in 500 simulated networks per scenario |
+| [01 Question and data](notebooks/01_question_and_data.ipynb) | Claim mix, partners, and the truth to be recovered |
+| [02 Fair comparison](notebooks/02_fair_comparison.ipynb) | Hierarchical model for claim mix and partner effects, ranks with uncertainty |
+| [03 Effect of steering](notebooks/03_effect_of_steering.ipynb) | Doubly robust estimate with boosted trees and cross-fitting, one interval for these partners and one for any network, robustness value, design of an experiment |
+| [04 Partner choice](notebooks/04_partner_choice.ipynb) | Linear programme with limits for capacity, region, duration and satisfaction. Learned on 2021 and 2022, tested on 2023 and 2024. Cost range for a single claim with [`pyconformal`](https://github.com/valeman/pyconformal) |
+| [05 Simulation study](notebooks/05_simulation_study.ipynb) | Bias and coverage in 500 simulated networks per scenario |
+
+![Pipeline. Simulated claims feed five notebooks: question and data, fair comparison, effect of steering, partner choice and a simulation study.](reports/diagrams/claims-networks-pipeline.png)
+
+Editable source: [`claims-networks-pipeline.drawio`](reports/diagrams/claims-networks-pipeline.drawio)
 
 ## Results
 
@@ -37,13 +39,13 @@ An insurer can steer a claim to a partner garage. Two decisions depend on data: 
 
 | Claims | Effect on cost | 95%, these partners | 95%, any such network | Built into the simulation |
 |---|---|---|---|---|
-| All | −6.0% | −7.2% to −4.7% | −12.8% to +0.9% | |
-| Glass | −15.9% | −17.0% to −14.7% | −24.3% to −7.4% | −15.2% |
-| Body | −8.6% | −9.5% to −7.6% | −14.0% to −3.2% | −7.6% |
-| Engine | −5.7% | −7.1% to −4.2% | −11.5% to +0.1% | −5.7% |
-| Total loss | −3.5% | −6.1% to −0.9% | −19.2% to +12.1% | −2.1% |
+| All | −5.9% | −7.2% to −4.7% | −12.4% to +0.5% | −5.0% |
+| Glass | −15.7% | −16.8% to −14.7% | −24.6% to −6.9% | −15.2% |
+| Body | −8.5% | −9.5% to −7.6% | −14.0% to −3.1% | −7.6% |
+| Engine | −5.9% | −7.3% to −4.4% | −11.6% to −0.2% | −5.7% |
+| Total loss | −3.5% | −6.1% to −0.9% | −18.4% to +11.4% | −2.1% |
 
-Glass has the largest percentage but saves only CHF 89 per claim. Body claims bring half of the total saving.
+A simple regression model gives −6.0% for all claims. Glass has the largest percentage but saves only CHF 89 per claim. Body claims bring half of the total saving.
 
 ### Partner choice
 
@@ -56,15 +58,21 @@ Glass has the largest percentage but saves only CHF 89 per claim. Body claims br
 
 **Capacity at the good partners is worth more than a better model.** With 25% more capacity, 19% of the claims change partner and 7 of the 45 partners get none. A real rule would keep a minimum volume.
 
+### Cost of a single claim
+
+The 90% range covers 88.6% of the later claims, and 86.6% to 90.8% within each claim type. The upper end is about 1.5 times the lower end.
+
 ### Can the intervals be trusted?
 
 | Scenario | Bias (points) | 95% interval contains the truth, these partners | A new network, claims as units | A new network, partners as units |
 |---|---|---|---|---|
-| Base case | 0.0 | 95% | 39% | 94% |
-| Only 12 partners | 0.0 | 96% | 24% | 91% |
-| Little overlap | +1.1 | 78% | 73% | 88% |
-| Hidden factor, 5% | −2.1 | 37% | 36% | 87% |
-| Hidden factor, 10% | −4.2 | 2% | 24% | 71% |
+| Base case | −0.1 | 94% | 43% | 92% |
+| Only 12 partners | 0.0 | 94% | 28% | 89% |
+| Little overlap | +2.8 | 57% | 49% | 69% |
+| Hidden factor, 5% | −2.3 | 37% | 37% | 84% |
+| Hidden factor, 10% | −4.3 | 3% | 28% | 67% |
+
+Counting claims as independent gives a good interval for the current partners and a far too narrow one for a new network. Where steered and other claims hardly overlap, boosted trees fail: the interval contains the truth in only 57% of the networks, against 91% for a simple regression model, which happens to match the simulated formula. With real claims, overlap has to be checked first.
 
 ## Limits
 
@@ -72,32 +80,48 @@ Glass has the largest percentage but saves only CHF 89 per claim. Body claims br
 - The simulation has no hidden factors. With real data this is the main risk.
 - Partner cost levels do not drift, and a partner that gets more claims stays as cheap as before.
 - Severity has to be known before the partner is chosen.
+- `pyconformal` is a young package, so its version is pinned.
 
 ---
 
 ## How to run
 
-R 4.4 or newer and Quarto.
+Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
 
-```r
-install.packages(c("tidyverse", "lme4", "lpSolve", "mirai", "gt", "gtExtras", "gtsummary", "plotly", "patchwork",
-                   "ggrepel", "sf", "igraph", "tidygraph", "ggraph", "visNetwork", "testthat",
-                   "shiny", "bslib", "leaflet"))   # the last three only for the dashboard
-
-source("R/00_simulate_data.R")                 # create the data once
-testthat::test_file("tests/test_helpers.R")
-quarto::quarto_render()                        # stage 5 takes a few minutes
+```bash
+uv sync
+uv run pytest
+uv run jupyter lab                              # notebooks 01 to 05, about 1 minute
+uv run python -m partner_network.study          # repeat the simulation study, about 20 minutes on 4 cores
+uv run --extra app streamlit run streamlit_app.py   # demo: which partner fits this claim?
+quarto render                                   # build the report from the stored notebook results
 ```
-
-Results are stored in `_freeze/`, so GitHub publishes the report without running R. `dashboard.qmd` is a Shiny dashboard and runs locally only.
 
 | Path | Content |
 |---|---|
-| `R/00_simulate_data.R` | Simulation of claims, partners and events |
-| `R/utils_models.R` | Propensity, AIPW, partner-level intervals, robustness value |
-| `R/utils_choice.R` | Partner model, ranks, assignment, evaluation on later claims |
-| `R/utils_simstudy.R` | Simulated networks for stage 5 |
-| `R/utils_kpi.R`, `R/utils_viz.R` | KPIs and figures |
+| `data/` | 10'000 claims and 60 partners |
+| `src/partner_network/simulate.py` | Simulation of a network and its claims |
+| `src/partner_network/effect.py` | Cross-fitting, effect of steering, both intervals, robustness value |
+| `src/partner_network/partners.py` | Hierarchical partner model and ranks |
+| `src/partner_network/assignment.py` | Assignment within limits, value on later claims |
+| `src/partner_network/single.py` | Cost range for a single claim |
+| `src/partner_network/study.py` | Simulation study |
+| `tests/` | Checks on simulated networks, and against the results of the R version |
+
+The first version of this project was written in R with `lme4` and `lpSolve`. The Python version keeps its data. With the same models it gives the same results, and the tests check this. The headline moved from 6.0% to 5.9%, because boosted trees with sample splitting replace a single regression model.
+
+## Data
+
+| `claims.parquet` | Description |
+|---|---|
+| `claim_id`, `date` | Claim, 2021 to 2024 |
+| `claim_type` | glass, body, engine, total_loss |
+| `vehicle_class`, `vehicle_age`, `region` | Vehicle and place |
+| `severity_score` | Severity between 0 and 1, known before steering |
+| `steering_flag`, `partner_id` | 1 if steered, and to whom |
+| `repair_cost`, `duration_days`, `reopening_flag`, `csat_score` | Cost in CHF, days, reopened, satisfaction from 1 to 10 |
+
+`partners.csv` holds name, type and region of each partner. The columns `true_*` are the truth of the simulation and only serve as a check.
 
 ## References
 
@@ -107,45 +131,4 @@ Results are stored in `_freeze/`, so GitHub publishes the report without running
 
 ---
 
-## Data Schema
-
-### `partners.rds` (n = 60)
-| Column | Type | Description |
-|--------|------|-------------|
-| partner_id | chr | Unique ID (`P001`–`P060`) |
-| name | chr | Fictitious partner name |
-| type | fct | Werkstatt / Glaspartner / Abschlepp / Mietwagen / Gutachter |
-| region | chr | One of 8 Swiss regions |
-| capacity_class | fct | Small / Medium / Large |
-| true_cost_factor | dbl | Latent cost multiplier (ground truth, not in analysis) |
-| true_speed_factor | dbl | Latent speed multiplier |
-| true_quality_factor | dbl | Latent quality multiplier |
-
-### `claims.rds` (n = 10,000)
-| Column | Type | Description |
-|--------|------|-------------|
-| claim_id | chr | Unique claim ID |
-| date | date | Claim date (2021–2024) |
-| claim_type | fct | glass / body / engine / total_loss |
-| vehicle_class | fct | economy / mid / premium |
-| vehicle_age | dbl | Vehicle age in years |
-| region | chr | Swiss region |
-| severity_score | dbl | Continuous complexity measure (0–1) |
-| steering_flag | int | 1 = routed to network partner |
-| partner_id | chr | Partner ID (NA if not steered) |
-| repair_cost | dbl | Final claim cost in CHF |
-| duration_days | dbl | Days from report to closure |
-| reopening_flag | int | 1 = claim was reopened |
-| csat_score | dbl | Customer satisfaction (1–10) |
-
-### `process_events.rds` (n = 60,000)
-| Column | Type | Description |
-|--------|------|-------------|
-| claim_id | chr | Foreign key to claims |
-| event_type | chr | FNOL / Inspection / RepairStart / RepairEnd / Payment / Closed |
-| timestamp | POSIXct | Event timestamp |
-
----
-
-*This project is for portfolio and analytical demonstration purposes only.*
-*All data is fully synthetic; no real customer or partner information is used.*
+*All data is synthetic. No real customer, partner or insurer is described.*

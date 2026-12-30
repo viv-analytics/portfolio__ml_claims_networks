@@ -1,0 +1,5 @@
+claim_type,per_year,saved_per_claim,saved_per_year,dearer_than_no_steering
+glass,557.382,89.179,49706.831,0.184
+body,638.687,309.202,197483.406,0.311
+engine,261.179,304.449,79515.657,0.394
+total_loss,89.561,676.219,60563.013,0.338

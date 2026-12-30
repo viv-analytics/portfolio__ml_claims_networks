@@ -1,22 +1,24 @@
-.Rproj.user
-.Rhistory
-.RData
-.Ruserdata
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.env
 
-# Generated data (run 00_simulate_data.R to reproduce)
-data/
+# Tools
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
 
-# Generated outputs
-outputs/figures/
-outputs/tables/
-
-# Quarto generated site (deployed via gh-pages branch)
+# Quarto (the site is published from the gh-pages branch)
 _site/
-# _freeze/ is committed so CI can render without re-running R
+/.quarto/
+**/*.quarto_ipynb
 
 # OS files
 .DS_Store
 Thumbs.db
-
-/.quarto/
-**/*.quarto_ipynb
