@@ -19,10 +19,12 @@ website:
             href: analysis/01_descriptive.qmd
           - text: "02 · Fair Comparison"
             href: analysis/02_partner_comparison.qmd
-          - text: "03 · Causal Steering"
+          - text: "03 · Effect of Steering"
             href: analysis/03_causal_steering.qmd
-          - text: "04 · Partner Ranking"
-            href: analysis/04_partner_ranking.qmd
+          - text: "04 · Partner Choice"
+            href: analysis/04_partner_choice.qmd
+          - text: "05 · Simulation Study"
+            href: analysis/05_simulation_study.qmd
     right:
       - icon: github
         href: https://github.com/viv-analytics/portfolio__ml_claims_networks

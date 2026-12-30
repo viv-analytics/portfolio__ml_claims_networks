@@ -69,19 +69,10 @@ shrinkage_estimate <- function(claims_steered) {
 
   if (is.null(m)) return(NULL)
 
-  re <- ranef(m)$partner_id |>
+  ranef(m)$partner_id |>
     as_tibble(rownames = "partner_id") |>
     rename(ranef = `(Intercept)`) |>
-    mutate(
-      shrunk_oe = exp(ranef),
-      label     = case_when(
-        ranef < -0.15 ~ "Significantly cheaper",
-        ranef <  0.00 ~ "Slightly cheaper",
-        ranef <  0.15 ~ "Slightly more expensive",
-        TRUE          ~ "Significantly more expensive"
-      )
-    )
-  re
+    mutate(shrunk_oe = exp(ranef))
 }
 
 # -----------------------------------------------------------------------------
@@ -122,9 +113,21 @@ fit_propensity <- function(claims) {
 # bias when back-transforming. Gamma GLM models E[Y] directly on the CHF scale.
 # Covariates that are constant in the data (e.g. claim_type inside a claim-type
 # segment) are dropped, because glm() cannot build contrasts for them.
-# Returns: list(ate_chf, ate_pct, ate_*_lo/hi, se_chf, phi1, phi0); intervals are 95%
-# and use the influence function
+# Returns: list(ate_chf, ate_pct, ate_*_lo/hi, net_*_lo/hi, se_chf, phi1, phi0).
+# Intervals are 95% and use the influence function. ate_* counts claims as
+# independent and holds for these partners. net_* counts partners as independent
+# and also covers which partners happen to be in the network.
 # -----------------------------------------------------------------------------
+cluster_se <- function(inf, partner_id) {
+  steered <- !is.na(partner_id)
+  sums <- tapply(inf[steered], as.character(partner_id[steered]), sum)
+  g    <- length(sums)
+  if (g < 3) return(list(se = NA_real_, t = NA_real_, g = g))
+  # every claim that was not steered is its own cluster
+  se <- sqrt(g / (g - 1) * sum(sums^2) + sum(inf[!steered]^2)) / length(inf)
+  list(se = se, t = qt(0.975, g - 1), g = g)
+}
+
 aipw_ate <- function(claims_ps) {
   d <- claims_ps
 
@@ -160,7 +163,9 @@ aipw_ate <- function(claims_ps) {
   ratio   <- mean(phi1) / mean(phi0)
   ate_pct <- (ratio - 1) * 100
   se_chf  <- sd(phi1 - phi0) / sqrt(nrow(d))
-  se_pct  <- sd((phi1 - ratio * phi0) / mean(phi0)) / sqrt(nrow(d)) * 100
+  inf_pct <- (phi1 - ratio * phi0) / mean(phi0) * 100
+  se_pct  <- sd(inf_pct) / sqrt(nrow(d))
+  cluster <- cluster_se(inf_pct, d$partner_id)
 
   list(
     ate_chf = ate_chf,
@@ -168,6 +173,10 @@ aipw_ate <- function(claims_ps) {
     se_chf  = se_chf,
     ate_pct_lo = ate_pct - 1.96 * se_pct,
     ate_pct_hi = ate_pct + 1.96 * se_pct,
+    # the same interval if the partners are a sample of possible partners
+    net_pct_lo = ate_pct - cluster$t * cluster$se,
+    net_pct_hi = ate_pct + cluster$t * cluster$se,
+    n_partners = cluster$g,
     phi1    = phi1,
     phi0    = phi0
   )
@@ -189,7 +198,8 @@ cate_by_segment <- function(claims_ps) {
 
     res <- aipw_ate(d)
     tibble(claim_type = ct, cate_pct = res$ate_pct, cate_lo = res$ate_pct_lo,
-           cate_hi = res$ate_pct_hi, cate_chf = res$ate_chf, se_chf = res$se_chf,
+           cate_hi = res$ate_pct_hi, net_lo = res$net_pct_lo, net_hi = res$net_pct_hi,
+           n_partners = res$n_partners, cate_chf = res$ate_chf, se_chf = res$se_chf,
            n = nrow(d))
   })
 }
@@ -213,4 +223,32 @@ simulated_effect <- function(claims, partners) {
       true_pct   = (steering_factor[[claim_type[1]]] * mean(true_cost_factor) - 1) * 100,
       .by = claim_type
     )
+}
+
+# -----------------------------------------------------------------------------
+# robustness_value()
+# How strong must a hidden factor be to explain the effect away? Cinelli and
+# Hazlett (2020), for the steering coefficient in a linear model of log cost.
+# Returns the robustness value and, as benchmarks, how much of the remaining
+# variation in steering and in cost the measured variables explain.
+# -----------------------------------------------------------------------------
+robustness_value <- function(claims, covars = c("claim_type", "vehicle_class", "severity_score", "region")) {
+  f <- function(response, terms) lm(reformulate(terms, response), data = claims)
+  claims$log_cost <- log(claims$repair_cost)
+  full <- f("log_cost", c("steering_flag", covars))
+  t    <- summary(full)$coefficients["steering_flag", "t value"]
+  rv   <- function(t) { q <- abs(t) / sqrt(full$df.residual); (sqrt(q^4 + 4 * q^2) - q^2) / 2 }
+  partial <- function(response, extra, drop) {
+    a <- sum(resid(f(response, c(extra, covars)))^2)
+    b <- sum(resid(f(response, c(extra, setdiff(covars, drop))))^2)
+    (b - a) / b
+  }
+  list(
+    estimate = coef(full)[["steering_flag"]],
+    rv       = rv(t),
+    rv_95    = rv(max(abs(t) - 1.96, 0)),
+    benchmarks = map_dfr(covars, ~ tibble(
+      variable = .x, r2_steering = partial("steering_flag", NULL, .x),
+      r2_cost  = partial("log_cost", "steering_flag", .x)))
+  )
 }

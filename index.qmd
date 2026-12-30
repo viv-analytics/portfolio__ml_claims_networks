@@ -6,269 +6,79 @@ subtitle: "A portfolio case study on fully synthetic data"
 ```{r setup}
 #| include: false
 library(tidyverse)
+library(lme4)
 library(gt)
-library(plotly)
 
 source("R/utils_viz.R")
-source("R/utils_kpi.R")
 source("R/utils_models.R")
+source("R/utils_choice.R")
 
 claims   <- readRDS("data/claims.rds")
 partners <- readRDS("data/partners.rds")
+steered  <- claims |> filter(steering_flag == 1L)
+years    <- as.numeric(diff(range(claims$date))) / 365.25
 
-kpis      <- compute_kpis(claims, partners)
-kpis_cost <- cost_benchmark(kpis)
-speed_df  <- speed_benchmark(claims, partners)
+overall <- aipw_ate(fit_propensity(claims)$data)
+raw     <- 100 * (1 - mean(claims$repair_cost[claims$steering_flag == 1]) / mean(claims$repair_cost[claims$steering_flag == 0]))
+sf      <- c(glass = .80, body = .90, engine = .92, total_loss = 1)
+built   <- steered |>
+  left_join(partners |> select(partner_id, true_cost_factor), by = "partner_id") |>
+  mutate(m = sf[as.character(claim_type)] * true_cost_factor, saved = repair_cost / m - repair_cost)
 
-# Doubly robust (AIPW) effect of steering, overall and per claim type
-claims_ps <- fit_propensity(claims)$data
-overall   <- aipw_ate(claims_ps)
-effects   <- cate_by_segment(claims_ps) |>
-  left_join(simulated_effect(claims, partners), by = "claim_type") |>
-  mutate(claim_type = factor(claim_type, levels = levels(claims$claim_type)))
-
-savings_by_type <- effects |>
-  transmute(claim_type, saving_pct = -cate_pct, saving_lo = -cate_hi,
-            saving_hi = -cate_lo, saving_chf = -cate_chf, se_chf, true_saving = -true_pct)
-
-# Partner cost relative to what their case mix predicts (mixed model, shrunk)
-claims_steered <- claims |> filter(steering_flag == 1L, !is.na(partner_id))
-ranked <- kpis_cost |>
-  left_join(shrinkage_estimate(claims_steered) |> select(partner_id, shrunk_oe),
-            by = "partner_id") |>
-  filter(n_claims >= 50) |>
-  arrange(shrunk_oe)
-
-top5 <- slice_head(ranked, n = 5) |> mutate(tier = "Top 5 — lowest adjusted cost")
-bot5 <- slice_tail(ranked, n = 5) |> mutate(tier = "Bottom 5 — highest adjusted cost")
-
+choice <- read_csv("data/choice_scenarios.csv", show_col_types = FALSE)
+study  <- read_csv("data/simulation_study.csv", show_col_types = FALSE)
 pct <- function(x, d = 1) sprintf(paste0("%.", d, "f%%"), x)
-sav <- function(ct) pct(savings_by_type$saving_pct[savings_by_type$claim_type == ct])
-
-# Steering opportunity: low-steering regions with high savings potential
-opportunity <- claims |>
-  group_by(region, claim_type) |>
-  summarise(
-    n             = n(),
-    steering_rate = mean(steering_flag),
-    avg_cost_all  = mean(repair_cost),
-    .groups       = "drop"
-  ) |>
-  left_join(
-    savings_by_type |> select(claim_type, saving_pct),
-    by = "claim_type"
-  ) |>
-  filter(claim_type != "total_loss") |>   # smallest and least certain effect
-  mutate(opportunity_score = (1 - steering_rate) * saving_pct) |>
-  slice_max(opportunity_score, n = 6)
+chf <- function(x) paste("CHF", format(round(x, -3), big.mark = "'", scientific = FALSE, trim = TRUE))
 ```
 
 ::: {.hero-banner}
-# Steering claims to partners lowers cost, but far less than raw averages suggest
+# Which partner gets the claim matters as much as steering itself
 
-After adjusting for case mix, routing a claim through the partner network reduces average
-repair cost by **`r pct(-overall$ate_pct)`** (95% CI `r pct(-overall$ate_pct_hi)` to `r pct(-overall$ate_pct_lo)`).
-The unadjusted gap is `r pct((1 - mean(claims$repair_cost[claims$steering_flag == 1]) / mean(claims$repair_cost[claims$steering_flag == 0])) * 100)`, because cheaper claim types are steered more often.
+Steering claims to the partner network lowers repair cost by **`r pct(-overall$ate_pct)`**, not by the
+`r pct(raw)` that raw averages suggest. That is worth `r chf(sum(built$saved) / years)` a year. Choosing the partner by
+cost adds **`r chf(choice$truth[choice$capacity == 1.25])`** a year if every partner can take 25% more claims.
 :::
 
 ::: {.callout-note}
-**All data is simulated.** 10,000 claims and 60 fictitious partners, with known effects built
-in, so every estimate can be checked against the truth. No figure describes a real insurer.
+**All data is simulated.** 10'000 claims and 60 fictitious partners, with known effects built in, so every estimate can
+be checked against the truth. `r n_distinct(steered$partner_id)` of the partners receive steered claims. No figure
+describes a real insurer.
 :::
 
-## Key Numbers
+## Key numbers
 
-```{r kpi-row}
+```{r key}
 #| echo: false
-# Adjusted effect per claim type x number of steered claims, averaged over 4 years
-steered_n     <- claims |> filter(steering_flag == 1L) |> count(claim_type, name = "n_steered")
-saving_tbl    <- savings_by_type |> left_join(steered_n, by = "claim_type")
-annual_saving <- sum(saving_tbl$saving_chf * saving_tbl$n_steered) / 4
-annual_se     <- sqrt(sum((saving_tbl$se_chf * saving_tbl$n_steered)^2)) / 4
-chf <- function(x) format(round(x, -3), big.mark = ",", scientific = FALSE)
-
-pct_steered     <- round(mean(claims$steering_flag) * 100, 1)
-partners_at_risk <- sum(ranked$shrunk_oe > 1.10)
-
 tibble(
-  ` `     = c("Est. annual saving from steering (95% CI)",
-               "Current network steering rate",
-               "Partners over 10% above expected cost",
-               "Smallest effect by claim type"),
-  Value   = c(
-    paste0("CHF ", chf(annual_saving), " (", chf(annual_saving - 1.96 * annual_se), " to ",
-           chf(annual_saving + 1.96 * annual_se), ")"),
-    paste0(pct_steered, "%"),
-    as.character(partners_at_risk),
-    paste0("Total loss, ", sav("total_loss"))
-  )
+  what = c("Effect of steering, for these partners", "The same effect, for any network of this kind",
+           "Steered claims that went to a partner dearer than no steering",
+           "Extra saving by partner choice, no spare capacity", "Extra saving by partner choice, 25% spare capacity",
+           "Extra saving by partner choice, partners can take twice as many"),
+  value = c(sprintf("%s to %s saved", pct(-overall$ate_pct_hi), pct(-overall$ate_pct_lo)),
+            sprintf("%s more to %s less cost", pct(overall$net_pct_hi), pct(-overall$net_pct_lo)),
+            pct(100 * mean(built$m > 1), 0),
+            chf(choice$truth[choice$capacity == 1]), chf(choice$truth[choice$capacity == 1.25]), chf(choice$truth[choice$capacity == 2]))
 ) |>
   gt() |>
-  cols_align(align = "right", columns = Value) |>
-  cols_label(` ` = "") |>
-  tab_style(style = cell_text(weight = "bold"),
-            locations = cells_body(columns = Value)) |>
-  tab_style(style = cell_fill(color = "#F7F7F9"),
-            locations = cells_body(rows = c(1, 3))) |>
-  tab_options(table.width = pct(65), table.font.size = px(14),
-              column_labels.hidden = FALSE)
+  cols_label(what = "", value = "Result") |>
+  cols_align("right", value) |>
+  tab_style(cell_text(weight = "bold"), cells_body(columns = value)) |>
+  tab_options(table.width = pct(85))
 ```
 
-## Where Steering Saves Money
+Intervals are 95%. The savings are true values of the simulation, per year. The estimates from the data are in Stage 4.
 
-```{r savings-by-type}
-#| echo: false
-#| fig-height: 3.8
-p_savings <- savings_by_type |>
-  ggplot(aes(x = reorder(claim_type, -saving_pct), y = saving_pct)) +
-  geom_col(width = 0.6, fill = "#4C5FD5") +
-  geom_errorbar(aes(ymin = saving_lo, ymax = saving_hi), width = 0.12, colour = "#27304F") +
-  geom_point(aes(y = true_saving), shape = 18, size = 4, colour = "#D96C2C") +
-  geom_text(aes(y = saving_hi, label = paste0(round(saving_pct, 1), "%")),
-            nudge_y = 1.2, size = 3.4, colour = "#27304F", fontface = "bold") +
-  scale_y_continuous(labels = scales::percent_format(scale = 1),
-                     limits = c(0, NA), expand = expansion(mult = c(0, 0.1))) +
-  labs(title = "Adjusted cost reduction from steering", x = NULL, y = "Cost reduction (%)") +
-  theme_portfolio(grid = "y")
+## What to take away
 
-ggplotly(p_savings, tooltip = c("x", "y")) |>
-  layout(hoverlabel = list(bgcolor = "#27304F", font = list(color = "white")))
-```
+- **Ask which partner, not only whether.** The average effect of steering hides partners that cost more than no steering.
+- **Capacity is the bottleneck.** Without room at the good partners, a better assignment saves little.
+- **Glass is not the priority.** It has the largest percentage, but saves less than CHF 100 per claim.
+- **The interval depends on the question.** For these partners the saving is clear. For a new network it is not.
+- **Hidden factors are the real risk.** If an unrecorded factor shifts cost by 10% per standard deviation, the intervals
+  contained the truth in only `r pct(100 * study$cover_these[study$scenario == "Hidden factor, 10% cost per SD"], 0)` of
+  500 simulated networks. An experiment would settle it.
 
-Bars show the doubly robust (AIPW) estimate with its 95% interval. Orange diamonds show the
-effect built into the simulation, including the cost level of the assigned partners.
-
-::: {.callout-important}
-**Reading this:** Glass benefits most (`r sav("glass")`), followed by body (`r sav("body")`) and
-engine damage (`r sav("engine")`). The total loss effect is small and the least certain. It comes from
-the cost level of the assigned assessors, since the simulation gives steering itself no effect there.
-:::
-
-## Partner Performance: Who Stands Out
-
-Partners are ranked on **case-mix adjusted cost**: observed cost relative to what their claim
-types, vehicle classes and severity predict, with partial pooling for small volumes (Stage 2).
-A value of 1.10 means 10% more expensive than expected.
-
-```{r top-bottom-partners}
-#| echo: false
-#| fig-height: 4.5
-bind_rows(top5, bot5) |>
-  mutate(
-    partner_label = paste0(name, " (", region, ")"),
-    tier_col      = if_else(tier == "Top 5 — lowest adjusted cost", "#27304F", "#D96C2C")
-  ) |>
-  ggplot(aes(x = shrunk_oe,
-             y = reorder(partner_label, -shrunk_oe),
-             colour = tier, size = n_claims)) +
-  geom_vline(xintercept = 1, linetype = "dashed",
-             colour = "#6B7280", linewidth = 0.5) +
-  geom_point(alpha = 0.85) +
-  scale_colour_manual(
-    values = c("Top 5 — lowest adjusted cost" = "#27304F", "Bottom 5 — highest adjusted cost" = "#D96C2C"),
-    name   = NULL
-  ) +
-  scale_size_continuous(range = c(3, 9), name = "Claims") +
-  annotate("text", x = 1, y = 0.5, label = "As expected",
-           colour = "#6B7280", size = 2.8, hjust = -0.1, vjust = -0.2) +
-  labs(title    = "Top 5 vs. Bottom 5 Partners: Adjusted Cost Ratio",
-       subtitle = "Partners with ≥ 50 claims · Bubble size = claim volume",
-       x = "Observed / expected cost (shrunk)", y = NULL) +
-  theme_portfolio(grid = "y")
-```
-
-```{r partner-table}
-#| echo: false
-bind_rows(top5, bot5) |>
-  left_join(speed_df |> select(partner_id, speed_index), by = "partner_id") |>
-  select(tier, name, region, type, n_claims, shrunk_oe, avg_cost, avg_csat, reopen_rate, speed_index) |>
-  arrange(desc(tier), shrunk_oe) |>
-  gt(groupname_col = "tier") |>
-  fmt_number(columns = shrunk_oe,   decimals = 2) |>
-  fmt_number(columns = avg_cost,    decimals = 0, sep_mark = ",") |>
-  fmt_number(columns = avg_csat,    decimals = 1) |>
-  fmt_number(columns = speed_index, decimals = 2) |>
-  fmt_percent(columns = reopen_rate, decimals = 1) |>
-  cols_label(
-    name        = "Partner",  region    = "Region",
-    type        = "Type",     n_claims  = "Claims",
-    shrunk_oe   = "Cost ratio", avg_cost = "Raw avg. cost (CHF)",
-    avg_csat    = "CSAT",     reopen_rate = "Reopen",
-    speed_index = "Speed Idx"
-  ) |>
-  data_color(columns = shrunk_oe,
-             palette = c("#27304F", "#A9B4F0"),
-             domain  = range(ranked$shrunk_oe, na.rm = TRUE)) |>
-  tab_style(style = cell_fill(color = "#27304F"),
-            locations = cells_column_labels()) |>
-  tab_style(style = list(cell_text(color = "white", weight = "bold")),
-            locations = cells_column_labels()) |>
-  tab_style(style = cell_fill(color = "#FBF1EB"),
-            locations = cells_row_groups(groups = "Bottom 5 — highest adjusted cost")) |>
-  tab_style(style = cell_fill(color = "#EEF0FD"),
-            locations = cells_row_groups(groups = "Top 5 — lowest adjusted cost")) |>
-  tab_options(table.font.size = px(12))
-```
-
-::: {.callout-important}
-**Action:** The bottom five are expensive even after case-mix adjustment, so they are the
-places to start a performance review. Stage 2 has the funnel plot and shrunk estimates.
-:::
-
-## Where to Steer More
-
-Region and claim-type combinations ranked by unsteered share times the **estimated** saving
-for that claim type. The saving is estimated per claim type, not separately per region.
-
-```{r opportunity-table}
-#| echo: false
-opportunity |>
-  arrange(desc(opportunity_score)) |>
-  transmute(
-    Region          = region,
-    `Claim Type`    = claim_type,
-    steering_rate_n = steering_rate,
-    saving_pct_n    = saving_pct,
-    opp_score       = round(opportunity_score, 1)
-  ) |>
-  gt() |>
-  fmt_percent(columns = steering_rate_n, decimals  = 1) |>
-  fmt_number(columns  = saving_pct_n,   decimals  = 1, pattern = "{x}%") |>
-  fmt_number(columns  = opp_score,      decimals  = 1) |>
-  cols_label(
-    steering_rate_n = "Steering Rate",
-    saving_pct_n    = "Est. Saving (claim type)",
-    opp_score       = "Opportunity Score"
-  ) |>
-  tab_header(
-    title    = "Top Steering Opportunities",
-    subtitle = "Ranked by (1 − steering rate) × estimated saving"
-  ) |>
-  data_color(
-    columns = opp_score,
-    palette = c("#A9B4F0", "#27304F"),
-    domain  = range(round(opportunity$opportunity_score, 1), na.rm = TRUE)
-  ) |>
-  tab_style(style = cell_fill(color = "#27304F"),
-            locations = cells_column_labels()) |>
-  tab_style(style = list(cell_text(color = "white", weight = "bold")),
-            locations = cells_column_labels()) |>
-  tab_options(table.font.size = px(13), table.width = pct(75))
-```
-
-::: {.callout-important}
-**Action:** Focus steering campaigns on the highlighted region × type combinations.
-The estimate assumes that claims steered in future respond like the comparable claims
-steered today. Stage 3 shows the assumptions and checks.
-:::
-
----
-
-## Analysis Stages
-
-Four linked analyses underpin the numbers above. Each answers a specific management question.
-
-![](diagrams/claims-networks-pipeline.png){fig-alt="Pipeline. A script simulates claims, partners and events. Four stages read this shared data in order: descriptive KPIs, fair benchmarking, causal steering and partner ranking. The ranking feeds a local Shiny dashboard."}
+## Stages
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -276,41 +86,47 @@ Four linked analyses underpin the numbers above. Each answers a specific managem
 ::: {.stage-card}
 **`01`  KPI Overview**
 
-Which partners handle which claims, and how do raw performance metrics compare
-across regions? Baseline before any adjustment.
+Which partners handle which claims, before any adjustment.
 
 [→ View Stage 1](analysis/01_descriptive.qmd)
 :::
 
 ::: {.stage-card}
-**`03`  Causal Effect of Steering**
+**`03`  Effect of Steering**
 
-Is the cost difference *caused* by the network, or just case-mix? AIPW + causal forest
-quantify the true causal benefit, per claim type, with confidence intervals.
+Doubly robust estimate, two kinds of intervals, sensitivity, and the design of an experiment.
 
 [→ View Stage 3](analysis/03_causal_steering.qmd)
+:::
+
+::: {.stage-card}
+**`05`  Simulation Study**
+
+Bias and coverage in 500 simulated networks per scenario.
+
+[→ View Stage 5](analysis/05_simulation_study.qmd)
 :::
 
 :::
 ::: {.column width="50%"}
 
 ::: {.stage-card}
-**`02`  Fair Partner Benchmarking**
+**`02`  Fair Comparison**
 
-Adjusted for claim complexity — which partners are genuinely expensive? Funnel plot
-flags statistically significant outliers. Supports partner review conversations.
+One hierarchical model, and the probability that a partner is among the cheapest.
 
 [→ View Stage 2](analysis/02_partner_comparison.qmd)
 :::
 
 ::: {.stage-card}
-**`04`  Partner Ranking & Claim Routing**
+**`04`  Partner Choice**
 
-Given a new claim (type, region, severity), which available partner minimises expected
-cost? XGBoost + CatBoost expected-value model with composite KPI scoring.
+An assignment rule with capacity limits, learned on past claims and tested on later ones.
 
-[→ View Stage 4](analysis/04_partner_ranking.qmd)
+[→ View Stage 4](analysis/04_partner_choice.qmd)
 :::
 
 :::
 ::::
+
+![](diagrams/claims-networks-pipeline.png){fig-alt="Pipeline. A script simulates claims, partners and events. The stages read this shared data: descriptive KPIs, fair comparison, effect of steering and partner choice. A simulation study checks the methods."}

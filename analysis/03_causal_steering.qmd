@@ -1,657 +1,146 @@
 ---
-title: "Stage 3 · Causal Steering Effect"
-subtitle: "IPW · AIPW (doubly robust) · CATE by segment · marginaleffects"
+title: "Stage 3 · Effect of Steering"
+subtitle: "How much steering saves, how sure that is, and what could overturn it"
 ---
 
 ```{r setup}
 #| include: false
 library(tidyverse)
-library(WeightIt)
-library(MatchIt)
-library(marginaleffects)
-library(ggeffects)
-library(sjPlot)
-library(halfmoon)
-library(tidysmd)
-library(gtsummary)
-library(gtExtras)
-library(mirai)
-library(plotly)
 library(gt)
-library(patchwork)
 
 source("../R/utils_viz.R")
 source("../R/utils_models.R")
 
 claims   <- readRDS("../data/claims.rds")
 partners <- readRDS("../data/partners.rds")
+years    <- as.numeric(diff(range(claims$date))) / 365.25
+chf      <- function(x) format(round(x, -3), big.mark = "'", scientific = FALSE, trim = TRUE)
+rng      <- function(lo, hi) sprintf("%.1f%% to %.1f%%", lo, hi)
 ```
 
-## Why Naive Comparisons Fail
+## Question
 
-Network-steered claims are not a random sample. Claim type, severity, and region all
-influence both the probability of steering *and* the outcome (cost). A naive comparison
-confounds the treatment effect with selection.
+Would a claim have cost less because it was steered to a partner? Steered claims are cheaper by
+`r sprintf("%.1f%%", 100 * (1 - mean(claims$repair_cost[claims$steering_flag == 1]) / mean(claims$repair_cost[claims$steering_flag == 0])))`
+on average, but mainly because glass claims are steered often and total losses rarely.
 
-```{r overlap-check}
-#| fig-height: 4
-# Show covariate imbalance before adjustment
-claims |>
-  group_by(steering_flag, claim_type) |>
-  summarise(avg_severity = mean(severity_score), .groups = "drop") |>
-  mutate(steered = factor(steering_flag, labels = c("Not steered", "Steered"))) |>
-  ggplot(aes(x = claim_type, y = avg_severity, fill = steered)) +
-  geom_col(position = "dodge", width = 0.7) +
-  scale_fill_manual(values = c("Not steered" = "#A9B4F0", "Steered" = "#27304F"),
-                    name = NULL) +
-  scale_y_continuous(limits = c(0, 0.5)) +
-  labs(title    = "Selection Bias: Severity Differs Between Steered vs. Non-Steered",
-       subtitle = "Steered claims tend to have different severity profiles",
-       x = "Claim Type", y = "Average Severity Score") +
-  theme_portfolio()
-```
+## Assumptions
 
-## Propensity Score Model
+1. **Nothing important is hidden.** Claim type, vehicle class, severity and region cover everything that influences
+   both steering and cost. The simulation guarantees this. Real data would not.
+2. **Overlap.** Every kind of claim is sometimes steered and sometimes not.
+3. **Severity is known before steering.**
+4. **"Steering" is a mixture of `r n_distinct(na.omit(claims$partner_id))` partners.** The result holds for the current
+   distribution of claims over partners.
 
-```{r propensity-model}
-ps_result <- fit_propensity(claims)
-claims_ps <- ps_result$data
-m_ps      <- ps_result$model
-
-# Summary
-cat("Propensity model AUC:", round(
-  pROC::auc(pROC::roc(claims$steering_flag, fitted(m_ps), quiet = TRUE)), 3
-), "\n")
-```
-
-### Propensity Score Distribution
-
-```{r ps-distribution}
-#| fig-height: 4
-ggplot(claims_ps, aes(x = ps, fill = factor(steering_flag))) +
-  geom_histogram(binwidth = 0.025, alpha = 0.7, position = "identity") +
-  scale_fill_manual(
-    values = c("0" = "#A9B4F0", "1" = "#27304F"),
-    labels = c("0" = "Not steered", "1" = "Steered"),
-    name   = NULL
-  ) +
+```{r overlap}
+#| fig-height: 3.4
+#| fig-alt: "Distribution of the probability of being steered, by claim type. Steered and other claims overlap everywhere."
+claims_ps <- fit_propensity(claims)$data
+ggplot(claims_ps, aes(ps, fill = factor(steering_flag))) +
+  geom_histogram(binwidth = 0.025, position = "identity", alpha = .65) +
+  scale_fill_manual(values = c("0" = "#9AA1B5", "1" = "#4C5FD5"), labels = c("Not steered", "Steered"), name = NULL) +
   facet_wrap(~claim_type, nrow = 1) +
-  labs(title    = "Propensity Score Distribution by Claim Type",
-       subtitle = "Good overlap is required for valid IPW estimates",
-       x = "Propensity Score P(Steered | X)", y = "Count") +
+  labs(title = "Steered and other claims overlap in every claim type", x = "Probability of being steered", y = "Claims") +
   theme_portfolio()
 ```
 
-### Propensity Model Coefficients (sjPlot)
+## Result, with two intervals
 
-```{r ps-coef-plot}
-#| fig-height: 5
-plot_model(m_ps, type = "est",
-           title = "Propensity Model: Log-Odds of Steering",
-           colors = c("#D96C2C", "#27304F")) +
-  theme_portfolio()
-```
+The doubly robust estimator (AIPW) combines a model of steering with a model of cost. It is right if one of them is.
 
-### Marginal Predictions (ggeffects)
+The interval depends on the question. For **these partners**, claims are the independent units. For a **different
+network**, partners are: claims of one partner share its cost level, and there are few partners.
 
-```{r ggeffects-ps}
-#| fig-height: 4
-gg_ps <- ggpredict(m_ps, terms = c("severity_score [all]", "claim_type"))
-plot(gg_ps) +
-  scale_colour_manual(values = c(
-    glass="#27304F", body="#4C5FD5", engine="#2A9D8F", total_loss="#D96C2C"
-  )) +
-  labs(title    = "P(Steered) by Severity and Claim Type",
-       subtitle = "Marginal predictions from propensity model",
-       x = "Severity Score", y = "P(Steered)") +
-  theme_portfolio()
-```
+```{r effect}
+overall <- aipw_ate(claims_ps)
+types   <- cate_by_segment(claims_ps)
+truth   <- simulated_effect(claims, partners)
+saveRDS(types, "../data/cate_results.rds")   # used by the Shiny dashboard
 
-### Overlap (Positivity) Diagnostic
-
-Before computing IPW weights, check for positivity violations. AIPW requires
-`0 < P(treated | X) < 1` for all covariate combinations; near-zero or near-one
-propensity scores inflate IPW weights and destabilise the doubly-robust correction.
-
-```{r overlap-diagnostic}
-overlap_check <- claims_ps |>
-  group_by(claim_type) |>
-  summarise(
-    n              = n(),
-    pct_ps_low     = mean(ps < 0.05) * 100,   # near-zero: almost never steered
-    pct_ps_high    = mean(ps > 0.95) * 100,   # near-one:  almost always steered
-    max_trim_ipw   = max(trim_ipw),
-    median_trim_ipw = median(trim_ipw),
-    .groups = "drop"
-  )
-
-overlap_check |>
-  gt() |>
-  tab_header(
-    title    = "Propensity Score Overlap Diagnostics",
-    subtitle = "Rows with PS < 0.05 or > 0.95 signal potential positivity violations"
-  ) |>
-  fmt_number(columns = c(pct_ps_low, pct_ps_high), decimals = 1, pattern = "{x}%") |>
-  fmt_number(columns = c(max_trim_ipw, median_trim_ipw), decimals = 2) |>
-  tab_style(
-    style = cell_fill(color = "#F6DDCF"),
-    locations = cells_body(
-      rows = pct_ps_low > 5 | pct_ps_high > 5
-    )
-  ) |>
-  tab_style(
-    style = cell_fill(color = "#27304F"),
-    locations = cells_column_labels()
-  ) |>
-  tab_style(
-    style = list(cell_text(color = "white", weight = "bold")),
-    locations = cells_column_labels()
-  ) |>
-  tab_options(table.font.size = px(13))
-```
-
-::: {.callout-warning}
-If `pct_ps_low` or `pct_ps_high` exceeds ~5% for any segment, AIPW estimates
-for that segment should be interpreted with caution. The 99th-percentile trimming
-of IPW weights (`trim_ipw`) mitigates but does not eliminate the instability.
-:::
-
-## IPW / AIPW Estimators
-
-### WeightIt: Stabilised IPW
-
-```{r weightit}
-w_out <- weightit(
-  steering_flag ~ claim_type + vehicle_class + severity_score + region + vehicle_age,
-  data   = claims,
-  method = "ps",
-  estimand = "ATE"
-)
-summary(w_out)
-```
-
-### Balance Diagnostics (halfmoon)
-
-Standardized Mean Differences (SMD) measure covariate balance between steered and
-non-steered groups before and after inverse-probability weighting. Good balance: |SMD| < 0.1.
-
-```{r balance-halfmoon}
-#| fig-height: 5
-library(halfmoon)
-library(tidysmd)
-
-balance_vars <- c("severity_score", "vehicle_age", "ncd_class",
-                   "deductible_amount", "notification_delay_days")
-
-# tidy_smd with .wts returns method="observed" + method="trim_ipw" rows
-smd_df <- tidy_smd(
-  claims_ps,
-  all_of(balance_vars),
-  .group = steering_flag,
-  .wts   = trim_ipw
+bind_rows(
+  tibble(claim_type = "all claims", cate_pct = overall$ate_pct, cate_lo = overall$ate_pct_lo, cate_hi = overall$ate_pct_hi,
+         net_lo = overall$net_pct_lo, net_hi = overall$net_pct_hi, n_partners = overall$n_partners),
+  types |> left_join(truth |> select(claim_type, true_pct), by = "claim_type")
 ) |>
-  mutate(
-    abs_smd = abs(smd),
-    method  = factor(method,
-                     levels = c("observed", "trim_ipw"),
-                     labels = c("Unweighted", "IPW weighted"))
-  )
-
-love_plot(smd_df) +
-  geom_vline(xintercept = 0.1, linetype = "dashed", colour = "#D96C2C", linewidth = 0.8) +
-  scale_colour_manual(values = c(Unweighted = "#D96C2C", `IPW weighted` = "#27304F"),
-                      aesthetics = c("colour", "fill"), name = NULL) +
-  labs(
-    title    = "Love Plot: Covariate Balance Before vs. After IPW",
-    subtitle = "Dashed line = |SMD| = 0.1 threshold · Values below = good balance",
-    x        = "|Standardized Mean Difference|", y = NULL
-  ) +
-  theme_portfolio(grid = "y")
-```
-
-### Doubly-Robust AIPW (with mirai bootstrap CIs)
-
-The doubly-robust AIPW estimator is consistent if *either* the propensity model *or* the
-outcome model is correctly specified — providing valuable insurance against model misspecification.
-
-```{r aipw-estimate}
-# Point estimate
-ate_result <- aipw_ate(claims_ps)
-cat(sprintf("AIPW ATE: %.1f%% (CHF difference: %.0f)\n",
-            ate_result$ate_pct, ate_result$ate_chf))
-```
-
-### Bootstrap CIs for AIPW (500 resamples via mirai)
-
-```{r aipw-bootstrap}
-#| cache: false
-cat("Bootstrapping AIPW CIs (500 resamples, 4 mirai workers)...\n")
-daemons(4)
-
-boot_ate <- mirai_map(
-  seq_len(500L),
-  function(b, claims, utils_path) {
-    suppressMessages(library(tidyverse))
-    source(utils_path, local = TRUE)
-    idx <- sample(nrow(claims), nrow(claims), replace = TRUE)
-    d   <- claims[idx, ]
-    ps_res <- fit_propensity(d)
-    res    <- aipw_ate(ps_res$data)
-    res$ate_pct
-  },
-  .args = list(claims = claims, utils_path = "../R/utils_models.R")
-)
-
-boot_ate_vec <- vapply(boot_ate[], function(x) {
-  tryCatch(as.numeric(x), error = function(e) NA_real_)
-}, numeric(1))
-daemons(0)
-
-ci_lower <- quantile(boot_ate_vec, 0.025, na.rm = TRUE)
-ci_upper <- quantile(boot_ate_vec, 0.975, na.rm = TRUE)
-
-cat(sprintf("AIPW ATE: %.1f%% [95%% CI: %.1f%%, %.1f%%]\n",
-            ate_result$ate_pct, ci_lower, ci_upper))
-```
-
-### ATE Summary
-
-```{r ate-summary}
-#| echo: false
-tibble(
-  Estimator = c("Naive (raw)", "IPW (WeightIt)", "AIPW (doubly robust)"),
-  ATE_pct   = c(
-    (mean(claims$repair_cost[claims$steering_flag==1]) /
-       mean(claims$repair_cost[claims$steering_flag==0]) - 1) * 100,
-    {
-      w1 <- w_out$weights * (claims$steering_flag == 1)
-      w0 <- w_out$weights * (claims$steering_flag == 0)
-      (weighted.mean(claims$repair_cost, w1) / weighted.mean(claims$repair_cost, w0) - 1) * 100
-    },
-    ate_result$ate_pct
-  ),
-  CI_95     = c("—", "—", sprintf("[%.1f%%, %.1f%%]", ci_lower, ci_upper)),
-  Note      = c("Confounded by selection", "IPW only", "Doubly robust")
-) |>
+  transmute(claim_type = str_replace(claim_type, "_", " "), effect = cate_pct, these = rng(cate_lo, cate_hi),
+            any = rng(net_lo, net_hi), n_partners, true_pct) |>
   gt() |>
-  tab_header(title = "Summary: ATE of Network Steering on Repair Cost") |>
-  fmt_number(columns = ATE_pct, decimals = 1, pattern = "{x}%") |>
-  tab_style(
-    style = cell_fill(color = "#27304F"),
-    locations = cells_column_labels()
-  ) |>
-  tab_style(
-    style = list(cell_text(color = "white", weight = "bold")),
-    locations = cells_column_labels()
-  ) |>
-  tab_options(table.font.size = px(13))
+  fmt_number(c(effect, true_pct), decimals = 1, pattern = "{x}%") |>
+  sub_missing(missing_text = "") |>
+  cols_label(claim_type = "Claims", effect = "Effect on cost", these = "95%, these partners", any = "95%, any such network",
+             n_partners = "Partners", true_pct = "Built into the simulation")
 ```
 
-## Heterogeneous Treatment Effects (CATE)
+For the current partners the saving is clear. For a network that is still to be built, the data does not even settle
+the sign for total losses. [Stage 5](05_simulation_study.qmd) checks both intervals on 500 simulated networks.
 
-The overall ATE masks important heterogeneity. Steering benefits vary substantially by
-claim type — this is where the real business value lies.
+## Percentages are not money
 
-### CATE by Claim Type
+```{r money}
+steered <- claims |> filter(steering_flag == 1)
+sf <- c(glass = .80, body = .90, engine = .92, total_loss = 1)
+built <- steered |>
+  left_join(partners |> select(partner_id, true_cost_factor), by = "partner_id") |>
+  mutate(m = sf[as.character(claim_type)] * true_cost_factor, saved = repair_cost / m - repair_cost)
 
-```{r cate-types}
-cate_df <- cate_by_segment(claims_ps)
-
-# Persist CATE results for the Shiny dashboard (avoids hard-coded values there)
-saveRDS(cate_df, "../data/cate_results.rds")
-```
-
-```{r cate-plot}
-#| fig-height: 4
-# Effect built into the simulation, including the assigned partners' cost level
-ground_truth <- simulated_effect(claims, partners)
-
-cate_df |>
-  left_join(ground_truth, by = "claim_type") |>
-  mutate(claim_type = factor(claim_type, levels = levels(claims$claim_type))) |>
-  ggplot(aes(x = claim_type)) +
-  geom_col(aes(y = cate_pct), fill = "#4C5FD5", width = 0.65, alpha = 0.9) +
-  geom_errorbar(aes(ymin = cate_lo, ymax = cate_hi), width = 0.12, colour = "#27304F") +
-  geom_point(aes(y = true_pct), shape = 18, size = 5, colour = "#D96C2C") +
-  geom_hline(yintercept = 0, colour = "#6B7280", linewidth = 0.5, linetype = "dashed") +
-  geom_text(aes(y = cate_lo, label = sprintf("%.1f%%", cate_pct)),
-            vjust = 1.5, size = 3.5, fontface = "bold", colour = "#1A1A1A") +
-  scale_y_continuous(labels = scales::percent_format(scale = 1),
-                     expand = expansion(mult = c(0.12, 0.05))) +
-  labs(
-    title    = "CATE: Steering Effect on Cost by Claim Type",
-    subtitle = "Bars = AIPW estimate with 95% CI · Orange diamonds = effect built into the simulation",
-    x        = "Claim Type",
-    y        = "Cost Change (%)"
-  ) +
-  theme_portfolio()
-```
-
-The simulation multiplies the cost of a steered claim by a steering factor (glass −20%, body −10%,
-engine −8%, total loss 0%) **and** by the cost level of the assigned partner. The diamonds show the
-combination, which is what a comparison of steered and unsteered claims can identify.
-
-### CATE by Region
-
-```{r cate-region}
-#| fig-height: 5
-cate_region <- claims_ps |>
-  group_by(region) |>
-  group_map(function(d, k) {
-    res <- tryCatch(aipw_ate(d), error = function(e) list(ate_pct = NA_real_))
-    tibble(region = k$region, cate_pct = res$ate_pct, n = nrow(d))
-  }) |>
-  bind_rows()
-
-p_region <- ggplot(cate_region, aes(x = reorder(region, cate_pct), y = cate_pct,
-                                     fill = cate_pct)) +
-  geom_col(width = 0.7) +
-  geom_hline(yintercept = 0, colour = "#6B7280", linetype = "dashed") +
-  geom_text(aes(label = sprintf("%.1f%%\n(n=%d)", cate_pct, n)),
-            hjust = ifelse(cate_region$cate_pct[order(cate_region$cate_pct)] < 0, 1.1, -0.1),
-            size = 2.8, colour = "#1A1A1A") +
-  scale_fill_gradient2(
-    low = "#D96C2C", mid = "#A9B4F0", high = "#27304F", midpoint = -10,
-    guide = "none"
-  ) +
-  scale_y_continuous(labels = scales::percent_format(scale = 1)) +
-  coord_flip() +
-  labs(
-    title    = "CATE by Swiss Region",
-    subtitle = "Regional heterogeneity in steering benefit",
-    x        = NULL, y = "Estimated Cost Change (%)"
-  ) +
-  theme_portfolio(grid = "y")
-
-ggplotly(p_region)
-```
-
-## Sensitivity Check: marginaleffects (OLS baseline)
-
-The AIPW and causal forest above are the primary estimators. As a sensitivity check,
-`marginaleffects::avg_comparisons()` on a simple OLS interaction model should
-produce directionally consistent CATEs — if it does not, the more flexible methods
-should be trusted.
-
-```{r marginaleffects}
-#| message: false
-# OLS with interaction — NOT the preferred estimator (assumes homoscedastic errors
-# on log-cost), but serves as a quick sanity check against AIPW.
-m_outcome <- lm(log(repair_cost) ~ steering_flag * claim_type +
-                  vehicle_class + severity_score + region + vehicle_age,
-                data = claims)
-
-avg_comp <- avg_comparisons(
-  m_outcome,
-  variables = "steering_flag",
-  by        = "claim_type"
-)
-
-# Check directional agreement with AIPW
-left_join(
-  as_tibble(avg_comp) |> select(claim_type, ols_est = estimate, ols_lo = conf.low, ols_hi = conf.high),
-  cate_df |> select(claim_type, aipw_pct = cate_pct),
-  by = "claim_type"
-) |>
-  mutate(agree = sign(ols_est) == sign(aipw_pct / 100)) |>
+money <- built |>
+  summarise(claims_per_year = n() / years, saved_per_claim = mean(saved), per_year = sum(saved) / years,
+            dearer = mean(m > 1), .by = claim_type) |>
+  arrange(claim_type)
+money |>
+  mutate(claim_type = str_replace(claim_type, "_", " ")) |>
   gt() |>
-  tab_header(title = "Sensitivity: OLS marginaleffects vs. AIPW",
-             subtitle = "Both estimators should agree in direction if assumptions hold") |>
-  fmt_number(columns = c(ols_est, ols_lo, ols_hi), decimals = 4) |>
-  fmt_number(columns = aipw_pct, decimals = 1, pattern = "{x}%") |>
-  tab_style(style = cell_fill(color = "#27304F"), locations = cells_column_labels()) |>
-  tab_style(style = list(cell_text(color = "white", weight = "bold")),
-            locations = cells_column_labels()) |>
-  tab_options(table.font.size = px(13))
+  fmt_number(c(claims_per_year, saved_per_claim, per_year), decimals = 0, sep_mark = "'") |>
+  fmt_percent(dearer, decimals = 0) |>
+  cols_label(claim_type = "Claims", claims_per_year = "Steered per year", saved_per_claim = "Saved per claim (CHF)",
+             per_year = "Saved per year (CHF)", dearer = "Went to a partner dearer than no steering")
 ```
 
-## Business Interpretation
+These figures use the simulation's true values, not the estimate. Steering saves about
+**CHF `r chf(sum(money$per_year))` a year**. Glass has the largest percentage but the smallest amount per claim. And
+**`r sprintf("%.0f%%", 100 * mean(built$m > 1))` of the steered claims went to a partner that costs more than no
+steering at all.** That is why the next question is *which* partner, not only *whether* to steer.
 
-::: {.callout-note}
-**Steering has the largest relative effect for glass, then body and engine damage.** For total
-loss the effect is small and uncertain, so quality (CSAT) and speed matter more in this segment.
-:::
+## What could overturn the result?
 
-```{r business-table}
-#| echo: false
-tibble(
-  `Claim Type`     = c(glass = "Glass", body = "Body", engine = "Engine",
-                       total_loss = "Total Loss")[cate_df$claim_type],
-  `CATE (est.)`    = sprintf("%.1f%% [%.1f%%, %.1f%%]",
-                             cate_df$cate_pct, cate_df$cate_lo, cate_df$cate_hi),
-  `Simulated effect` = sprintf("%.1f%%",
-                             ground_truth$true_pct[match(cate_df$claim_type, ground_truth$claim_type)]),
-  `Volume Share`   = sprintf("%.0f%%", 100 * cate_df$n / sum(cate_df$n)),
-  `Recommendation` = c(
-    "Prioritise steering — largest relative saving",
-    "High priority — moderate saving at high volume",
-    "Moderate priority — select quality partners",
-    "Small, uncertain effect — focus on speed & CSAT"
-  )
-) |>
+A sensitivity analysis asks how strong a hidden factor would have to be (Cinelli and Hazlett, 2020).
+
+```{r sensitivity}
+rv <- robustness_value(claims)
+rv$benchmarks |>
+  mutate(variable = str_replace_all(variable, "_", " ")) |>
   gt() |>
-  tab_header(title = "Steering Strategy Recommendations by Claim Type") |>
-  tab_style(
-    style = cell_fill(color = "#27304F"),
-    locations = cells_column_labels()
-  ) |>
-  tab_style(
-    style = list(cell_text(color = "white", weight = "bold")),
-    locations = cells_column_labels()
-  ) |>
-  tab_options(table.font.size = px(13))
+  fmt_percent(c(r2_steering, r2_cost), decimals = 1) |>
+  cols_label(variable = "Measured variable", r2_steering = "Explains of steering", r2_cost = "Explains of cost")
 ```
 
-## Action Items
+A hidden factor would need to explain **`r sprintf("%.0f%%", 100 * rv$rv)`** of what is left of both steering and cost to
+remove the effect on log cost. Such numbers look safe only because the simulated noise is small. A factor that shifts
+cost by just 10% per standard deviation, and that also makes steering less likely, already pushes the estimate far off
+([Stage 5](05_simulation_study.qmd)).
 
-::: {.callout-warning}
-**Immediate steering optimisation opportunities:**
+## The experiment that would settle it
 
-1. **Glass claims: maximise steering rate** — an estimated `r sprintf("%.0f%%", cate_df$cate_pct[cate_df$claim_type == "glass"])` cost effect
-   is the largest relative reduction, although glass claims are cheap in absolute terms. Target steering rate > 85% for glass.
-2. **Body damage: partner quality gate** — steer to partners with composite score > 60;
-   average O/E ratio < 1.05. The estimated effect is `r sprintf("%.0f%%", cate_df$cate_pct[cate_df$claim_type == "body"])` and
-   depends on the partner.
-3. **Total loss: switch priority metric** — since the cost effect is small, rank
-   total loss partners by `duration_days` and `csat_score` instead. Speed of settlement
-   drives customer satisfaction in total loss cases.
-4. **Engine damage: test by vehicle class** — this analysis does not estimate whether the
-   effect differs for premium vehicles; check that before segmenting.
-5. **New variables to activate:** `fraud_flag` × `notification_delay_days` as a real-time
-   triage signal; incorporate into the steering decision logic.
-:::
+Observational data cannot rule out a hidden factor. Randomisation can. A workable design:
 
-::: {.callout-tip}
-**Further analysis required:**
+- **Unit:** region and week. In "on" weeks eligible claims are steered by default, in "off" weeks customers choose freely.
+- **Population:** claims for which steering is really open, without total losses.
+- **Primary outcome:** final cost after 12 months, including reopened claims. **Guardrails:** duration, satisfaction, reopening.
+- **Analysis:** by assignment, not by what customers did, with region and week effects.
 
-- Longitudinal CATE analysis: does the steering benefit change over time (partner learning effects)?
-- Mediation analysis: what fraction of the cost reduction is due to partner quality vs. speed?
-- Compliance analysis: why do some steerable claims not get steered? (identify friction points)
-- Test `coverage_type` (Vollkasko vs Teilkasko) as a moderator for the steering effect
-:::
+The number of claims depends on the noise of the cost after adjustment. The simulation has 12%, real claims have much more.
 
-## Model Choice Rationale
-
-**Why doubly-robust AIPW instead of simple regression or matching?**
-
-The doubly-robust AIPW estimator provides valid causal inference if *either* the propensity
-model *or* the outcome model is correctly specified — but not necessarily both. This is
-practically important: we cannot be certain our logistic propensity model fully captures the
-assignment mechanism, and our outcome model inevitably misspecifies the true functional form.
-AIPW exploits both models simultaneously, offering a safety margin that neither IPW alone
-nor simple outcome regression provides.
-
-**Why not matching (MatchIt)?**
-Matching discards unmatched units (typically 20–40% of data), reducing statistical power.
-For a 10,000-claim dataset, this sacrifice is unnecessary. The IPW approach retains all
-observations and achieves balance through re-weighting. The trimming at the 99th percentile
-of weights prevents extreme observations from dominating.
-
-**Why bootstrap CIs for AIPW instead of analytical variance estimation?**
-The semiparametric variance of AIPW involves the influence function of both nuisance models
-simultaneously. The bootstrap approximation, parallelised via `mirai`, avoids these
-derivations and is asymptotically equivalent under mild regularity conditions.
-
-**Why segment CATE by claim type?**
-The Conditional Average Treatment Effect (CATE) is the causally correct estimand when
-treatment effects are heterogeneous across subgroups. Reporting a single ATE would mask the
-small effect in total loss (and could justify wasteful steering resources in that segment).
-Segment-level CATE directly maps to the steering strategy decision for each peril type.
-
-## Causal ML: Honest Causal Forests (grf)
-
-Causal forests (Wager & Athey, 2018) estimate heterogeneous treatment effects at the
-individual level using honest random forests — a non-parametric causal ML alternative
-to the parametric AIPW approach used above. Key advantages:
-
-- **Non-parametric**: no functional form assumption for $\tau(x)$
-- **Honest splitting**: the sample used to build the tree structure is separate from
-  the sample used to estimate leaf values, providing valid confidence intervals
-- **Adaptive**: the forest automatically focuses splitting power on regions of covariate
-  space with high treatment effect heterogeneity
-
-```{r causal-forest}
-#| message: false
-#| fig-height: 5
-library(grf)
-
-# Prepare matrices
-X_vars <- c("severity_score", "vehicle_age", "ncd_class", "deductible_amount",
-             "notification_delay_days")
-X_cat  <- c("claim_type", "vehicle_class", "region", "coverage_type", "fault_indicator")
-
-# One-hot encode categoricals
-X_num <- claims |>
-  select(all_of(X_vars)) |>
-  as.matrix()
-
-X_enc <- model.matrix(
-  ~ claim_type + vehicle_class + region + coverage_type + fault_indicator - 1,
-  data = claims
-)
-
-X  <- cbind(X_num, X_enc)
-# Note on scale: grf requires a continuous Y; we use log(cost) to reduce the
-# influence of large outliers and stabilise variance. The AIPW in utils_models.R
-# uses a Gamma GLM on the original CHF scale. When comparing CATE estimates
-# below, both are converted to % change — they should agree directionally but
-# may differ in magnitude due to the scale difference (log-normal vs Gamma).
-Y  <- log(claims$repair_cost)
-W  <- claims$steering_flag
-
-set.seed(2024)
-cf <- causal_forest(
-  X         = X,
-  Y         = Y,
-  W         = W,
-  num.trees = 2000,
-  tune.parameters = "all"
-)
-
-# Individual-level CATE estimates
-tau_hat <- predict(cf, estimate.variance = TRUE)
-claims_cf <- claims |>
-  mutate(
-    cate        = tau_hat$predictions,
-    cate_pct    = (exp(cate) - 1) * 100,
-    cate_se     = sqrt(tau_hat$variance.estimates),
-    cate_lo     = (exp(cate - 1.96 * cate_se) - 1) * 100,
-    cate_hi     = (exp(cate + 1.96 * cate_se) - 1) * 100
-  )
-
-cat("Causal forest ATE:", round((exp(average_treatment_effect(cf)[["estimate"]]) - 1) * 100, 1), "%\n")
-
-# Calibration test: checks whether CATE estimates have the right mean and
-# whether heterogeneity is real or noise. Best Linear Projection of tau(X)
-# onto forest predictions — slope ≈ 1 means well-calibrated heterogeneity.
-tc <- test_calibration(cf)
-cat("\nCalibration test (BLP):\n")
-print(tc)
-cat("95% CI: [",
-    round((exp(average_treatment_effect(cf)[["estimate"]] -
-               1.96 * average_treatment_effect(cf)[["std.err"]]) - 1) * 100, 1),
-    ",",
-    round((exp(average_treatment_effect(cf)[["estimate"]] +
-               1.96 * average_treatment_effect(cf)[["std.err"]]) - 1) * 100, 1),
-    "]\n")
+```{r power}
+power <- expand_grid(noise = c(.12, .5, 1), effect = c(.03, .06, .10)) |>
+  mutate(n = ceiling(2 * (qnorm(.975) + qnorm(.8))^2 * noise^2 / log(1 - effect)^2))
+power |>
+  pivot_wider(names_from = effect, values_from = n, names_glue = "{100 * effect}% saving") |>
+  mutate(noise = sprintf("%.0f%%", 100 * noise)) |>
+  gt() |>
+  fmt_number(-noise, decimals = 0, sep_mark = "'") |>
+  tab_header(title = "Claims needed per group", subtitle = "80% power, 5% level, claims randomised one by one") |>
+  cols_label(noise = "Noise (SD of log cost)")
 ```
 
-### CATE Distribution
-
-```{r cf-cate-dist}
-#| fig-height: 4
-ggplot(claims_cf, aes(x = cate_pct, fill = claim_type)) +
-  geom_histogram(binwidth = 2, alpha = 0.75, colour = "white", linewidth = 0.2) +
-  geom_vline(xintercept = 0, linetype = "dashed", colour = "#D96C2C", linewidth = 0.8) +
-  scale_fill_manual(
-    values = c(glass="#27304F", body="#4C5FD5", engine="#2A9D8F", total_loss="#D96C2C"),
-    name   = "Claim Type"
-  ) +
-  facet_wrap(~claim_type, nrow = 1, scales = "free_y") +
-  scale_x_continuous(labels = scales::percent_format(scale = 1)) +
-  labs(
-    title    = "Distribution of Individual CATE Estimates (Causal Forest)",
-    subtitle = "Each bar = one claim · Dashed = zero effect · Colour = claim type",
-    x        = "Estimated Treatment Effect on Cost (%)", y = "Count"
-  ) +
-  theme_portfolio() +
-  theme(legend.position = "none")
-```
-
-
-### Comparing AIPW vs. Causal Forest CATEs
-
-```{r cf-vs-aipw}
-#| fig-height: 4
-cf_segment <- claims_cf |>
-  group_by(claim_type) |>
-  summarise(
-    cf_cate_pct = mean(cate_pct),
-    cf_lo       = mean(cate_lo),
-    cf_hi       = mean(cate_hi),
-    .groups     = "drop"
-  )
-
-cate_compare <- left_join(
-  cate_df,
-  cf_segment |> rename(cf_cate = cf_cate_pct),
-  by = "claim_type"
-)
-
-cate_compare_long <- cate_compare |>
-  pivot_longer(c(cate_pct, cf_cate),
-               names_to = "method", values_to = "estimate") |>
-  mutate(method = recode(method,
-                         cate_pct = "AIPW (doubly robust)",
-                         cf_cate  = "Causal Forest (grf)"))
-
-ggplot(cate_compare_long, aes(x = claim_type, y = estimate,
-                               colour = method, group = method)) +
-  geom_hline(yintercept = 0, linetype = "dashed", colour = "#6B7280") +
-  geom_line(linewidth = 1, alpha = 0.7) +
-  geom_point(size = 4) +
-  geom_errorbar(
-    data = filter(cate_compare_long, method == "Causal Forest (grf)"),
-    aes(ymin = cf_lo, ymax = cf_hi), width = 0.2, linewidth = 0.8
-  ) +
-  scale_colour_manual(
-    values = c("AIPW (doubly robust)" = "#27304F", "Causal Forest (grf)" = "#2A9D8F"),
-    name   = NULL
-  ) +
-  scale_y_continuous(labels = scales::percent_format(scale = 1)) +
-  labs(
-    title    = "AIPW vs. Causal Forest CATE Estimates",
-    subtitle = "Error bars = 95% CI from causal forest · Both methods should broadly agree",
-    x        = "Claim Type", y = "Estimated Cost Change (%)"
-  ) +
-  theme_portfolio()
-```
-
-::: {.callout-note}
-**Causal forest interpretation:** If AIPW and causal forest estimates broadly agree
-(within their respective CIs), this triangulation increases confidence in the causal
-estimates. Disagreements reveal where parametric assumptions in the AIPW propensity or
-outcome model may be violated — the causal forest provides a more flexible non-parametric
-check. The causal forest additionally provides *individual-level* CATE estimates, enabling
-claim-by-claim decisions about whether network steering is expected to save costs.
-:::
+Randomising by region and week needs more claims than this, because claims in the same week resemble each other.

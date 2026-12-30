@@ -1,0 +1,82 @@
+---
+title: "Stage 5 · Does the Method Work?"
+subtitle: "500 simulated networks per scenario instead of one"
+---
+
+```{r setup}
+#| include: false
+library(tidyverse)
+library(mirai)
+library(gt)
+source("../R/utils_viz.R")
+source("../R/utils_models.R")
+source("../R/utils_simstudy.R")
+```
+
+## Why one dataset proves little
+
+In Stage 3 every interval for the current partners contains the true effect. That is encouraging, but it is one draw. A
+95% interval should contain the truth in 95 of 100 datasets. Here each scenario is simulated 500 times with 5'000 claims
+and a **new set of partners** each time.
+
+There are two truths. The effect *with the simulated partners*, and the effect *with partners of average cost*, which is
+what someone wants to know who builds a new network.
+
+```{r run}
+scenarios <- list(
+  "As in the main data"                      = list(),
+  "Small network: 12 partners"               = list(n_partners = 12),
+  "Little overlap"                           = list(overlap = 3),
+  "Hidden factor, 5% cost per SD"            = list(hidden = 0.05),
+  "Hidden factor, 10% cost per SD"           = list(hidden = 0.10)
+)
+daemons(4)
+everywhere({
+  suppressMessages({
+    source("../R/utils_models.R")
+    source("../R/utils_simstudy.R")
+  })
+})
+runs <- imap_dfr(scenarios, function(args, name) {
+  res <- mirai_map(1:500, function(i, args) { set.seed(i); do.call(one_run, args) }, .args = list(args = args))[]
+  bind_rows(res) |> mutate(scenario = name)
+}) |>
+  mutate(scenario = factor(scenario, levels = names(scenarios)))
+daemons(0)
+
+summary <- runs |>
+  summarise(raw = mean(raw), truth = mean(truth_network), estimate = mean(aipw), bias = mean(aipw - truth_network),
+            cover_these = mean(lo <= truth_network & truth_network <= hi),
+            cover_any_claims = mean(lo <= truth_any & truth_any <= hi),
+            cover_any_partners = mean(net_lo <= truth_any & truth_any <= net_hi), .by = scenario)
+write_csv(summary, "../data/simulation_study.csv")
+summary |>
+  gt() |>
+  fmt_number(c(raw, truth, estimate, bias), decimals = 1) |>
+  fmt_percent(starts_with("cover"), decimals = 0) |>
+  tab_spanner("Effect on cost in %", c(raw, truth, estimate, bias)) |>
+  tab_spanner("Intervals that contain the truth (should be 95%)", starts_with("cover")) |>
+  cols_label(scenario = "Scenario", raw = "Raw", truth = "Truth", estimate = "Adjusted", bias = "Bias",
+             cover_these = "These partners", cover_any_claims = "New network, claims as units",
+             cover_any_partners = "New network, partners as units")
+```
+
+```{r plot}
+#| fig-height: 4.6
+#| fig-alt: "Error of the adjusted estimate in 500 simulations per scenario. It is centred on zero unless a hidden factor exists."
+ggplot(runs, aes(aipw - truth_network, fct_rev(scenario))) +
+  geom_vline(xintercept = 0, linetype = "dashed", colour = "#6B7280") +
+  geom_boxplot(fill = "#A9B4F0", colour = "#27304F", outlier.size = .6, width = .55) +
+  labs(title = "Adjustment works until something is hidden", x = "Estimate minus truth (percentage points)", y = NULL) +
+  theme_portfolio(grid = "x")
+```
+
+## What this shows
+
+- **Adjustment works when everything relevant is measured.** The raw comparison is off by almost 40 points, the adjusted
+  one by a fraction of a point.
+- **The choice of the interval matters.** Counting claims as independent gives a good interval for the current partners.
+  For a new network it is far too narrow. Counting partners as independent repairs most of that.
+- **Few partners and little overlap cost reliability.** The intervals then contain the truth less often than promised.
+- **A hidden factor breaks the method.** The intervals stay narrow and miss the truth almost every time. No amount of
+  data repairs this. Only better measurement or an experiment does.
