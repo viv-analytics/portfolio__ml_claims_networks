@@ -1,104 +1,109 @@
-# Motor Claims Partner Network — ML Analysis
+# Motor Claims Partner Network
 
-> **Audience:** heads of partner networks and claims analytics teams
-> **Stack:** R · Quarto · mirai · tidyverse · lme4 · XGBoost · WeightIt · easystats
+Does it save money to send motor claims to partner garages, and which partner should get which claim?
 
-A portfolio-grade R/Quarto project demonstrating end-to-end machine learning analysis of a
-business partner network in motor insurance claims processing.
-No real data is used — a realistic synthetic simulation with embedded ground-truth effects
-enables full reproducibility and face-validity checks.
+**[Read the full report](https://viv-analytics.github.io/portfolio__ml_claims_networks/)** · R, Quarto, lme4, lpSolve, mirai · all data is simulated
 
----
+**The short version**
 
-## Analytical Pipeline
+- Steered claims are 44.2% cheaper on average, but only **6.0%** is an effect of steering. The rest is the mix of claims.
+- That interval is −7.2% to −4.7% for **these** partners. For a new network of the same kind it is −12.8% to +0.9%, because 45 partners are a small sample.
+- 28% of the steered claims go to a partner that costs more than no steering. Choosing the partner by cost adds about **CHF 407'000 a year** if every partner can take 25% more claims, on top of CHF 387'000 from steering. Without spare capacity it adds only CHF 71'000.
+- If a hidden factor shifts cost by 10%, the 95% interval contains the truth in 2% of the simulated networks. Only an experiment protects against this.
 
-![Pipeline. A script simulates claims, partners and events. Four stages read this shared data in order: descriptive KPIs, fair benchmarking, causal steering and partner ranking. The ranking feeds a local Shiny dashboard.](diagrams/claims-networks-pipeline.png)
+![Pipeline. Simulated claims feed four stages: descriptive KPIs, fair comparison, causal steering and partner choice. A simulation study checks the intervals of the causal stage.](diagrams/claims-networks-pipeline.png)
 
-Editable source: [`claims-networks-pipeline.drawio`](diagrams/claims-networks-pipeline.drawio).
-
----
-
-## Project Structure
-
-```
-ml_analysis_networks/
-├── _quarto.yml                      ← Quarto website project config
-├── index.qmd                        ← Executive summary / landing page
-├── dashboard.qmd                    ← Interactive Quarto Dashboard (Shiny)
-├── R/
-│   ├── 00_simulate_data.R           ← Parallel data generation (mirai)
-│   ├── utils_kpi.R                  ← KPI calculation helpers
-│   ├── utils_viz.R                  ← ggplot2 theme + plot functions
-│   └── utils_models.R               ← Modelling helpers (O/E, shrinkage, propensity)
-├── analysis/
-│   ├── 01_descriptive.qmd           ← Stage 1: KPI Dashboard & EDA
-│   ├── 02_partner_comparison.qmd    ← Stage 2: Fair adjusted benchmarking
-│   ├── 03_causal_steering.qmd       ← Stage 3: Causal effect of network steering
-│   └── 04_partner_ranking.qmd       ← Stage 4: Composite scoring + XGBoost
-└── assets/
-    └── theme.scss                   ← Custom Quarto SCSS theme
-```
+Editable source: [`claims-networks-pipeline.drawio`](diagrams/claims-networks-pipeline.drawio)
 
 ---
 
-## Four Analytical Stages
+## Question
 
-| Stage | File | Methods |
-|-------|------|---------|
-| 1. Descriptive KPIs | `01_descriptive.qmd` | Network overview, process funnel, KPI heatmap, regional maps |
-| 2. Fair Comparison | `02_partner_comparison.qmd` | Case-mix GLM, O/E ratios, lme4 partial pooling, funnel plot |
-| 3. Causal Steering | `03_causal_steering.qmd` | IPW/AIPW (doubly robust), CATE by segment, marginaleffects |
-| 4. Partner Ranking | `04_partner_ranking.qmd` | Composite KPI score, XGBoost EV model, case-to-partner lookup |
+An insurer can steer a claim to a partner garage. Two decisions depend on data: **whether** to steer, and **which** partner to choose. The raw averages answer neither, because glass claims are steered often and total losses rarely.
 
----
+## Approach
 
-## Key Findings
+| Stage | Method |
+|---|---|
+| [1 Descriptive KPIs](analysis/01_descriptive.qmd) | Overview of the network before any adjustment |
+| [2 Fair comparison](analysis/02_partner_comparison.qmd) | Hierarchical model for case mix and partner effects, ranks with uncertainty |
+| [3 Causal steering](analysis/03_causal_steering.qmd) | Doubly robust estimate (AIPW), one interval for these partners and one for any network, robustness value, design of an experiment |
+| [4 Partner choice](analysis/04_partner_choice.qmd) | Linear programme with limits for capacity, region, duration and satisfaction. Learned on 2021 and 2022, tested on 2023 and 2024 |
+| [5 Simulation study](analysis/05_simulation_study.qmd) | Bias and coverage in 500 simulated networks per scenario |
 
-All figures are estimates on the synthetic data, checked against the effect the simulation built in.
+## Results
 
-| Claim type | AIPW estimate | Built-in effect | Steering factor alone |
+### Effect of steering
+
+| Claims | Effect on cost | 95%, these partners | 95%, any such network | Built into the simulation |
+|---|---|---|---|---|
+| All | −6.0% | −7.2% to −4.7% | −12.8% to +0.9% | |
+| Glass | −15.9% | −17.0% to −14.7% | −24.3% to −7.4% | −15.2% |
+| Body | −8.6% | −9.5% to −7.6% | −14.0% to −3.2% | −7.6% |
+| Engine | −5.7% | −7.1% to −4.2% | −11.5% to +0.1% | −5.7% |
+| Total loss | −3.5% | −6.1% to −0.9% | −19.2% to +12.1% | −2.1% |
+
+Glass has the largest percentage but saves only CHF 89 per claim. Body claims bring half of the total saving.
+
+### Partner choice
+
+| Claims per partner | Estimated extra saving per year | 95% interval | True value in the simulation |
 |---|---|---|---|
-| Glass | −15.9% [−17.0, −14.7] | −15.2% | −20% |
-| Body | −8.6% [−9.5, −7.6] | −7.6% | −10% |
-| Engine | −5.7% [−7.1, −4.2] | −5.7% | −8% |
-| Total loss | −3.5% [−6.1, −0.9] | −2.1% | 0% |
+| Same as today | CHF 151'000 | 21'000 to 281'000 | 71'000 |
+| Up to 25% more | CHF 439'000 | 308'000 to 570'000 | 407'000 |
+| Up to 50% more | CHF 546'000 | 407'000 to 685'000 | 567'000 |
+| Up to twice as many | CHF 667'000 | 519'000 to 815'000 | 785'000 |
 
-- **Overall**: −6.0% [−7.2, −4.7] average repair cost after adjustment, against −44.2% in the raw comparison.
-- **Partner ranking**: the adjusted cost ratio tracks the latent `true_cost_factor` closely
-  (Spearman correlation 0.96).
-- The built-in effect combines the steering factor with the cost level of the assigned partners,
-  so it differs from the steering factor alone.
+**Capacity at the good partners is worth more than a better model.** With 25% more capacity, 19% of the claims change partner and 7 of the 45 partners get none. A real rule would keep a minimum volume.
+
+### Can the intervals be trusted?
+
+| Scenario | Bias (points) | 95% interval contains the truth, these partners | A new network, claims as units | A new network, partners as units |
+|---|---|---|---|---|
+| Base case | 0.0 | 95% | 39% | 94% |
+| Only 12 partners | 0.0 | 96% | 24% | 91% |
+| Little overlap | +1.1 | 78% | 73% | 88% |
+| Hidden factor, 5% | −2.1 | 37% | 36% | 87% |
+| Hidden factor, 10% | −4.2 | 2% | 24% | 71% |
+
+## Limits
+
+- All data is simulated, with little noise (12% within a partner). Real claims scatter much more, so the intervals would be wider and fewer partners would stand out.
+- The simulation has no hidden factors. With real data this is the main risk.
+- Partner cost levels do not drift, and a partner that gets more claims stays as cheap as before.
+- Severity has to be known before the partner is chosen.
 
 ---
 
-## Parallel Execution with mirai
+## How to run
 
-This project uses `mirai` for parallel execution at multiple points:
-
-- **Data simulation**: 4 workers generate 2,500 claims each (embarrassingly parallel)
-- **Stage 2**: GLMs fitted per claim type in parallel + 1,000-draw bootstrap CIs
-- **Stage 3**: AIPW bootstrap (500 resamples) + CATE models per segment in parallel
-- **Stage 4**: XGBoost 5-fold CV folds fitted in parallel
-
----
-
-## How to Reproduce
+R 4.4 or newer and Quarto.
 
 ```r
-# 1. Install dependencies
-renv::restore()   # or install.packages() for each listed package
+install.packages(c("tidyverse", "lme4", "lpSolve", "mirai", "gt", "gtExtras", "gtsummary", "plotly", "patchwork",
+                   "ggrepel", "sf", "igraph", "tidygraph", "ggraph", "visNetwork", "testthat",
+                   "shiny", "bslib", "leaflet"))   # the last three only for the dashboard
 
-# 2. Generate synthetic data (run once)
-source("R/00_simulate_data.R")
-
-# 3. Render the full Quarto website
-quarto::quarto_render()
+source("R/00_simulate_data.R")                 # create the data once
+testthat::test_file("tests/test_helpers.R")
+quarto::quarto_render()                        # stage 5 takes a few minutes
 ```
 
-**Required R packages:** mirai, tidyverse, data.table, lubridate, lme4, WeightIt, MatchIt,
-marginaleffects, easystats (performance, parameters, effectsize, see, report), ggeffects,
-sjPlot, xgboost, tidymodels, ggplot2, plotly, gt, patchwork, ggrepel, leaflet, sf, igraph,
-tidygraph, ggraph, shiny
+Results are stored in `_freeze/`, so GitHub publishes the report without running R. `dashboard.qmd` is a Shiny dashboard and runs locally only.
+
+| Path | Content |
+|---|---|
+| `R/00_simulate_data.R` | Simulation of claims, partners and events |
+| `R/utils_models.R` | Propensity, AIPW, partner-level intervals, robustness value |
+| `R/utils_choice.R` | Partner model, ranks, assignment, evaluation on later claims |
+| `R/utils_simstudy.R` | Simulated networks for stage 5 |
+| `R/utils_kpi.R`, `R/utils_viz.R` | KPIs and figures |
+
+## References
+
+- Chernozhukov et al. (2018). Double/debiased machine learning for treatment and structural parameters. *Econometrics Journal* 21.
+- Cinelli, Hazlett (2020). Making sense of sensitivity: extending omitted variable bias. *JRSS B* 82.
+- Dudík, Langford, Li (2011). Doubly robust policy evaluation and learning. *ICML*.
 
 ---
 
