@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/analysis/05_simulation_study.html</loc>
-    <lastmod>2026-12-30T13:46:01.880Z</lastmod>
+    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/notebooks/05_simulation_study.html</loc>
+    <lastmod>2026-12-30T15:38:10.524Z</lastmod>
   </url>
   <url>
-    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/analysis/03_causal_steering.html</loc>
-    <lastmod>2026-12-30T13:46:01.880Z</lastmod>
+    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/notebooks/03_effect_of_steering.html</loc>
+    <lastmod>2026-12-30T15:38:10.523Z</lastmod>
   </url>
   <url>
-    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/analysis/01_descriptive.html</loc>
-    <lastmod>2026-12-30T13:46:01.879Z</lastmod>
+    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/notebooks/01_question_and_data.html</loc>
+    <lastmod>2026-12-30T15:38:10.520Z</lastmod>
   </url>
   <url>
     <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/index.html</loc>
-    <lastmod>2026-12-30T13:46:01.881Z</lastmod>
+    <lastmod>2026-12-30T15:38:10.520Z</lastmod>
   </url>
   <url>
-    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/analysis/02_partner_comparison.html</loc>
-    <lastmod>2026-12-30T13:46:01.880Z</lastmod>
+    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/notebooks/02_fair_comparison.html</loc>
+    <lastmod>2026-12-30T15:38:10.522Z</lastmod>
   </url>
   <url>
-    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/analysis/04_partner_choice.html</loc>
-    <lastmod>2026-12-30T13:46:01.880Z</lastmod>
+    <loc>https://viv-analytics.github.io/portfolio__ml_claims_networks/notebooks/04_partner_choice.html</loc>
+    <lastmod>2026-12-30T15:38:10.523Z</lastmod>
   </url>
 </urlset>
